@@ -1,6 +1,7 @@
 # Copyright 2026 Pantalytics B.V.
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 from odoo import api, fields, models
+from odoo.addons.pan_approvals.models.pan_approval_request import MANAGER
 
 
 class PanApprovalRefuse(models.TransientModel):
@@ -14,8 +15,8 @@ class PanApprovalRefuse(models.TransientModel):
 
     def action_refuse(self):
         self.ensure_one()
-        self.request_ids._answer("refused", self.reason.strip())
-        return {"type": "ir.actions.act_window_close"}
+        changed = self.request_ids._answer("refused", self.reason)
+        return changed or {"type": "ir.actions.act_window_close"}
 
 
 class PanApprovalDelegate(models.TransientModel):
@@ -50,18 +51,26 @@ class PanApprovalDelegate(models.TransientModel):
     @api.depends("request_id")
     def _compute_old_user_ids(self):
         for wizard in self:
-            wizard.old_user_ids = wizard.request_id.approver_ids.filtered(
+            users = wizard.request_id.approver_ids.filtered(
                 lambda a: a.state in ("pending", "waiting")
             ).user_id
+            manager = self.env.user.has_group(MANAGER)
+            wizard.old_user_ids = users if manager else users & self.env.user
 
     @api.depends("old_user_ids")
     def _compute_old_user_id(self):
         for wizard in self:
             users = wizard.old_user_ids
             gone = users.filtered(lambda u: not u.sudo().active)
-            wizard.old_user_id = (gone or users)[:1]
+            wizard.old_user_id = (users & self.env.user or gone or users)[:1]
 
     def action_delegate(self):
         self.ensure_one()
         self.request_id._delegate(self.old_user_id, self.new_user_id, self.reason)
-        return {"type": "ir.actions.act_window_close"}
+        if self.request_id.has_access("read"):
+            return {"type": "ir.actions.act_window_close"}
+        # Who gave away their own answer does not read the request any more.
+        action = self.env["ir.actions.actions"]._for_xml_id(
+            "pan_approvals.pan_approval_request_action_to_approve"
+        )
+        return {**action, "target": "main"}

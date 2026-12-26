@@ -17,7 +17,8 @@ class TestAsk(ApprovalCase):
         with Form(requests.with_context(**action["context"])) as form:
             form.name = "A laptop"
             form.amount = 1200
-            self.assertEqual(form.approver_ids._records[0]["user_id"], self.bram.id)
+            self.assertEqual(form.approver_user_ids.ids, self.bram.ids)
+            self.assertEqual(form.needed, 1)
         request = form.record
         self.assertEqual((request.user_id, request.state), (self.anna, "draft"))
         request.action_submit()
@@ -113,17 +114,18 @@ class TestAsk(ApprovalCase):
             request.action_submit()
         request.chosen_user_ids = self.bram + self.carla
         request.action_submit()
-        request.with_user(self.bram).action_approve()
+        self._as(request, self.bram).action_approve()
         self.assertEqual(request.state, "submitted")  # each of them has to
-        request.with_user(self.carla).action_approve()
+        self._as(request, self.carla).action_approve()
         self.assertEqual(request.state, "approved")
 
     def test_refused_and_again(self):
         request = self._request(self._type(self.bram, self.carla, number_prefix="R"))
         number = request.number
-        request.with_user(self.bram).action_approve()
+        self._as(request, self.bram).action_approve()
         request.action_draft()
-        self.assertEqual(self._answers(request), {"Bram": "new", "Carla": "new"})
+        self.assertFalse(self._answers(request))
+        self.assertEqual(request.approver_user_ids, self.bram + self.carla)
         self.assertFalse(self._reminded(request))
         request.amount = 5
         request.action_submit()
@@ -138,11 +140,11 @@ class TestAsk(ApprovalCase):
         self.assertEqual(request.state, "cancelled")
         self.assertFalse(self._reminded(request))
         with self.assertRaises(UserError):
-            request.with_user(self.bram).action_approve()
+            self._as(request, self.bram).action_approve()
 
     def test_outcome_is_told(self):
         request = self._request(self._type(self.bram))
-        request.with_user(self.bram).action_refuse("Too expensive")
+        self._as(request, self.bram).action_refuse("Too expensive")
         told = self.env["mail.message"].search(
             [
                 ("message_type", "=", "user_notification"),
@@ -161,14 +163,83 @@ class TestAsk(ApprovalCase):
         draft.unlink()
         self.assertFalse(draft.exists())
         request = self._request(kind, file_ids=self._file().ids, amount=7)
-        request.with_user(self.bram).action_approve()
+        self._as(request, self.bram).action_approve()
         copy = request.copy()
         self.assertEqual((copy.state, copy.amount), ("draft", 7))
         self.assertFalse(copy.number or copy.file_ids or copy.submit_date)
-        self.assertEqual(self._answers(copy), {"Bram": "new"})
+        self.assertFalse(self._answers(copy) or copy.submit_round)
         for user in (self.anna, self.manager, self.env.ref("base.user_admin")):
             with self.assertRaises(UserError):
                 request.with_user(user).unlink()
+        with self.assertRaisesRegex(UserError, "A manager can delete it"):
+            request.with_user(self.manager).sudo().unlink()
         request.action_draft()
-        with self.assertRaisesRegex(UserError, "cannot be deleted"):
+        for user in (self.anna, self.manager):
+            with self.assertRaises(UserError):
+                request.with_user(user).unlink()
+        # For who has to be forgotten: a manager, and not what was approved.
+        request.action_cancel()
+        with self.assertRaisesRegex(UserError, "A manager can delete it"):
             request.unlink()
+        with self.assertRaises(UserError):
+            request.with_user(self.officer).unlink()
+        line = request.approver_ids
+        request.with_user(self.manager).unlink()
+        self.assertFalse((request | request).exists() or line.exists())
+
+    def test_draft_shows_who_would_be_asked_now(self):
+        kind = self._type(self.bram)
+        request = self._request(kind, submit=False)
+        kind.write(
+            {
+                "minimum": 1,
+                "approver_ids": [Command.clear()]
+                + [
+                    Command.create({"user_id": self.carla.id, "required": False}),
+                    Command.create({"user_id": self.daan.id, "required": False}),
+                ],
+            }
+        )
+        self.env.invalidate_all()
+        self.assertEqual(request.approver_user_ids, self.carla + self.daan)
+        request.action_submit()
+        found = self.env["pan.approval.request"].search(
+            [("approver_user_ids", "ilike", "Carla")]
+        )
+        self.assertIn(request, found)
+
+    def test_approvals_needed(self):
+        """Also who is required, not only the minimum."""
+        kind = self._type(
+            self.bram, self.carla, required=self.bram + self.carla, minimum=1
+        )
+        request = self._request(kind, submit=False)
+        self.assertEqual(request.needed, 2)
+        request.action_submit()
+        self.assertEqual(request.needed, 2)
+        kind = self._type(self.bram, self.carla, choose_approvers="optional", minimum=2)
+        request = self._request(kind, chosen_user_ids=self.daan.ids)
+        self.assertEqual(request.needed, 3)
+
+    def test_chosen_approver_who_left(self):
+        kind = self._type(self.bram, choose_approvers="optional")
+        request = self._request(kind, submit=False, chosen_user_ids=self.daan.ids)
+        self.daan.active = False
+        self.env.invalidate_all()
+        self.assertIn("Daan is no longer a user", request.problem)
+        with self.assertRaisesRegex(UserError, "Daan is no longer a user"):
+            request.action_submit()
+
+    def test_currency_goes_with_the_company(self):
+        other = self.env["res.company"].create(
+            {"name": "Other", "currency_id": self.env.ref("base.JPY").id}
+        )
+        self.anna.company_ids += other
+        kind = self._type(self.bram, company_id=other.id)
+        requests = self.env["pan.approval.request"].with_user(self.anna)
+        companies = [self.env.company.id, other.id]
+        with Form(requests.with_context(allowed_company_ids=companies)) as form:
+            form.name = "A laptop"
+            form.type_id = kind
+        self.assertEqual(form.record.company_id, other)
+        self.assertEqual(form.record.currency_id, other.currency_id)

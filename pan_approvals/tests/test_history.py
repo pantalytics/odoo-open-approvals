@@ -22,7 +22,7 @@ class TestHistory(ApprovalCase):
 
     def test_lines_stay(self):
         request = self._request(self.kind)
-        request.with_user(self.bram).action_approve()
+        self._as(request, self.bram).action_approve()
         messages = request.sudo().message_ids
         lines = messages.filtered(lambda m: m.message_type == "notification")
         before = self._history(request)

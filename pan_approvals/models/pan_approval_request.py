@@ -1,12 +1,8 @@
 # Copyright 2026 Pantalytics B.V.
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
-import re
-
-from markupsafe import Markup
-
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
-from odoo.fields import Command
+from odoo.fields import Domain
 
 from .guard import is_own, own
 
@@ -28,9 +24,10 @@ OURS = {
     "in_order": False,
     "allow_own": False,
     "approver_ids": False,
+    "submit_round": 0,
 }
 OFFICER = "pan_approvals.group_pan_approvals_officer"
-PICTURE = re.compile(r"/web/image/(\d+)")
+MANAGER = "pan_approvals.group_pan_approvals_manager"
 
 
 class PanApprovalRequest(models.Model):
@@ -114,6 +111,7 @@ class PanApprovalRequest(models.Model):
         "user_id",
         "Ask Also",
         domain="[('share', '=', False), ('company_ids', 'in', company_id)]",
+        context={"active_test": False},  # who left is named, not skipped
     )
 
     approver_ids = fields.One2many(
@@ -126,6 +124,13 @@ class PanApprovalRequest(models.Model):
         "res.users", "Submitted By", readonly=True, copy=False, ondelete="restrict"
     )
     submit_date = fields.Datetime("Submitted On", readonly=True, copy=False)
+    submit_round = fields.Integer(
+        "Times Submitted",
+        readonly=True,
+        copy=False,
+        help="An answer says which of these it is about: what it was asked for can have "
+        "changed since.",
+    )
     decision_date = fields.Datetime("Decided On", readonly=True, copy=False)
 
     use_date = fields.Selection(related="type_id.use_date", string="Use Date")
@@ -146,6 +151,7 @@ class PanApprovalRequest(models.Model):
     )
     use_files = fields.Selection(related="type_id.use_files", string="Use Files")
     choose_approvers = fields.Selection(related="type_id.choose_approvers")
+    names_approvers = fields.Boolean(related="type_id.names_approvers")
 
     is_mine = fields.Boolean(compute="_compute_rights")
     to_answer = fields.Boolean(
@@ -153,7 +159,17 @@ class PanApprovalRequest(models.Model):
     )
     can_withdraw = fields.Boolean(compute="_compute_rights")
     can_cancel = fields.Boolean(compute="_compute_rights")
-    problem = fields.Text(compute="_compute_problem")
+    can_delegate = fields.Boolean(compute="_compute_rights")
+    # On a draft: who would be asked now.
+    approver_user_ids = fields.Many2many(
+        "res.users",
+        string="Asked",
+        compute="_compute_approvers",
+        search="_search_approver_user_ids",
+        context={"active_test": False},
+    )
+    needed = fields.Integer("Approvals Needed", compute="_compute_approvers")
+    problem = fields.Text(compute="_compute_approvers")
 
     @api.depends("number", "name")
     def _compute_display_name(self):
@@ -168,7 +184,7 @@ class PanApprovalRequest(models.Model):
     @api.depends_context("uid")
     def _compute_rights(self):
         me = self.env.user
-        officer = me.has_group(OFFICER)
+        officer, manager = me.has_group(OFFICER), me.has_group(MANAGER)
         for request in self:
             line = request.approver_ids.filtered(lambda a: a.user_id == me)
             request.is_mine = me in request._makers()
@@ -181,6 +197,11 @@ class PanApprovalRequest(models.Model):
             request.can_cancel = (request.is_mine or officer) and (
                 request.state in ("submitted", "approved")
                 or (request.state == "draft" and bool(request.submit_date))
+            )
+            request.can_delegate = (
+                request.state == "submitted"
+                and not request.is_mine
+                and (manager or line.state in ("pending", "waiting"))
             )
 
     def _search_to_answer(self, operator, value):
@@ -195,19 +216,39 @@ class PanApprovalRequest(models.Model):
             ),
         ]
 
-    @api.depends("state", "type_id", "user_id", "chosen_user_ids", "approver_ids.state")
-    def _compute_problem(self):
+    @api.depends(
+        "state",
+        "type_id",
+        "user_id",
+        "company_id",
+        "chosen_user_ids",
+        "approver_ids.state",
+        "approver_ids.user_id",
+    )
+    def _compute_approvers(self):
         for request in self:
             problems = []
-            if request.state == "draft" and request.type_id:
-                problems = request._approvers_to_ask()[1]
-            elif request.state == "submitted":
-                open_lines = request.sudo().approver_ids.filtered(
-                    lambda a: a.state in ("pending", "waiting")
-                )
-                for user in open_lines.user_id:
-                    problems += request._why_not_ask(user)
+            if request.state == "draft":
+                lines = []
+                if request.type_id:
+                    lines, problems = request._approvers_to_ask()
+                users = self.env["res.users"].browse([x["user_id"] for x in lines])
+                minimum = request.type_id.minimum
+            else:
+                lines = request.sudo().approver_ids
+                users, minimum = lines.user_id, request.minimum
+            if request.state == "submitted":
+                for line in lines:
+                    if line.state in ("pending", "waiting"):
+                        problems += request._why_not_ask(line.user_id)
+            request.approver_user_ids = users
+            request.needed = self._count_needed(lines, minimum)
             request.problem = "\n".join(problems) or False
+
+    def _search_approver_user_ids(self, operator, value):
+        if operator in Domain.NEGATIVE_OPERATORS:
+            return NotImplemented
+        return [("approver_ids.user_id", operator, value)]
 
     # Screen
 
@@ -223,16 +264,6 @@ class PanApprovalRequest(models.Model):
     def _onchange_company_id(self):
         self.currency_id = self.company_id.currency_id
 
-    @api.onchange("type_id", "user_id", "chosen_user_ids", "company_id")
-    def _onchange_approvers(self):
-        """Who will be asked, before the first save."""
-        asked = self._approvers_to_ask()[0] if self.type_id else []
-        self.approver_ids = [
-            Command.clear(),
-            *[Command.create(vals) for vals in asked],
-        ]
-        self.minimum = self.type_id.minimum
-
     # Writing
 
     @api.model
@@ -244,23 +275,20 @@ class PanApprovalRequest(models.Model):
         )
         return set(self._fields) - free
 
-    def _check_values(self, vals):
-        if is_own(self.env):
-            return
-        if any(vals.get(name) not in (None, [], start) for name, start in OURS.items()):
+    def _check_ours(self, written):
+        if written and not is_own(self.env):
             raise AccessError(
                 self.env._(
                     "The status, the number and the approvers of a request are only changed "
                     "with its buttons."
                 )
             )
-        user = vals.get("user_id")
-        if (
-            user
-            and user != self.env.uid
-            and not (self.env.user.has_group(OFFICER) or self.env.su)
-        ):
-            raise AccessError(self.env._("You can only make requests of your own."))
+
+    def _check_requester(self, users):
+        """Only an officer asks for somebody else."""
+        if self.env.su or users <= self.env.user or self.env.user.has_group(OFFICER):
+            return
+        raise AccessError(self.env._("You can only make requests of your own."))
 
     def _lock_rows(self):
         """Nobody else changes these requests until we are done. The update makes a second
@@ -291,119 +319,64 @@ class PanApprovalRequest(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        for vals in vals_list:
-            self._check_values(vals)
+        self._check_ours(
+            any(
+                vals.get(name) not in (None, [], start)
+                for vals in vals_list
+                for name, start in OURS.items()
+            )
+        )
         # Said here, because the context can have a default for each of them.
         clean = {} if is_own(self.env) else OURS
         requests = super().create([{**vals, **clean} for vals in vals_list])
-        for request in requests:
-            request._check_values({"user_id": request.user_id.id})
+        self._check_requester(requests.user_id)
         requests._adopt_files()
-        own(requests)._sync_approvers()
         return requests
 
     def write(self, vals):
         if is_own(self.env):
             return super().write(vals)
-        if vals.keys() & OURS.keys():
-            raise AccessError(
-                self.env._(
-                    "The status, the number and the approvers of a request are only changed "
-                    "with its buttons."
-                )
-            )
+        self._check_ours(vals.keys() & OURS.keys())
         content = vals.keys() & self._content_fields()
         if content:
-            self._check_values(vals)
             self._check_draft()
         files = self.sudo().file_ids if "file_ids" in vals else None
         res = super().write(vals)
+        if vals.get("user_id"):
+            self._check_requester(self.user_id)
+        if content:
+            self.check_access("write")  # not moved to where its user has no access
         if files:
             # Taken off the draft is gone, or Submit would find it on the record again.
             (files - self.sudo().file_ids).unlink()
         if "file_ids" in vals:
             self._adopt_files()
-        if content & {"type_id", "user_id", "company_id", "chosen_user_ids"}:
-            own(self)._sync_approvers()
         return res
 
+    def copy(self, default=None):
+        copies = super().copy(default)
+        for request, copy in zip(self, copies):
+            request._copy_description_files(copy)
+        return copies
+
     @api.ondelete(at_uninstall=False)
-    def _unlink_never_submitted(self):
-        if any(request.submit_date or request.state != "draft" for request in self):
+    def _unlink_allowed(self):
+        """A draft nobody saw; and for a manager what did not become an approval."""
+        manager = self.env.user.has_group(MANAGER)
+        for request in self:
+            if request.state == "draft" and not request.submit_date:
+                continue
+            if manager and request.state in ("cancelled", "refused"):
+                continue
             raise UserError(
-                self.env._("A request that was submitted cannot be deleted. Cancel it.")
+                self.env._(
+                    "A request that was submitted is not deleted. A manager can delete it "
+                    "when it is cancelled or refused."
+                )
             )
 
     def unlink(self):
-        # The history of a draft goes with it.
+        # The history goes with it.
         self.check_access("unlink")
-        self._unlink_never_submitted()
+        self._unlink_allowed()
         return super(PanApprovalRequest, own(self)).unlink()
-
-    def _adopt_files(self):
-        """A file that was uploaded before the first save has no record yet. Only the user's
-        own: anything else would open a file they cannot read."""
-        for request in self:
-            for file in request.sudo().file_ids:
-                if (file.res_model, file.res_id) == (self._name, request.id):
-                    continue
-                if file.res_id or file.res_field or file.create_uid != self.env.user:
-                    raise AccessError(
-                        self.env._("You can only add files that you upload here.")
-                    )
-                file.write({"res_model": self._name, "res_id": request.id})
-
-    def _gather_files(self):
-        """Every file on the request counts, also one from the chatter."""
-        for request in self:
-            self._check_pictures(request)
-        files = (
-            self.env["ir.attachment"]
-            .sudo()
-            .search([("res_model", "=", self._name), ("res_id", "in", self.ids)])
-            .grouped("res_id")
-        )
-        for request in self:
-            found = files.get(request.id, self.env["ir.attachment"])
-            new = found - request.file_ids
-            if new:
-                own(request).file_ids = [Command.link(file.id) for file in new]
-
-    def _check_pictures(self, request):
-        """A picture in the description that lives elsewhere can change after the approval."""
-        for src in re.findall(
-            r"""<img[^>]*?\ssrc=["']([^"']*)""", str(request.reason or "")
-        ):
-            if src.startswith("data:"):
-                continue
-            found = PICTURE.match(src)
-            file = self.env["ir.attachment"].sudo()
-            file = file.browse(int(found[1])).exists() if found else file
-            if file and not file.res_id and file.create_uid == self.env.user:
-                file.write({"res_model": self._name, "res_id": request.id})
-            elif (file.res_model, file.res_id) != (self._name, request.id):
-                raise UserError(
-                    self.env._(
-                        "Add the pictures of the description as files, or paste them."
-                    )
-                )
-
-    # History
-
-    def _log(self, bodies):
-        """One line in the chatter of each request, in one insert. bodies: {id: text}"""
-        if self:
-            own(self)._message_log_batch(bodies)
-
-    def _content_text(self):
-        """What the history has to keep of the products and files."""
-        self.ensure_one()
-        items = [
-            f"{line.quantity:g} {line.uom_id.name or ''} {line.name or ''}"
-            for line in self.line_ids
-        ] + self.file_ids.mapped("name")
-        if not items:
-            return Markup()
-        return Markup("<ul>%s</ul>") % Markup().join(
-            Markup("<li>%s</li>") % item for item in items
-        )

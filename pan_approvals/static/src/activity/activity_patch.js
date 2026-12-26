@@ -16,8 +16,14 @@ const approval = {
         return this.isApproval && state !== "done" && user_id?.id === user.userId;
     },
     async answerApproval(method) {
-        const { res_model, res_id } = this.props.activity;
-        const action = await this.env.services.orm.call(res_model, method, [[res_id]]);
+        const { res_model, res_id, pan_submit_round } = this.props.activity;
+        // Next to the form it is about what the form shows, which can be older.
+        const { data, resId, resModel } = this.env.model?.root || {};
+        const shown = resModel === res_model && resId === res_id;
+        const round = shown ? data.submit_round : pan_submit_round;
+        const action = await this.env.services.orm.call(res_model, method, [[res_id]], {
+            context: { pan_submit_rounds: [[res_id, round]] },
+        });
         const refresh = () => this.approvalAnswered();
         if (action?.type) {
             this.env.services.action.doAction(action, { onClose: refresh });

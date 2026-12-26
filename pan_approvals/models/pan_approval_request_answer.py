@@ -6,12 +6,10 @@ from markupsafe import Markup
 
 from odoo import fields, models
 from odoo.exceptions import AccessError, UserError
-from odoo.fields import Command
 
 from .guard import own
-from .pan_approval_request import OFFICER
+from .pan_approval_request import MANAGER, OFFICER
 
-MANAGER = "pan_approvals.group_pan_approvals_manager"
 OPEN = ("pending", "waiting")
 
 
@@ -56,32 +54,27 @@ class PanApprovalRequest(models.Model):
         self._check_state("draft")
         self._gather_files()
         now = fields.Datetime.now()
+        asked = []
         for request in self:
             lines = request._check_complete()
+            asked += [{**vals, "request_id": request.id} for vals in lines]
             kind = request.type_id.sudo()
             own(request).write(
                 {
                     "state": "submitted",
                     "number": request.number or kind._next_number(),
                     "submit_date": now,
+                    "submit_round": request.submit_round + 1,
                     "submitted_by_id": self.env.uid,
                     "decision_date": False,
                     "minimum": kind.minimum,
                     "in_order": kind.in_order,
                     "allow_own": kind.allow_own,
-                    "approver_ids": [
-                        Command.clear(),
-                        *[Command.create({**v, "state": "waiting"}) for v in lines],
-                    ],
                 }
             )
+        own(self.env["pan.approval.approver"]).create(asked)
         self._log(
-            {
-                r.id: self.env._("Submitted") + r.sudo()._content_text()
-                if r.line_ids or r.file_ids
-                else self.env._("Submitted")
-                for r in self
-            }
+            {r.id: self.env._("Submitted") + r.sudo()._content_text() for r in self}
         )
         self._settle()
 
@@ -134,10 +127,12 @@ class PanApprovalRequest(models.Model):
         self._check_mine()
         self._check_state("submitted", "approved", "refused", "cancelled")
         self._check_not_used()
-        own(self).write(
+        requests = own(self)
+        requests.write(
             {"state": "draft", "decision_date": False, "submitted_by_id": False}
         )
-        own(self)._sync_approvers()
+        requests.approver_ids._stop_following()
+        requests.approver_ids.unlink()
         self._log(
             {r.id: self.env._("Back to draft: all answers are cleared") for r in self}
         )
@@ -154,7 +149,7 @@ class PanApprovalRequest(models.Model):
         requests.approver_ids.filtered(lambda a: a.state in OPEN).state = "not_needed"
         self._log({r.id: self.env._("Cancelled") for r in self})
         self._sync_activities()
-        self._tell_requesters(self.env._("Cancelled"))
+        self._tell_requesters("cancelled")
 
     # The approver
 
@@ -168,8 +163,41 @@ class PanApprovalRequest(models.Model):
             )
         return lines
 
+    def _changed_since(self):
+        """What to tell somebody who answers another version than the one that waits, or False.
+
+        Every answer says which round it saw, as [[request id, round], ...] in the context: an
+        old screen would approve something else than it shows. An answer without it is refused
+        too, or this would be left out by the one caller that needs it."""
+        try:
+            seen = {int(id_): n for id_, n in self.env.context["pan_submit_rounds"]}
+        except (KeyError, TypeError, ValueError):
+            raise UserError(
+                self.env._("Open the request first: an answer is about what you saw.")
+            ) from None
+        changed = self.filtered(lambda r: seen.get(r.id) != r.submit_round)
+        if not changed:
+            return False
+        names = ", ".join(changed[:5].mapped("display_name"))
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "type": "warning",
+                "title": self.env._("Not answered"),
+                "message": self.env._("Changed after you opened it: %s", names),
+                "sticky": True,
+                "next": {"type": "ir.actions.act_window_close"},  # reloads
+            },
+        }
+
     def _answer(self, state, reason=False):
+        reason = (reason or "").strip()
+        if state == "refused" and not reason:
+            raise UserError(self.env._("Give a reason."))
         lines = self._my_lines()
+        if changed := self._changed_since():
+            return changed
         lines = lines.filtered(lambda a: a.state != state)  # a second click
         requests = self.browse(lines.request_id.ids)
         requests._check_state("submitted")
@@ -199,19 +227,22 @@ class PanApprovalRequest(models.Model):
         requests._settle()
 
     def action_approve(self):
-        self._answer("approved")
+        return self._answer("approved")
 
     def action_refuse(self, reason=False):
         """Without a reason: the window that asks for it."""
         if isinstance(reason, str) and reason.strip():
-            return self._answer("refused", reason.strip())
+            return self._answer("refused", reason)
         return {
             "type": "ir.actions.act_window",
             "name": self.env._("Refuse"),
             "res_model": "pan.approval.refuse",
             "view_mode": "form",
             "target": "new",
-            "context": {"default_request_ids": self.ids},
+            "context": {
+                "default_request_ids": self.ids,
+                "pan_submit_rounds": self.env.context.get("pan_submit_rounds"),
+            },
         }
 
     def action_withdraw(self):
@@ -242,16 +273,23 @@ class PanApprovalRequest(models.Model):
         self._log({r.id: self.env._("Withdrew the answer") for r in self})
         self._settle()
 
-    # The manager
+    # Somebody else answers
 
     def _delegate(self, old, new, reason):
-        """Somebody else answers instead of an approver who cannot."""
+        """Instead of an approver who cannot. An approver gives away their own answer only."""
         self.ensure_one()
         self._take()
-        if not self.env.user.has_group(MANAGER):
-            raise AccessError(self.env._("Only a manager of Approvals can delegate."))
+        me = self.env.user
+        if old != me and not me.has_group(MANAGER):
+            raise AccessError(
+                self.env._(
+                    "Only a manager of Approvals can delegate for somebody else."
+                )
+            )
+        if not (reason or "").strip():
+            raise UserError(self.env._("Give a reason."))
         self._check_state("submitted")
-        if self.env.user in self._makers():
+        if me in self._makers():
             raise UserError(
                 self.env._("Another manager has to delegate on your own request.")
             )
@@ -260,12 +298,15 @@ class PanApprovalRequest(models.Model):
             raise UserError(self.env._("%s has nothing to answer.", old.name))
         for problem in self._why_not_ask(new):
             raise UserError(problem)
+        if new == me != old:
+            raise UserError(self.env._("Another manager has to delegate to you."))
         if new in line.request_id.approver_ids.user_id:
             raise UserError(self.env._("%s is an approver already.", new.name))
         if not self.allow_own and new in self._makers():
             raise UserError(
                 self.env._("%s cannot approve their own request.", new.name)
             )
+        line._stop_following()
         line.write({"user_id": new.id, "instead_of_id": (line.instead_of_id or old).id})
         text = self.env._(
             "%(new)s answers instead of %(old)s: %(reason)s",
@@ -284,7 +325,7 @@ class PanApprovalRequest(models.Model):
         requests_in = defaultdict(list)
         for request in own(self):
             lines = request.approver_ids.sorted(lambda a: (a.sequence, a.id))
-            counted = lines.filtered(lambda a: not a.chosen) or lines
+            counted = lines.filtered("counts")
             still_open = lines.filtered(lambda a: a.state in OPEN)
             refused = lines.filtered(lambda a: a.state == "refused")
             approved = counted.filtered(lambda a: a.state == "approved")
@@ -312,19 +353,17 @@ class PanApprovalRequest(models.Model):
             decided = own(self.browse(ids))
             decided.write({"state": state, "decision_date": fields.Datetime.now()})
         self._sync_activities()
-        names = dict(self._fields["state"]._description_selection(self.env))
         for state, ids in requests_in.items():
-            self.browse(ids)._tell_requesters(names[state])
+            self.browse(ids)._tell_requesters(state)
 
     def _sync_activities(self):
         """One reminder for everybody whose turn it is, and none for anybody else."""
         kind = self.env.ref("pan_approvals.mail_activity_type_approval")
         activities = own(self.env["mail.activity"])
-        wanted = {
-            (line.request_id.id, line.user_id.id)
-            for line in own(self).approver_ids
-            if line.state == "pending" and line.request_id.state == "submitted"
-        }
+        turn = own(self).approver_ids.filtered(
+            lambda a: a.state == "pending" and a.request_id.state == "submitted"
+        )
+        wanted = {(line.request_id.id, line.user_id.id) for line in turn}
         have = activities.search(
             [
                 ("res_model", "=", self._name),
@@ -337,6 +376,13 @@ class PanApprovalRequest(models.Model):
         new = wanted - {(a.res_id, a.user_id.id) for a in keep}
         if not new:
             return
+        # Odoo makes them follow. Who did not already, stops when they are asked no more.
+        turn.filtered(
+            lambda a: (
+                (a.request_id.id, a.user_id.id) in new
+                and a.user_id.partner_id not in a.request_id.message_partner_ids
+            )
+        ).made_follower = True
         model = self.env["ir.model"]._get_id(self._name)
         activities.with_context(mail_activity_quick_update=True).create(
             [
@@ -354,20 +400,20 @@ class PanApprovalRequest(models.Model):
         for request_id, user_id in sorted(new):
             asked[user_id].append(request_id)
         for user_id, ids in asked.items():
-            self.browse(ids)._tell(
-                self.env["res.users"].browse(user_id), self.env._("To Approve")
-            )
+            self.browse(ids)._tell(self.env["res.users"].browse(user_id), "pending")
 
-    def _tell_requesters(self, what):
+    def _tell_requesters(self, state):
         for user, requests in self.sudo().grouped("user_id").items():
-            requests._tell(user, what)
+            requests._tell(user, state)
 
-    def _tell(self, user, what):
-        """One message to one person, however many requests it is about."""
+    def _tell(self, user, state):
+        """One message to one person, in their language, however many requests it is about."""
         user = user.sudo()
         if user == self.env.user or not user.active or not self:
             return
-        requests = own(self)
+        requests = own(self.with_context(lang=user.lang))
+        names = dict(self._fields["state"]._description_selection(requests.env))
+        what = names.get(state) or requests.env._("To Approve")
         if len(requests) == 1:
             reasons = [
                 Markup("<p>%s: %s</p>") % (line.user_id.name, line.reason)
@@ -387,9 +433,9 @@ class PanApprovalRequest(models.Model):
             for request in requests[:20]
         )
         more = len(requests) - 20
-        self.env["mail.thread"].sudo().message_notify(
+        requests.env["mail.thread"].message_notify(
             partner_ids=user.partner_id.ids,
             subject=f"{what}: {len(requests)}",
             body=Markup("<ul>%s</ul>") % shown
-            + (self.env._("And %s more", more) if more > 0 else ""),
+            + (requests.env._("And %s more", more) if more > 0 else ""),
         )

@@ -58,6 +58,11 @@ class ApprovalCase(TransactionCase):
             request.action_submit()
         return request
 
+    def _as(self, requests, user):
+        """The requests as they are on the screen of this user now."""
+        rounds = [[r.id, r.submit_round] for r in requests.sudo()]
+        return requests.with_user(user).with_context(pan_submit_rounds=rounds)
+
     def _file(self, name="quote.pdf", user=None, **vals):
         return (
             self.env["ir.attachment"]
@@ -72,6 +77,17 @@ class ApprovalCase(TransactionCase):
         """Who has a reminder on this request."""
         self.env.invalidate_all()
         return request.sudo().activity_ids.user_id
+
+    def _told(self, request, user):
+        """The messages to this person that are not in the chatter."""
+        return self.env["mail.message"].search(
+            [
+                ("message_type", "=", "user_notification"),
+                ("model", "=", request._name),
+                ("res_id", "in", request.ids),
+                ("partner_ids", "in", user.partner_id.ids),
+            ]
+        )
 
     def _history(self, request):
         return "\n".join(

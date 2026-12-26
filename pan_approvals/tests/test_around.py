@@ -2,6 +2,7 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 from datetime import datetime
 
+from odoo.addons.pan_approvals.models.guard import own
 from odoo.exceptions import AccessError, UserError
 from odoo.fields import Command
 from odoo.service.model import get_public_method
@@ -68,7 +69,7 @@ class TestAround(ApprovalCase):
         ).create(vals)
         self.assertEqual(request.state, "draft")
         self.assertFalse(request.allow_own or request.number)
-        self.assertEqual(self._answers(request), {"Bram": "new"})
+        self.assertFalse(self._answers(request))
         self._refused(lambda: request.copy({"state": "approved"}))
 
     def test_approver_lines(self):
@@ -119,8 +120,8 @@ class TestAround(ApprovalCase):
             for name in vars(klass)
             if callable(getattr(Request, name)) and not name.startswith("_")
         }
-        self.assertEqual(found - ours, {"create", "write", "unlink"})
-        for name in ("_answer", "_settle", "_delegate", "_sync_approvers", "_log"):
+        self.assertEqual(found - ours, {"create", "write", "unlink", "copy"})
+        for name in ("_answer", "_settle", "_delegate", "_adopt_file", "_log"):
             with self.assertRaises(AccessError):
                 get_public_method(self.env["pan.approval.request"], name)
 
@@ -128,7 +129,13 @@ class TestAround(ApprovalCase):
         kind = self._type(self.anna, self.bram)
         request = self._request(kind)
         self.assertEqual(self._answers(request), {"Bram": "pending"})
-        self._refused(request.action_approve)
+        self._refused(self._as(request, self.anna).action_approve)
+        # Also when a line of theirs is there, for example one that came with a migration.
+        own(self.env["pan.approval.approver"]).create(
+            {"request_id": request.id, "user_id": self.anna.id, "state": "pending"}
+        )
+        with self.assertRaisesRegex(UserError, "your own request"):
+            self._as(request, self.anna).action_approve()
 
     def test_own_request_when_required(self):
         request = self._request(self._type(self.anna, required=self.anna), submit=False)
@@ -138,7 +145,7 @@ class TestAround(ApprovalCase):
 
     def test_own_request_when_nobody_else_is_left(self):
         request = self._request(self._type(self.anna), submit=False)
-        with self.assertRaisesRegex(UserError, "1 approvals are needed and 0"):
+        with self.assertRaisesRegex(UserError, "needed: 1. People who can give one: 0"):
             request.action_submit()
 
     def test_own_request_by_choosing_oneself(self):
@@ -148,17 +155,26 @@ class TestAround(ApprovalCase):
 
     def test_own_request_when_allowed(self):
         request = self._request(self._type(self.anna, allow_own=True))
-        request.action_approve()
+        self._as(request, self.anna).action_approve()
         self.assertEqual(request.state, "approved")
 
     def test_friend_on_top_of_the_types_approvers(self):
         """Somebody the requester adds does not count for the minimum of the type."""
         kind = self._type(self.bram, self.carla, choose_approvers="optional")
         request = self._request(kind, chosen_user_ids=self.daan.ids)
-        request.with_user(self.daan).action_approve()
+        self._as(request, self.daan).action_approve()
         self.assertEqual(request.state, "submitted")
-        request.with_user(self.bram).action_approve()
+        self._as(request, self.bram).action_approve()
         self.assertEqual(request.state, "approved")
+
+    def test_friend_instead_of_the_types_approver(self):
+        """The only approver of the type asks: the friend they choose is not enough."""
+        kind = self._type(self.bram, choose_approvers="optional")
+        request = self._request(
+            kind, user=self.bram, submit=False, chosen_user_ids=self.daan.ids
+        )
+        self.assertIn("People who can give one: 0", request.problem)
+        self._refused(request.action_submit)
 
     def test_friend_when_the_type_does_not_ask(self):
         request = self._request(self.kind, submit=False, chosen_user_ids=self.daan.ids)
@@ -183,7 +199,7 @@ class TestAround(ApprovalCase):
         request.action_submit()
         self.assertEqual(request.user_id, self.daan)
         self.assertEqual(self._answers(request), {"Bram": "pending"})
-        self._refused(request.action_approve)
+        self._refused(self._as(request, self.officer).action_approve)
 
     def test_answer_for_somebody_else(self):
         request = self._request(self.kind)
@@ -195,12 +211,12 @@ class TestAround(ApprovalCase):
             self.manager,
             self.admin,
         ):
-            as_user = request.with_user(user)
+            as_user = self._as(request, user)
             self._refused(as_user.action_approve)
             self._refused(lambda r=as_user: r.action_refuse("No"))
             self._refused(as_user.action_withdraw)
-        self._refused(request.with_user(self.env.ref("base.user_root")).action_approve)
-        self._refused(request.sudo().action_approve)
+        self._refused(self._as(request, self.env.ref("base.user_root")).action_approve)
+        self._refused(self._as(request, self.anna).sudo().action_approve)
         self.assertEqual(self._answers(request), {"Bram": "pending"})
 
     def test_wizards_with_ids_of_others(self):
@@ -208,7 +224,8 @@ class TestAround(ApprovalCase):
         refuse = {"request_ids": request.ids, "reason": "No"}
         wizards = self.env["pan.approval.refuse"]
         for user in (self.anna, self.manager):
-            self._refused(wizards.with_user(user).create(refuse).action_refuse)
+            mine = self._as(request, user).env[wizards._name]
+            self._refused(mine.create(refuse).action_refuse)
         self._refused(lambda: wizards.with_user(self.daan).create(refuse))
         delegate = {
             "request_id": request.id,
@@ -217,9 +234,13 @@ class TestAround(ApprovalCase):
             "reason": "Ill",
         }
         wizards = self.env["pan.approval.delegate"]
-        for user in (self.anna, self.bram, self.officer):
-            self._refused(lambda u=user: wizards.with_user(u).create(delegate))
-        # A manager can delegate, but not to the requester.
+        for user in (self.anna, self.officer):
+            for new in (self.anna, self.daan):
+                vals = {**delegate, "new_user_id": new.id}
+                self._refused(wizards.with_user(user).create(vals).action_delegate)
+        self._refused(wizards.with_user(self.daan).create(delegate).action_delegate)
+        # The approver and a manager can, but not to the requester.
+        self._refused(wizards.with_user(self.bram).create(delegate).action_delegate)
         self._refused(wizards.with_user(self.manager).create(delegate).action_delegate)
         self.assertEqual(self._answers(request), {"Bram": "pending"})
 

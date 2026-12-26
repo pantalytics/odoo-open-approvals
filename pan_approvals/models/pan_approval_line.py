@@ -59,10 +59,12 @@ class PanApprovalLine(models.Model):
 
     def write(self, vals):
         self._check_open()
-        res = super().write(vals)
-        if "request_id" in vals:
-            self._check_open()
-        return res
+        if any(
+            line.request_id.id != vals.get("request_id", line.request_id.id)
+            for line in self
+        ):
+            raise UserError(self.env._("A product stays on its own request."))
+        return super().write(vals)
 
     @api.ondelete(at_uninstall=False)
     def _unlink_open(self):

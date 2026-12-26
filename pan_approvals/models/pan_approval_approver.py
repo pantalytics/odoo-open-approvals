@@ -6,7 +6,6 @@ from odoo.exceptions import AccessError
 from .guard import is_own
 
 ANSWERS = [
-    ("new", "New"),
     ("waiting", "Waiting"),
     ("pending", "To Approve"),
     ("approved", "Approved"),
@@ -32,8 +31,9 @@ class PanApprovalApprover(models.Model):
         "res.users", "Approver", required=True, index=True, ondelete="restrict"
     )
     required = fields.Boolean()
-    chosen = fields.Boolean("Chosen by Requester")
-    state = fields.Selection(ANSWERS, "Status", required=True, default="new")
+    counts = fields.Boolean("Counts for the Minimum", default=True)
+    made_follower = fields.Boolean(help="Follows because they were asked.")
+    state = fields.Selection(ANSWERS, "Status", required=True, default="waiting")
     answer_date = fields.Datetime("Answered On")
     reason = fields.Text()
     instead_of_id = fields.Many2one("res.users", "Instead Of", ondelete="restrict")
@@ -63,3 +63,9 @@ class PanApprovalApprover(models.Model):
     @api.ondelete(at_uninstall=False)
     def _unlink_own(self):
         self._check_own()
+
+    def _stop_following(self):
+        """Who only follows because they were asked does not read the draft after it."""
+        for user, lines in self.filtered("made_follower").grouped("user_id").items():
+            lines.request_id.message_unsubscribe(user.sudo().partner_id.ids)
+        self.made_follower = False

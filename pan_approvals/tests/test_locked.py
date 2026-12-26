@@ -33,7 +33,7 @@ class TestLocked(ApprovalCase):
         for state in ("submitted", "approved"):
             request = self._submitted()
             if state == "approved":
-                request.with_user(self.bram).action_approve()
+                self._as(request, self.bram).action_approve()
             self.assertEqual(request.state, state)
             line, file = request.line_ids, request.file_ids
             other_type = self._type(self.bram)
@@ -81,9 +81,12 @@ class TestLocked(ApprovalCase):
         draft = self._request(
             self.kind, submit=False, line_ids=[Command.create({"name": "Chair"})]
         )
+        theirs = self._request(self.kind, user=self.daan, submit=False)
         self._refused(
             lambda: draft.line_ids.write({"request_id": submitted.id}),
             lambda: submitted.line_ids.write({"request_id": draft.id}),
+            lambda: draft.line_ids.write({"request_id": theirs.id}),
+            lambda: draft.line_ids.sudo().write({"request_id": theirs.id}),
         )
         self.env.invalidate_all()
         self.assertEqual(submitted.line_ids.name, "Desk")
@@ -108,11 +111,9 @@ class TestLocked(ApprovalCase):
 
     def test_back_to_draft_opens_and_clears(self):
         request = self._submitted()
-        request.with_user(self.bram).action_approve()
+        self._as(request, self.bram).action_approve()
         request.action_draft()
-        self.assertEqual(
-            (request.state, self._answers(request)), ("draft", {"Bram": "new"})
-        )
+        self.assertEqual((request.state, self._answers(request)), ("draft", {}))
         self.cr.precommit.run()  # what was made in this transaction is not tracked
         request.write({"amount": 5000})
         request.line_ids.quantity = 3

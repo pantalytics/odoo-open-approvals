@@ -116,7 +116,14 @@ class TestRights(ApprovalCase):
             company_id=other.id,
             company_ids=[other.id],
         )
-        self.assertFalse(self._found("pan.approval.request", eva_officer, request))
+        request = self._request(
+            self._type(self.bram), line_ids=[Command.create({"name": "Desk"})]
+        )
+        for record in (request, request.approver_ids, request.line_ids):
+            self.assertFalse(self._found(record._name, eva_officer, record))
+        mine = self._request(self.kind, submit=False)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            mine.write({"company_id": other.id})
         with self.assertRaises(UserError):
             self._request(kind)
 

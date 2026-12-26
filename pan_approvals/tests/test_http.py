@@ -64,6 +64,7 @@ class TestHttp(HttpCase):
         self.assertEqual(request.state, "submitted")
 
         self.authenticate("pan_bram", "pan_bram")
-        self._method("action_approve", [request_id])
+        seen = {"context": {"pan_submit_rounds": [[request_id, request.submit_round]]}}
+        self._method("action_approve", [request_id], **seen)
         self.env.invalidate_all()
         self.assertEqual(request.state, "approved")

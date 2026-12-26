@@ -1,7 +1,6 @@
 # Copyright 2026 Pantalytics B.V.
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
-from odoo import models
-from odoo.fields import Command
+from odoo import api, models
 
 
 class PanApprovalRequest(models.Model):
@@ -52,16 +51,17 @@ class PanApprovalRequest(models.Model):
         problems = []
         asked = {}
 
-        def ask(user, required, chosen=False):
+        def ask(user, required, counts=True):
             line = asked.setdefault(
-                user, {"user_id": user.id, "required": False, "chosen": chosen}
+                user, {"user_id": user.id, "required": False, "counts": False}
             )
             line["required"] |= required
-            line["chosen"] &= chosen
+            line["counts"] |= counts
 
         if kind.choose_approvers != "no":
             for user in self.sudo().chosen_user_ids._origin:
-                ask(user, True, chosen=True)
+                # Next to approvers of the type a friend does not count for its minimum.
+                ask(user, True, counts=not kind.names_approvers)
             if kind.choose_approvers == "required" and not asked:
                 problems.append(self.env._("Choose who has to approve."))
         elif self.sudo().chosen_user_ids:
@@ -92,22 +92,20 @@ class PanApprovalRequest(models.Model):
                 else:
                     del asked[user]
         lines = [{**vals, "sequence": n} for n, vals in enumerate(asked.values(), 1)]
-        counted = [vals for vals in lines if not vals["chosen"]] or lines
+        counted = [vals for vals in lines if vals["counts"]]
         if len(counted) < kind.minimum and not problems:
             problems.append(
                 self.env._(
-                    "%(minimum)s approvals are needed and %(count)s people can give one.",
+                    "Approvals needed: %(minimum)s. People who can give one: %(count)s.",
                     minimum=kind.minimum,
                     count=len(counted),
                 )
             )
         return lines, problems
 
-    def _sync_approvers(self):
-        """The approvers of a draft follow its type."""
-        for request in self:
-            request.approver_ids = [
-                Command.clear(),
-                *[Command.create(vals) for vals in request._approvers_to_ask()[0]],
-            ]
-            request.minimum = request.type_id.minimum
+    @api.model
+    def _count_needed(self, lines, minimum):
+        """How many have to say yes: everybody who is required, and who else the minimum asks."""
+        required = [line for line in lines if line["required"]]
+        counted = [line for line in required if line["counts"]]
+        return len(required) + max(0, minimum - len(counted))

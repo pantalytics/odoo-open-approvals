@@ -3,6 +3,7 @@
 from . import guard
 from . import pan_approval_type
 from . import pan_approval_request
+from . import pan_approval_request_files
 from . import pan_approval_request_approvers
 from . import pan_approval_request_answer
 from . import pan_approval_approver
