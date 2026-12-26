@@ -125,5 +125,5 @@ Approvals, and what a small company expects of a yes.
 
 | Id | Who | What | Expected | Must | How |
 |---|---|---|---|---|---|
-| I01 | Administrator | Installs and uninstalls both modules | No error in the log; orders, contacts and products stay | must | tools/ci_test.sh, both modules and the app alone; hand: orders and products after it |
+| I01 | Administrator | Installs and uninstalls both modules | No error in the log; orders, contacts and products stay | must | tools/ci_test.sh, both modules and the app alone; hand: orders, contacts and products counted before and after |
 | I03 | Manager | Opens the types and requests that came from Enterprise | Everything in docs/DESIGN.md's table is there | must | todo: the table is there, Migrate's part is not built |

@@ -92,7 +92,8 @@ What the list above left open. The rule each time: the simplest that protects th
 28. Purchase: whoever buys reads the approved requests of types that create orders. One request for quotation
     per vendor; a line without a vendor asks for one. Lines of such a type have a product. An
     ordered request is not taken back until its orders are cancelled.
-29. A type with requests is archived, not deleted.
+29. A type with requests is archived, not deleted. Who approves and the other rules of a type are in its history when they
+    change.
 
 ## Coming from Enterprise
 

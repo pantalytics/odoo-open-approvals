@@ -1,5 +1,9 @@
 # Copyright 2026 Pantalytics B.V.
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+from collections import defaultdict
+
+from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
@@ -202,3 +206,57 @@ class PanApprovalTypeApprover(models.Model):
                         line.user_id.name,
                     )
                 )
+
+    # Who may approve is as important as the approval: each change is in the history of the type.
+
+    def _describe(self):
+        self.ensure_one()
+        if self.required:
+            return self.env._("%s, required", self.user_id.name)
+        return self.user_id.name
+
+    def _log_approvers(self, changes):
+        """`changes`: a list of (type, text)."""
+        bodies = defaultdict(list)
+        for kind, text in changes:
+            bodies[kind.id].append(text)
+        if bodies:
+            self.env["pan.approval.type"].browse(bodies)._message_log_batch(
+                {id_: Markup("<br/>").join(texts) for id_, texts in bodies.items()}
+            )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        lines = super().create(vals_list)
+        lines._log_approvers(
+            [
+                (x.type_id, self.env._("Approver added: %s", x._describe()))
+                for x in lines
+            ]
+        )
+        return lines
+
+    def write(self, vals):
+        before = {line: (line.type_id, line._describe()) for line in self}
+        res = super().write(vals)
+        changes = []
+        for line, (kind, text) in before.items():
+            if (line.type_id, line._describe()) != (kind, text):
+                changes += [
+                    (kind, self.env._("Approver removed: %s", text)),
+                    (
+                        line.type_id,
+                        self.env._("Approver added: %s", line._describe()),
+                    ),
+                ]
+        self._log_approvers(changes)
+        return res
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_log(self):
+        self._log_approvers(
+            [
+                (x.type_id, self.env._("Approver removed: %s", x._describe()))
+                for x in self
+            ]
+        )

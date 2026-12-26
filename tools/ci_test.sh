@@ -76,8 +76,7 @@ run() {
   # Uninstalling the app takes the purchase part with it.
   odoo "$db" shell --no-http --log-level=info <<'PYTHON' >"$log" 2>&1 || { cat "$log"; fail "uninstall stopped."; }
 kind = env.ref("pan_approvals.type_general")
-kind.allow_own = True
-request = env["pan.approval.request"].create({"name": "CI", "type_id": kind.id, "chosen_user_ids": [(4, env.uid)]})
+request = env["pan.approval.request"].create({"name": "CI", "type_id": kind.id, "chosen_user_ids": [(4, 2)]})
 request.action_submit()
 env["ir.attachment"].create({"name": "a.txt", "raw": b"a", "res_model": request._name, "res_id": request.id})
 env.cr.commit()

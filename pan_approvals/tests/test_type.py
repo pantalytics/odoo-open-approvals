@@ -75,3 +75,24 @@ class TestType(ApprovalCase):
         kind.number_prefix = "AP"
         self.assertEqual(self._request(kind).number, "AP0002")
         self.assertFalse(self._request(self._type(self.bram)).number)
+
+    def test_who_may_approve_is_in_the_history(self):
+        kind = self._type(self.bram, self.carla)
+        as_manager = kind.with_user(self.manager)
+        bram, carla = as_manager.approver_ids
+        before = kind.message_ids
+        as_manager.write(
+            {
+                "approver_ids": [
+                    Command.update(
+                        bram.id, {"user_id": self.daan.id, "required": True}
+                    ),
+                    Command.delete(carla.id),
+                ]
+            }
+        )
+        added = kind.message_ids - before
+        history = " ".join(added.mapped("body"))
+        self.assertEqual(added.author_id, self.manager.partner_id)
+        for text in ("removed: Bram", "added: Daan, required", "removed: Carla"):
+            self.assertIn(text, history)
