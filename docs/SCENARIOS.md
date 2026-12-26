@@ -123,8 +123,8 @@ Approvals, and what a small company expects of a yes.
 | C04 | Employee | Saves in an old tab after submitting in another | Refused; nothing changes | must | browser C02 |
 | C05 | Employee | Asks on a phone, 390 wide | Tile, fields and Submit without scrolling sideways | must | browser P01. Odoo's own chatter buttons are wider than 390, as on its other forms |
 | C06 | Approver | Answers on a phone, 390 wide | Approve and Refuse are on the first screen | must | browser P02. On the form Refuse is behind the menu next to Approve, and in the activity |
-| C07 | Approver | Approves 500 requests in one action | Within seconds; the number of queries does not follow the number of requests | must | unit test_queries_do_not_follow_the_number (Submit and Back to Draft too); hand: 0.7 s and 59 queries for 500 |
-| C08 | Officer | Opens All Requests with 50,000 requests | Within a few seconds | | hand: 50,536 requests, the list in 0.03 s, To Approve with 16,667 waiting in 0.7 s, on the server without the browser |
+| C07 | Approver | Approves 500 requests in one action | Within seconds; the number of queries does not follow the number of requests | must | unit test_queries_do_not_follow_the_number (Submit and Back to Draft too); hand: 0.6 s and 60 queries for 500, Back to Draft 43; Submit 608, because each takes a number |
+| C08 | Officer | Opens All Requests with 50,000 requests | Within a few seconds | | hand: 50,500 requests, the list in 0.03 s, To Approve with 16,667 waiting in 1.0 s, on the server without the browser |
 
 ## Purchase
 
