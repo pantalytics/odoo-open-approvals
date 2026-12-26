@@ -69,7 +69,7 @@ Approvals, and what a small company expects of a yes.
 |---|---|---|---|---|---|
 | X01 | Employee | Writes or creates with a state, a number, an answer or a minimum over RPC, also with default values in the context | Refused, also for a manager and with superuser rights | must | unit test_state_and_answers_are_not_written, test_created_as_approved |
 | X02 | Employee | Creates, changes or deletes an approver line over RPC | Refused, also for a manager | must | unit test_approver_lines |
-| X03 | Employee | Changes amount, lines, files, type or approvers after Submit, on the request or directly on the line or file | Refused. After Back to Draft and a new Submit, the history says what was asked for each time | must | unit test_content, test_history_says_what_was_asked; browser E05 |
+| X03 | Employee | Changes amount, lines, files, type or approvers after Submit, on the request or directly on the line or file | Refused. After Back to Draft and a new Submit, the history says what was asked for each time, without what is empty or did not change in the description | must | unit test_content, test_history_says_what_was_asked, test_history_is_short; browser E05 |
 | X04 | Employee | Deletes or replaces a file by the attachment itself or by the chatter | Refused | must | unit test_content, test_deleting_the_message_does_not_delete_the_file, test_files_and_methods, test_file_in_the_description |
 | X05 | Employee | Moves a line onto another request, also a draft of a colleague; or moves a request to a company they are not in | Refused | must | unit test_line_moved_between_requests, test_companies; browser C04 |
 | X06 | Employee | Approves their own request: as approver, as the one who made it for somebody else, by delegation | Refused, unless the type allows it | must | unit the tests test_own_request_*, test_made_for_a_colleague, test_wizards_with_ids_of_others |
@@ -85,6 +85,7 @@ Approvals, and what a small company expects of a yes.
 | X16 | Employee | Guesses a private method over RPC, or passes our internal context key | Refused | must | unit test_our_context_key_from_outside, test_only_these_methods_answer_the_outside, test_files_and_methods |
 | X17 | Employee | Is the only approver of the type, asks, and chooses a friend | Refused: the friend does not count for the type | must | unit test_friend_instead_of_the_types_approver, test_friend_on_top_of_the_types_approvers |
 | X18 | Employee | Makes an Approval activity by hand for a colleague | Refused | | unit test_activity_made_by_hand |
+| X19 | Administrator | An automation rule makes an Approval activity, on a request or on a contact | The record opens; it has Odoo's own buttons, not Approve and Refuse | | unit test_activity_that_a_rule_made; browser E23 |
 
 ## Absence and people who leave
 
@@ -106,7 +107,7 @@ Approvals, and what a small company expects of a yes.
 |---|---|---|---|---|---|
 | R01 | Officer | Opens All Requests | All of the companies they may see; cannot answer for others | must | unit test_who_reads, test_answer_for_somebody_else, test_companies |
 | R02 | Officer | Cancels a request of somebody who left | Cancelled; the requester is told | | unit test_officer_cancels |
-| R07 | Manager | Deletes a cancelled or refused request of somebody who has to be forgotten | Gone with its history; an approved one, or by an officer, is refused | | unit test_delete_and_duplicate |
+| R07 | Manager | Deletes a cancelled or refused request of somebody who has to be forgotten | Gone with its history; one that was ever approved, or by an officer, is refused | must | unit test_delete_and_duplicate |
 | R08 | Manager | Looks for the requests of one approver, or of a period | Types a name in the search; filter Decided On | | browser E22 |
 | R03 | Employee | Opens Configuration or a type over RPC to change it | Not there; refused | | unit test_types_are_the_managers; browser E03 |
 | R04 | User of company A | Looks for requests and types of company B | Not there | must | unit test_companies |
@@ -140,6 +141,8 @@ Approvals, and what a small company expects of a yes.
 | P08 | Buyer | Merges RFQs of several requests | Each request is ordered once, on the order that stays | must | unit test_merged_orders, test_merged_order_with_the_same_product_twice |
 | P09 | Buyer | Cancels an RFQ, orders again, and sets the first one back to RFQ or confirms it | Refused: it would be ordered twice | must | unit test_cancelled_order_comes_back |
 | P10 | Buyer | Sets a cancelled order back while its request is a draft again or refused | Refused | must | unit test_order_of_a_request_that_is_not_approved_any_more |
+| P11 | Buyer | Makes an alternative of the RFQ (Purchase Agreements), confirms that one and cancels the first | Ordered once; confirming both is refused, also by a quantity afterwards | must | unit test_alternative_is_ordered_instead, test_one_of_the_alternatives |
+| P12 | Buyer | Wants another vendor than the approved one in Create RFQ | Read-only: only what is missing is asked | | unit test_vendor_that_was_approved |
 
 ## Install, removal, coming from Enterprise
 

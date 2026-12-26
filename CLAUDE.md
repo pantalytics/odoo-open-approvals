@@ -16,7 +16,10 @@ Documents and others.
 
 In `pan_approvals/models/`: `guard.py` is how our methods write what nobody
 else may; `pan_approval_request.py` the fields and what is locked;
-`..._approvers.py` who is asked; `..._answer.py` the buttons.
+`..._approvers.py` who is asked; `..._answer.py` the buttons; `..._files.py`
+the files, what a description may load, and the text of the history;
+`mail_activity.py` the reminder. In `pan_approvals_purchase/models/`:
+`pan_approval.py` makes the orders, `purchase_order.py` keeps them linked.
 
 ## Checks
 

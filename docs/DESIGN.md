@@ -67,9 +67,11 @@ What the list above left open. The rule each time: the simplest that protects th
     no change.
 14. Lines that Odoo writes in the history cannot be changed or deleted. What a user posts is always a comment of
     their own. Submit writes everything that was asked for in the history: every field that is filled in, the
-    products, the names of the files and the description.
+    products, the names of the files, who is asked, and the description. When the description is the same as at the
+    Submit before, it only says so.
 15. A draft that was never submitted can be deleted by its requester. After Submit only a manager deletes, and only what
-    is cancelled or refused: somebody may have to be forgotten. Never an approved request.
+    is cancelled or refused: somebody may have to be forgotten. Never what was approved once, also not after it was
+    taken back, cancelled or refused since.
 
 **Who answers**
 
@@ -107,12 +109,15 @@ What the list above left open. The rule each time: the simplest that protects th
 27. The four starter types let the requester choose the approvers, because at install nobody is known.
 28. Purchase: whoever buys reads the approved requests of types that create orders. One request for quotation
     per vendor. A line can be only a description: the buyer chooses the product, and the vendor when there is none,
-    at Create RFQ. The history says which product that was. An ordered request is not taken back until its orders are cancelled.
+    at Create RFQ, never another vendor than the approved one. The history says which product that was. An ordered request is not taken back until its orders are cancelled.
 29. A type with requests is archived, not deleted. Everything on it that decides what is asked and who approves is in its
     history when it changes: the approvers and their order, the minimum, the fields, the prefix, the company.
 30. An order line remembers which approved lines it is for, also when Odoo merges orders and after the order is
     cancelled. A cancelled order does not come back when its request is not approved any more, or was ordered again.
-31. Only Submit makes the activity Approval. One that is there anyway, without a pending answer behind it, can be closed.
+    An alternative (Purchase Agreements) of an order is for the same approval, line by line on the product. Alternatives
+    can wait next to each other; each approved line is ordered from one of them.
+31. Only Submit makes the activity Approval. One that is there anyway, without a pending answer behind it or on another
+    model (an automation rule), has Odoo's own buttons and can be closed.
 
 ## Coming from Enterprise
 

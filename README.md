@@ -55,7 +55,7 @@ Uninstalling the app removes the requests and their history.
 |---|---|---|
 | Every internal user | Their own requests and those they answer or follow | Asks; answers what waits for them, or delegates it |
 | Officer | All requests of their companies | Makes a request for somebody else, cancels |
-| Manager | The same | Makes types, delegates the answer of somebody else, deletes cancelled and refused requests |
+| Manager | The same | Makes types, delegates the answer of somebody else, deletes cancelled and refused requests that were never approved |
 
 ## Layout
 
