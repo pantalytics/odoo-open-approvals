@@ -1,6 +1,9 @@
 # Copyright 2026 Pantalytics B.V.
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+from lxml import etree
+
 from odoo.exceptions import AccessError, UserError
+from odoo.tools.safe_eval import safe_eval
 
 from .common import ApprovalCase
 
@@ -59,18 +62,8 @@ class TestPeople(ApprovalCase):
         self.env.invalidate_all()
         self.assertIn("Bram is no longer a user", request.problem)
         search = self.env.ref("pan_approvals.pan_approval_request_view_search")
-        self.assertIn('name="approver_gone"', search.arch)
-        gone = [
-            ("state", "=", "submitted"),
-            (
-                "approver_ids",
-                "any",
-                [
-                    ("state", "in", ["pending", "waiting"]),
-                    ("user_id.active", "=", False),
-                ],
-            ),
-        ]
+        node = etree.fromstring(search.arch).find(".//filter[@name='approver_gone']")
+        gone = safe_eval(node.get("domain"))
         requests = self.env["pan.approval.request"].with_user(self.manager)
         self.assertEqual(requests.search(gone), request)
         self._delegate(request, self.bram, self.carla)

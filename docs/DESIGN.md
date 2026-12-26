@@ -21,7 +21,7 @@ to what, and when. It also takes over the requests of an Odoo that comes from En
 
 | Module | What | Licence |
 |---|---|---|
-| `pan_approvals` | Types, requests, approvers, screens. Depends on `mail`, `hr` only if it proves needed, `product` | LGPL-3 |
+| `pan_approvals` | Types, requests, approvers, screens. Depends on `mail` and `product`; uses Employees when it is installed | LGPL-3 |
 | `pan_approvals_purchase` | Installs itself with `purchase`: a request for products becomes a purchase order | LGPL-3 |
 
 Approval on orders, invoices and other documents is not this app: OCA's `base_tier_validation` does that.
@@ -44,6 +44,92 @@ Approval on orders, invoices and other documents is not this app: OCA's `base_ti
 8. Standard words only: Approval Type, Request, Approver, Submit, Approve, Refuse, Withdraw, Cancel. Reminders are Odoo's activities.
    Asking and answering by e-mail: no answer links in mail that work without login.
 9. Large numbers: 50,000 requests, 500 in one action; no loop of a query per request.
+
+## Decisions made while building
+
+What the list above left open. The rule each time: the simplest that protects the approval.
+
+**What cannot be written**
+
+10. The state, the number, the rules and the answers are written by our methods only. They pass an object that
+    exists only inside the server, so no value sent over the API can stand in for it. This holds for managers
+    and for superuser rights too. Migrate therefore loads with SQL.
+11. Every method that changes a request locks its row first, and so does every change of a line or file. Of two
+    at the same moment, the second starts again with what the first left.
+12. The minimum, the order, "own requests" and the approvers are copied to the request at Submit. A later change
+    of the type does not touch requests that wait.
+13. All files on the request at Submit are part of it and are locked, also those from the chatter. A file added
+    later is not in Files. A link does not count as a required file. A picture in the description must be on
+    this server and belongs to the files as well.
+14. Lines that Odoo writes in the history cannot be changed or deleted. What a user posts is always a comment of
+    their own. Submit writes the products and the names of the files in the history.
+15. A request that was submitted once is never deleted, by nobody. A draft that never was can be.
+
+**Who answers**
+
+16. Own request: the one it is for, the one who made it and the one who submitted it. When the type forbids it and one
+    of them is a required approver, Submit is refused; when optional, they are left out, and the minimum
+    must still be reachable.
+17. Approvers the requester chooses are all required. They count for the minimum only when the type names nobody
+    itself, so a friend cannot fill the minimum.
+18. In order: chosen by the requester first, then the manager, then those of the type.
+19. Only an Officer makes a request for somebody else. Only who made or submitted it submits it or takes it back; an
+    Officer may cancel.
+20. An approver who is archived, has no access to the company or is no internal user stops Submit, by name. If it
+    happens while a request waits, the request says so and All Requests has the filter Approver Left.
+21. Only a Manager delegates, with a reason, and not on their own request.
+22. Withdraw is possible after the outcome too, until it was used for an order. In order: not once a
+    later one answered.
+23. A refusal has a reason. An answer on many requests at once is all or nothing. A second click changes nothing.
+
+**Around it**
+
+24. Employees is no dependency: the setting Employee's Manager is on the type only when it is installed. No manager
+    there means Submit is refused, not skipped.
+25. One notification per person per action, however many requests. No links in it that answer without login.
+26. The number is given at the first Submit and kept.
+27. The four starter types let the requester choose the approvers, because at install nobody is known.
+28. Purchase: whoever buys reads the approved requests of types that create orders. One request for quotation
+    per vendor; a line without a vendor asks for one. Lines of such a type have a product. An
+    ordered request is not taken back until its orders are cancelled.
+29. A type with requests is archived, not deleted.
+
+## Coming from Enterprise
+
+Column names of an Odoo 18.0 database, and where Migrate puts them. Not built or tried yet: these are the places.
+Which value of a selection becomes which of ours is decided by whoever builds the load, from the data itself.
+
+| From | To |
+|---|---|
+| **approval_category** | **pan.approval.type** |
+| id, name, description, active, sequence, company_id | the same |
+| approval_minimum | minimum |
+| approver_sequence | in_order |
+| manager_approval | use_manager |
+| has_date, has_period, has_quantity, has_amount, has_reference, has_partner, has_location | use_date and so on |
+| has_product | use_products |
+| requirer_document | use_files |
+| approval_type | creates_order |
+| automated_sequence, sequence_code, sequence_id | number_prefix and sequence_id; empty without automated_sequence |
+| has_payment_method | No place: a request has no column for a payment method, so it only asked for something nobody stored |
+| **approval_category_approver** | **pan.approval.type.approver** |
+| id, category_id, user_id, required, sequence | type_id for category_id, the rest the same |
+| **approval_request** | **pan.approval.request** |
+| id, name, reason, reference, location, partner_id, company_id, quantity, amount, date, date_start, date_end | the same |
+| category_id, request_owner_id, date_confirmed | type_id, user_id, submit_date |
+| request_status | state |
+| **approval_approver** | **pan.approval.approver** |
+| id, request_id, user_id, required, sequence | the same |
+| status | state |
+| company_id | No place: always the company of the request |
+| **approval_product_line** | **pan.approval.line** |
+| id, product_id, quantity | the same |
+| approval_request_id, product_uom_id, description | request_id, uom_id, name |
+| purchase_order_line_id, seller_id | purchase_line_id, vendor_id (the partner of that vendor line) |
+| company_id | No place: always the company of the request |
+| warehouse_id | No place: an order has its own Deliver To. Migrate names the requests that had one |
+
+After loading, `minimum` and `in_order` on the request are taken from its type, and its files are put in `file_ids`.
 
 ## Rules
 

@@ -270,10 +270,12 @@ class PanApprovalRequest(models.Model):
         self.env.cr.execute(
             "SELECT id FROM pan_approval_request WHERE id = ANY(%s) ORDER BY id FOR UPDATE",
             [self.ids],
+            log_exceptions=False,  # Odoo tries again by itself
         )
         self.env.cr.execute(
             "UPDATE pan_approval_request SET write_date = write_date WHERE id = ANY(%s)",
             [self.ids],
+            log_exceptions=False,  # Odoo tries again by itself
         )
 
     def _check_draft(self):

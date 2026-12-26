@@ -2,6 +2,7 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 from odoo.exceptions import AccessError, UserError
 from odoo.fields import Command
+from odoo.tools.safe_eval import safe_eval
 
 from .common import ApprovalCase
 
@@ -38,6 +39,15 @@ class TestRights(ApprovalCase):
         self.assertFalse(request.with_user(self.daan)._filtered_access("read"))
         request.with_user(self.daan).message_subscribe(self.daan.partner_id.ids)
         self.assertNotIn(self.daan.partner_id, request.sudo().message_partner_ids)
+
+    def test_my_requests(self):
+        mine = self._request(self.kind)
+        theirs = self._request(self._type(self.anna), user=self.daan)
+        action = self.env.ref("pan_approvals.pan_approval_request_action_mine")
+        domain = safe_eval(action.domain, {"uid": self.anna.id})
+        self.assertEqual(theirs.with_user(self.anna).name, "A laptop")
+        found = self.env["pan.approval.request"].with_user(self.anna).search(domain)
+        self.assertEqual(found, mine)
 
     def test_approver_does_not_see_a_draft(self):
         draft = self._request(self.kind, submit=False)
