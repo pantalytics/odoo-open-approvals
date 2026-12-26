@@ -6,7 +6,7 @@ from odoo.exceptions import UserError
 from .guard import is_own
 
 # What Odoo itself writes on a file without changing what is in it.
-HARMLESS = {"access_token", "index_content"}
+HARMLESS = {"access_token", "index_content", "thumbnail"}
 
 
 class IrAttachment(models.Model):
@@ -31,8 +31,15 @@ class IrAttachment(models.Model):
                 )
             )
 
+    def _pan_changes(self, name, value):
+        """Odoo writes the same content again when an administrator moves the storage."""
+        if name not in ("raw", "datas", "mimetype"):
+            return True
+        files = self.sudo().with_context({})  # bin_size would give the size
+        return any(file[name] != value for file in files)
+
     def write(self, vals):
-        if vals.keys() - HARMLESS:
+        if any(self._pan_changes(name, vals[name]) for name in vals.keys() - HARMLESS):
             self._pan_check_approval_files()
         return super().write(vals)
 

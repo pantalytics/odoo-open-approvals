@@ -1,6 +1,7 @@
 # Copyright 2026 Pantalytics B.V.
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 from odoo import api, fields, models
+from odoo.addons.mail.tools.discuss import Store
 from odoo.exceptions import UserError
 
 from .guard import is_own
@@ -23,8 +24,39 @@ class MailActivity(models.Model):
     def _pan_check_approval(self):
         if self.env.su or is_own(self.env):
             return
-        if any(a.active and a.activity_category == "pan_approval" for a in self.sudo()):
+        ours = self.sudo().filtered(
+            lambda a: a.active and a.activity_category == "pan_approval"
+        )
+        requests = self.env["pan.approval.request"].sudo().browse(ours.mapped("res_id"))
+        waits = {
+            (line.request_id.id, line.user_id)
+            for line in requests.exists().approver_ids
+            if line.state == "pending"
+        }
+        if any((a.res_id, a.user_id) in waits for a in ours):
             raise UserError(self.env._("Approve or refuse the request."))
+
+    def _pan_check_by_hand(self):
+        """Only Submit asks for an approval: one made by hand has no request behind it."""
+        if self.env.su or is_own(self.env):
+            return
+        if any(a.activity_category == "pan_approval" for a in self.sudo()):
+            raise UserError(self.env._("Submit a request to ask for an approval."))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        activities = super().create(vals_list)
+        activities._pan_check_by_hand()
+        return activities
+
+    def _to_store_defaults(self, target):
+        return super()._to_store_defaults(target) + [
+            Store.Attr(
+                "pan_submit_round",
+                lambda a: a.env[a.res_model].sudo().browse(a.res_id).submit_round,
+                predicate=lambda a: a.activity_category == "pan_approval",
+            )
+        ]
 
     def write(self, vals):
         if vals.keys() & {
@@ -35,7 +67,10 @@ class MailActivity(models.Model):
             "user_id",
         }:
             self._pan_check_approval()
-        return super().write(vals)
+        res = super().write(vals)
+        if "activity_type_id" in vals:
+            self._pan_check_by_hand()
+        return res
 
     def _action_done(self, feedback=False, attachment_ids=None):
         self._pan_check_approval()
@@ -44,3 +79,13 @@ class MailActivity(models.Model):
     @api.ondelete(at_uninstall=False)
     def _unlink_pan_approval(self):
         self._pan_check_approval()
+
+
+class MailActivitySchedule(models.TransientModel):
+    _inherit = "mail.activity.schedule"
+
+    # Odoo's own domain, without what only Submit can make.
+    activity_type_id = fields.Many2one(
+        domain="[('category', '!=', 'pan_approval'), "
+        "'|', ('res_model', '=', False), ('res_model', '=', res_model)]"
+    )
