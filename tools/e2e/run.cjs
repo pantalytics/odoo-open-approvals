@@ -322,11 +322,15 @@ async function approver(id) {
     await check("E23", "an Approval activity on a contact opens, and has Odoo's own buttons", async () => {
         const contact = await admin.create("res.partner", {name: `Contact${TAG}`});
         const [model] = await admin.call("ir.model", "search", [[["model", "=", "res.partner"]]]);
-        await admin.create("mail.activity", {
-            res_model_id: model,
-            res_id: contact,
-            user_id: people.bram.id,
-            activity_type_id: await admin.ref("pan_approvals.mail_activity_type_approval"),
+        // As an automation rule does it: with superuser rights.
+        const rule = await admin.create("ir.actions.server", {
+            name: `Rule${TAG}`,
+            model_id: model,
+            state: "code",
+            code: `record.sudo().activity_schedule("pan_approvals.mail_activity_type_approval", user_id=${people.bram.id})`,
+        });
+        await admin.call("ir.actions.server", "run", [[rule]], {
+            context: {active_model: "res.partner", active_id: contact, active_ids: [contact]},
         });
         await seat.go(`odoo/res.partner/${contact}`);
         const activity = page.locator(".o-mail-Activity");
