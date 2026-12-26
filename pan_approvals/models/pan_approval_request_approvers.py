@@ -1,0 +1,113 @@
+# Copyright 2026 Pantalytics B.V.
+# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+from odoo import models
+from odoo.fields import Command
+
+
+class PanApprovalRequest(models.Model):
+    """Who has to answer a request, from its type."""
+
+    _inherit = "pan.approval.request"
+
+    def _makers(self):
+        """The people whose own request this is, also when somebody made it for them."""
+        self.ensure_one()
+        return self.user_id | self.create_uid | self.submitted_by_id
+
+    def _why_not_ask(self, user):
+        """Why this user cannot answer, as a list of at most one reason."""
+        self.ensure_one()
+        user = user.sudo()
+        if not user.active:
+            return [self.env._("%s is no longer a user and cannot approve.", user.name)]
+        if user.share or self.company_id not in user.company_ids:
+            return [
+                self.env._(
+                    "%(user)s has no access to %(company)s and cannot approve.",
+                    user=user.name,
+                    company=self.company_id.name,
+                )
+            ]
+        return []
+
+    def _manager(self):
+        """The requester's manager in Employees, when that app is installed."""
+        self.ensure_one()
+        if "hr.employee" not in self.env:
+            return self.env["res.users"]
+        employee = self.env["hr.employee"].sudo()
+        return employee.search(
+            [
+                ("user_id", "=", self.user_id.id),
+                ("company_id", "=", self.company_id.id),
+            ],
+            limit=1,
+        ).parent_id.user_id
+
+    def _approvers_to_ask(self):
+        """The approver lines this request gets when it is submitted now, and what is wrong
+        with them. In this order: who the requester chose, the manager, the type's own."""
+        self.ensure_one()
+        kind = self.type_id.sudo()
+        problems = []
+        asked = {}
+
+        def ask(user, required, chosen=False):
+            line = asked.setdefault(
+                user, {"user_id": user.id, "required": False, "chosen": chosen}
+            )
+            line["required"] |= required
+            line["chosen"] &= chosen
+
+        if kind.choose_approvers != "no":
+            for user in self.sudo().chosen_user_ids._origin:
+                ask(user, True, chosen=True)
+            if kind.choose_approvers == "required" and not asked:
+                problems.append(self.env._("Choose who has to approve."))
+        elif self.sudo().chosen_user_ids:
+            problems.append(self.env._("This approval type has its own approvers."))
+        if kind.use_manager != "no":
+            manager = self._manager()
+            if manager:
+                ask(manager, kind.use_manager == "required")
+            else:
+                problems.append(
+                    self.env._(
+                        "%s has no manager in Employees.", self.user_id.sudo().name
+                    )
+                )
+        for line in kind.approver_ids:
+            ask(line.user_id, line.required)
+
+        makers = self._makers() if self.id else self._makers() | self.env.user
+        for user in list(asked):
+            problems += self._why_not_ask(user)
+            if user in makers and not kind.allow_own:
+                if asked[user]["required"]:
+                    problems.append(
+                        self.env._(
+                            "%s cannot approve their own request.", user.sudo().name
+                        )
+                    )
+                else:
+                    del asked[user]
+        lines = [{**vals, "sequence": n} for n, vals in enumerate(asked.values(), 1)]
+        counted = [vals for vals in lines if not vals["chosen"]] or lines
+        if len(counted) < kind.minimum and not problems:
+            problems.append(
+                self.env._(
+                    "%(minimum)s approvals are needed and %(count)s people can give one.",
+                    minimum=kind.minimum,
+                    count=len(counted),
+                )
+            )
+        return lines, problems
+
+    def _sync_approvers(self):
+        """The approvers of a draft follow its type."""
+        for request in self:
+            request.approver_ids = [
+                Command.clear(),
+                *[Command.create(vals) for vals in request._approvers_to_ask()[0]],
+            ]
+            request.minimum = request.type_id.minimum

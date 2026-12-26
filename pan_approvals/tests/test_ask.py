@@ -1,0 +1,174 @@
+# Copyright 2026 Pantalytics B.V.
+# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+from datetime import datetime
+
+from odoo.exceptions import UserError
+from odoo.fields import Command
+from odoo.tests import Form
+
+from .common import ApprovalCase
+
+
+class TestAsk(ApprovalCase):
+    def test_from_tile_to_submitted(self):
+        kind = self._type(self.bram, use_amount="required")
+        action = kind.with_user(self.anna).action_new_request()
+        requests = self.env["pan.approval.request"].with_user(self.anna)
+        with Form(requests.with_context(**action["context"])) as form:
+            form.name = "A laptop"
+            form.amount = 1200
+            self.assertEqual(form.approver_ids._records[0]["user_id"], self.bram.id)
+        request = form.record
+        self.assertEqual((request.user_id, request.state), (self.anna, "draft"))
+        request.action_submit()
+        self.assertEqual(request.state, "submitted")
+        self.assertEqual(self._reminded(request), self.bram)
+
+    def test_everything_missing_is_named(self):
+        uses = {
+            f"use_{name}": "required"
+            for name in (
+                "date",
+                "period",
+                "amount",
+                "quantity",
+                "partner",
+                "reference",
+                "location",
+                "products",
+                "files",
+            )
+        }
+        request = self._request(self._type(self.bram, **uses), submit=False)
+        with self.assertRaisesRegex(
+            UserError,
+            "Date, Period, Amount, Quantity, Contact, Reference, Location, Products, Files",
+        ):
+            request.action_submit()
+        now = datetime(2027, 1, 4, 9)
+        request.write(
+            {
+                "date": now,
+                "date_start": now,
+                "date_end": now,
+                "amount": 1,
+                "quantity": 1,
+                "partner_id": self.bram.partner_id.id,
+                "reference": "A",
+                "location": "Utrecht",
+                "line_ids": [Command.create({"name": "Desk"})],
+                "file_ids": self._file().ids,
+            }
+        )
+        request.action_submit()
+        self.assertEqual(request.state, "submitted")
+
+    def test_link_is_not_a_file(self):
+        kind = self._type(self.bram, use_files="required")
+        link = self._file(raw=False, type="url", url="https://example.com/a.pdf")
+        request = self._request(kind, submit=False, file_ids=link.ids)
+        with self.assertRaisesRegex(UserError, "Files"):
+            request.action_submit()
+
+    def test_values_that_cannot_be(self):
+        kind = self._type(self.bram)
+        for vals in (
+            {"date_start": datetime(2027, 1, 5), "date_end": datetime(2027, 1, 4)},
+            {"amount": -1},
+            {"quantity": -1},
+            {"line_ids": [Command.create({"name": "Desk", "quantity": 0})]},
+            {"line_ids": [Command.create({})]},
+        ):
+            request = self._request(kind, submit=False, **vals)
+            with self.assertRaises(UserError):
+                request.action_submit()
+
+    def test_file_from_before_the_first_save(self):
+        file = self._file()
+        request = self._request(self._type(self.bram), file_ids=file.ids)
+        self.assertEqual((file.res_model, file.res_id), (request._name, request.id))
+        self.assertEqual(file.with_user(self.bram).raw, b"first")
+
+    def test_file_from_the_chatter_counts_too(self):
+        kind = self._type(self.bram, use_files="required")
+        request = self._request(kind, submit=False)
+        file = self._file(res_model=request._name, res_id=request.id)
+        request.action_submit()
+        self.assertEqual(request.file_ids, file)
+
+    def test_file_taken_off_the_draft_stays_off(self):
+        keep, drop = self._file("keep.pdf"), self._file("drop.pdf")
+        request = self._request(
+            self._type(self.bram), submit=False, file_ids=(keep + drop).ids
+        )
+        request.file_ids = [Command.unlink(drop.id)]
+        request.action_submit()
+        self.assertEqual(request.file_ids, keep)
+        self.assertFalse(drop.exists())
+
+    def test_choose_approvers(self):
+        kind = self._type(choose_approvers="required")
+        request = self._request(kind, submit=False)
+        with self.assertRaisesRegex(UserError, "Choose who has to approve"):
+            request.action_submit()
+        request.chosen_user_ids = self.bram + self.carla
+        request.action_submit()
+        request.with_user(self.bram).action_approve()
+        self.assertEqual(request.state, "submitted")  # each of them has to
+        request.with_user(self.carla).action_approve()
+        self.assertEqual(request.state, "approved")
+
+    def test_refused_and_again(self):
+        request = self._request(self._type(self.bram, self.carla, number_prefix="R"))
+        number = request.number
+        request.with_user(self.bram).action_approve()
+        request.action_draft()
+        self.assertEqual(self._answers(request), {"Bram": "new", "Carla": "new"})
+        self.assertFalse(self._reminded(request))
+        request.amount = 5
+        request.action_submit()
+        self.assertEqual(request.number, number)
+        self.assertEqual(
+            self._answers(request), {"Bram": "pending", "Carla": "pending"}
+        )
+
+    def test_cancel(self):
+        request = self._request(self._type(self.bram))
+        request.action_cancel()
+        self.assertEqual(request.state, "cancelled")
+        self.assertFalse(self._reminded(request))
+        with self.assertRaises(UserError):
+            request.with_user(self.bram).action_approve()
+
+    def test_outcome_is_told(self):
+        request = self._request(self._type(self.bram))
+        request.with_user(self.bram).action_refuse("Too expensive")
+        told = self.env["mail.message"].search(
+            [
+                ("message_type", "=", "user_notification"),
+                ("res_id", "=", request.id),
+                ("model", "=", request._name),
+                ("partner_ids", "in", self.anna.partner_id.ids),
+            ]
+        )
+        self.assertEqual(len(told), 1)
+        self.assertIn("Too expensive", told.body)
+        self.assertIn("Bram", told.body)
+
+    def test_delete_and_duplicate(self):
+        kind = self._type(self.bram, number_prefix="R")
+        draft = self._request(kind, submit=False)
+        draft.unlink()
+        self.assertFalse(draft.exists())
+        request = self._request(kind, file_ids=self._file().ids, amount=7)
+        request.with_user(self.bram).action_approve()
+        copy = request.copy()
+        self.assertEqual((copy.state, copy.amount), ("draft", 7))
+        self.assertFalse(copy.number or copy.file_ids or copy.submit_date)
+        self.assertEqual(self._answers(copy), {"Bram": "new"})
+        for user in (self.anna, self.manager, self.env.ref("base.user_admin")):
+            with self.assertRaises(UserError):
+                request.with_user(user).unlink()
+        request.action_draft()
+        with self.assertRaisesRegex(UserError, "cannot be deleted"):
+            request.unlink()

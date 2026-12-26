@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Pantalytics B.V.
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="pan_approval_order_view_form" model="ir.ui.view">
+        <field name="name">pan.approval.order.form</field>
+        <field name="model">pan.approval.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="request_id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <group>
+                    <field name="vendor_id"/>
+                </group>
+                <footer>
+                    <button name="action_create_order" type="object" string="Create RFQ" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Pantalytics B.V.
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- The tiles: where an employee starts. -->
+    <record id="pan_approval_type_view_kanban_tiles" model="ir.ui.view">
+        <field name="name">pan.approval.type.kanban.tiles</field>
+        <field name="model">pan.approval.type</field>
+        <field name="arch" type="xml">
+            <kanban create="0" edit="0" delete="0" can_open="0" records_draggable="0">
+                <field name="to_approve_count"/>
+                <field name="image"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex gap-3 mb-3">
+                            <field t-if="record.image.raw_value" name="image" widget="image" options="{'size': [48, 48]}"/>
+                            <div>
+                                <field name="name" class="fw-bold fs-4 d-block"/>
+                                <field name="description" class="text-muted"/>
+                            </div>
+                        </div>
+                        <footer class="mt-auto pt-0">
+                            <button name="action_new_request" type="object" class="btn btn-primary">New Request</button>
+                            <button t-if="record.to_approve_count.raw_value" name="action_to_approve" type="object" class="btn btn-link ms-auto">
+                                <field name="to_approve_count"/> To Approve
+                            </button>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="pan_approval_type_action_tiles" model="ir.actions.act_window">
+        <field name="name">New Request</field>
+        <field name="path">approvals</field>
+        <field name="res_model">pan.approval.type</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="pan_approval_type_view_kanban_tiles"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No approval types yet</p>
+        </field>
+    </record>
+
+    <record id="pan_approval_type_view_form" model="ir.ui.view">
+        <field name="name">pan.approval.type.form</field>
+        <field name="model">pan.approval.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="has_employees" invisible="1"/>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Purchase"/></h1>
+                        <field name="description" placeholder="Description"/>
+                    </div>
+                    <group>
+                        <group string="Approvers" name="approvers">
+                            <field name="minimum"/>
+                            <field name="in_order"/>
+                            <field name="use_manager" invisible="not has_employees"/>
+                            <field name="choose_approvers"/>
+                            <field name="allow_own"/>
+                        </group>
+                        <group string="Options" name="options">
+                            <field name="number_prefix" placeholder="e.g. REQ"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}" placeholder="All Companies"/>
+                        </group>
+                    </group>
+                    <field name="approver_ids">
+                        <list editable="bottom" decoration-danger="not user_active">
+                            <field name="sequence" widget="handle"/>
+                            <field name="user_active" column_invisible="1"/>
+                            <field name="user_id" widget="many2one_avatar_user" options="{'no_create': True}"/>
+                            <field name="required"/>
+                        </list>
+                        <kanban class="o_kanban_mobile">
+                            <templates>
+                                <t t-name="card">
+                                    <field name="user_id" widget="many2one_avatar_user" options="{'display_avatar_name': True}"/>
+                                    <span t-if="record.required.raw_value" class="text-muted">Required</span>
+                                    <field name="required" invisible="1"/>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                    <group string="Fields" name="fields">
+                        <group>
+                            <field name="use_date"/>
+                            <field name="use_period"/>
+                            <field name="use_location"/>
+                            <field name="use_partner"/>
+                            <field name="use_reference"/>
+                        </group>
+                        <group>
+                            <field name="use_amount"/>
+                            <field name="use_quantity"/>
+                            <field name="use_products"/>
+                            <field name="use_files"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="pan_approval_type_view_list" model="ir.ui.view">
+        <field name="name">pan.approval.type.list</field>
+        <field name="model">pan.approval.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="description" optional="show"/>
+                <field name="minimum"/>
+                <field name="company_id" groups="base.group_multi_company" placeholder="All Companies" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="pan_approval_type_view_search" model="ir.ui.view">
+        <field name="name">pan.approval.type.search</field>
+        <field name="model">pan.approval.type</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="pan_approval_type_action" model="ir.actions.act_window">
+        <field name="name">Approval Types</field>
+        <field name="path">approval-types</field>
+        <field name="res_model">pan.approval.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('pan_approval_type_view_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('pan_approval_type_view_form')})]"/>
+    </record>
+</odoo>

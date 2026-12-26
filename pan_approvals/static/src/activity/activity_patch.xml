@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Pantalytics B.V.
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<templates xml:space="preserve">
+    <t t-name="pan_approvals.ActivityAnswer">
+        <button class="btn btn-link btn-success p-0 me-3" t-on-click.stop="() => this.answerApproval('action_approve')">
+            <i class="fa fa-check"/> Approve
+        </button>
+        <button class="btn btn-link btn-danger p-0" t-on-click.stop="() => this.answerApproval('action_refuse')">
+            <i class="fa fa-times"/> Refuse
+        </button>
+    </t>
+
+    <t t-inherit="mail.Activity" t-inherit-mode="extension">
+        <xpath expr="//t[@name='tools']/.." position="attributes">
+            <attribute name="t-if">props.activity.can_write and !isApproval</attribute>
+        </xpath>
+        <xpath expr="//t[@name='tools']/.." position="after">
+            <div t-if="canAnswerApproval" class="lh-lg">
+                <t t-call="pan_approvals.ActivityAnswer"/>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-inherit="mail.ActivityListPopoverItem" t-inherit-mode="extension">
+        <xpath expr="//ActivityMarkAsDone" position="before">
+            <div t-if="canAnswerApproval" class="mx-3 mt-2">
+                <t t-call="pan_approvals.ActivityAnswer"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

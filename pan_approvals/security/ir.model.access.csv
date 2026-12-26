@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pan_approval_type_user,pan.approval.type user,model_pan_approval_type,base.group_user,1,0,0,0
+access_pan_approval_type_manager,pan.approval.type manager,model_pan_approval_type,group_pan_approvals_manager,1,1,1,1
+access_pan_approval_type_approver_user,pan.approval.type.approver user,model_pan_approval_type_approver,base.group_user,1,0,0,0
+access_pan_approval_type_approver_manager,pan.approval.type.approver manager,model_pan_approval_type_approver,group_pan_approvals_manager,1,1,1,1
+access_pan_approval_request_user,pan.approval.request user,model_pan_approval_request,base.group_user,1,1,1,1
+access_pan_approval_approver_user,pan.approval.approver user,model_pan_approval_approver,base.group_user,1,0,0,0
+access_pan_approval_line_user,pan.approval.line user,model_pan_approval_line,base.group_user,1,1,1,1
+access_pan_approval_refuse_user,pan.approval.refuse user,model_pan_approval_refuse,base.group_user,1,1,1,1
+access_pan_approval_delegate_manager,pan.approval.delegate manager,model_pan_approval_delegate,group_pan_approvals_manager,1,1,1,1

@@ -22,9 +22,7 @@ Approvals, and what a small company expects of a yes.
 | B03 | Manager | Asks for a minimum that the named approvers cannot reach | Refused when saving, in words | | todo |
 | B04 | Manager | Names a portal user as approver | Refused | | todo |
 | B05 | Manager | Changes the type while requests are waiting: lower minimum, other approver | A submitted request keeps what it was submitted under | must | todo |
-| B06 | Manager | Turns off Amount after requests used it | Old requests still show their amount | | todo |
 | B07 | Manager | Archives a type | No longer a tile; its requests stay; a draft of it cannot be submitted | | todo |
-| B08 | Manager | Deletes a type with requests | Refused | | todo |
 | B09 | Manager | Fills in a number prefix | A request gets the next number when it is submitted first, and keeps it | | todo |
 
 ## Asking
@@ -33,16 +31,14 @@ Approvals, and what a small company expects of a yes.
 |---|---|---|---|---|---|
 | E01 | Employee | Opens Approvals | Sees the types as tiles, New Request on each | must | todo |
 | E02 | Employee | Asks: tile, subject, amount, Submit | Submitted in under a minute; sees who has to answer | must | todo |
-| E03 | Employee | Submits without a required field, file or product | Refused, names every one that is missing | must | todo |
+| E03 | Employee | Submits without a required field, file or product, or with a period or amount that cannot be | Refused, names every one | must | todo |
 | E04 | Employee | Adds a file before the request was saved | The file is on the request; approvers can open it | must | todo |
-| E05 | Employee | Submits, end date before start date, or a negative amount | Refused | | todo |
 | E06 | Employee | Type lets them choose approvers and they choose nobody | Refused: choose an approver | must | todo |
 | E07 | Employee | Looks at My Requests | Only their own, with the state | must | todo |
 | E08 | Employee | Changes their mind before the answer | Cancel; approvers have nothing left to do | | todo |
 | E09 | Employee | Request is refused, fixes it and submits again | Back to Draft, change, Submit; same number; everybody answers again | must | todo |
 | E10 | Employee | Gets the outcome | A notification with who approved or refused, and why refused | must | todo |
 | E11 | Employee | Deletes a draft that was never submitted | Gone; a request that was submitted once cannot be deleted by anybody | must | todo |
-| E12 | Employee | Duplicates an approved request | A draft without answers, number or files | | todo |
 
 ## Answering
 
@@ -56,11 +52,8 @@ Approvals, and what a small company expects of a yes.
 | A06 | Approver | Approvers in order: second one looks | Not in their list and cannot answer until the first did | must | todo |
 | A07 | Approver | Optional approver refuses, minimum can still be reached | Not refused yet | | todo |
 | A08 | Approver | Required approver refuses, or the minimum can no longer be reached | Refused | must | todo |
-| A09 | Approver | Withdraws their answer | Waits for them again; the request is Submitted; in the history | | todo |
-| A10 | Approver | In order, withdraws after a later approver answered | Refused, with the name of who answered after | | todo |
+| A09 | Approver | Withdraws their answer | Waits for them again; the request is Submitted; in the history. Refused when a later approver in the order answered already | | todo |
 | A11 | Approver | Marks the activity as done, or deletes or reassigns it, without an answer | Refused; the request keeps waiting for them | | todo |
-| A12 | Approver | Asks something in the chatter | Requester is notified; the request keeps waiting | | todo |
-| A13 | Approver | Is named by the type and is also the requester's manager or chosen | Asked once | | todo |
 
 ## Getting around it
 
@@ -133,6 +126,4 @@ Approvals, and what a small company expects of a yes.
 | Id | Who | What | Expected | Must | How |
 |---|---|---|---|---|---|
 | I01 | Administrator | Installs and uninstalls both modules | No error in the log; orders, contacts and products stay | must | todo |
-| I02 | Administrator | Uninstalls Purchase only | Requests stay | | todo |
 | I03 | Manager | Opens the types and requests that came from Enterprise | Everything in docs/DESIGN.md's table is there | must | todo |
-| I04 | Administrator | Makes a neutralized copy | The app itself sends nothing there by a job; there is none | | todo |
