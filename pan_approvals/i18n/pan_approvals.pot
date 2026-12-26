@@ -8,7 +8,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+"Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
 #. module: pan_approvals
@@ -147,7 +147,7 @@ msgstr ""
 #: code:addons/pan_approvals/models/pan_approval_request.py:0
 msgid ""
 "A request that was submitted is not deleted. A manager can delete it when it"
-" is cancelled or refused."
+" is cancelled or refused, and was never approved."
 msgstr ""
 
 #. module: pan_approvals
@@ -353,6 +353,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_request__state__approved
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
 msgid "Approved"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__was_approved
+msgid "Approved now, or before it was taken back."
 msgstr ""
 
 #. module: pan_approvals
@@ -609,6 +614,12 @@ msgid "Description"
 msgstr ""
 
 #. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_files.py:0
+msgid "Description: not changed"
+msgstr ""
+
+#. module: pan_approvals
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_delegate_view_form
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_refuse_view_form
 msgid "Discard"
@@ -718,6 +729,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__has_message
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__has_message
 msgid "Has Message"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__submitted_reason
+msgid "Hash of the description at the last Submit."
 msgstr ""
 
 #. module: pan_approvals
@@ -1262,6 +1278,11 @@ msgid "Submitted On"
 msgstr ""
 
 #. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__submitted_reason
+msgid "Submitted Reason"
+msgstr ""
+
+#. module: pan_approvals
 #. odoo-python
 #: code:addons/pan_approvals/models/pan_approval_request_files.py:0
 msgid ""
@@ -1405,6 +1426,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__to_answer
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
 msgid "Waiting for My Answer"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__was_approved
+msgid "Was Approved"
 msgstr ""
 
 #. module: pan_approvals

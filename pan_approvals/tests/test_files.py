@@ -123,3 +123,26 @@ class TestFiles(ApprovalCase):
             self.assertIn(text, history)
         self.assertRegex(history, r"Amount: \D*100.00")
         self.assertRegex(history, r"Amount: \D*5,000.00")
+
+    def test_history_is_short(self):
+        """What was filled in, who is asked, and the description only when it changed."""
+        kind = self._type(self.bram, use_amount="required")
+        request = self._request(kind, amount=100, reason="<p>Because it broke</p>")
+
+        def last():
+            return self._history(request).split("Submitted")[1]
+
+        found = re.findall(r"<li>([^:<]+)", last())
+        self.assertEqual(
+            found, ["Subject", "Approval Type", "Requested By", "Amount", "Approvers"]
+        )
+        self.assertIn("Because it broke", last())
+        request.action_draft()
+        request.amount = 200
+        request.action_submit()
+        self.assertIn("Description: not changed", last())
+        self.assertNotIn("Because it broke", last())
+        request.action_draft()
+        request.reason = "<p>For the trip</p>"
+        request.action_submit()
+        self.assertIn("For the trip", last())

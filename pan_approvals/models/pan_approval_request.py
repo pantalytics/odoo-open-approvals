@@ -25,6 +25,8 @@ OURS = {
     "allow_own": False,
     "approver_ids": False,
     "submit_round": 0,
+    "submitted_reason": False,
+    "was_approved": False,
 }
 OFFICER = "pan_approvals.group_pan_approvals_officer"
 MANAGER = "pan_approvals.group_pan_approvals_manager"
@@ -131,7 +133,13 @@ class PanApprovalRequest(models.Model):
         help="An answer says which of these it is about: what it was asked for can have "
         "changed since.",
     )
+    submitted_reason = fields.Char(
+        readonly=True, copy=False, help="Hash of the description at the last Submit."
+    )
     decision_date = fields.Datetime("Decided On", readonly=True, copy=False)
+    was_approved = fields.Boolean(
+        readonly=True, copy=False, help="Approved now, or before it was taken back."
+    )
 
     use_date = fields.Selection(related="type_id.use_date", string="Use Date")
     use_period = fields.Selection(related="type_id.use_period", string="Use Period")
@@ -366,12 +374,13 @@ class PanApprovalRequest(models.Model):
         for request in self:
             if request.state == "draft" and not request.submit_date:
                 continue
-            if manager and request.state in ("cancelled", "refused"):
+            closed = request.state in ("cancelled", "refused")
+            if manager and closed and not request.was_approved:
                 continue
             raise UserError(
                 self.env._(
                     "A request that was submitted is not deleted. A manager can delete it "
-                    "when it is cancelled or refused."
+                    "when it is cancelled or refused, and was never approved."
                 )
             )
 

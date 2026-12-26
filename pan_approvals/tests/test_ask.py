@@ -177,7 +177,17 @@ class TestAsk(ApprovalCase):
         for user in (self.anna, self.manager):
             with self.assertRaises(UserError):
                 request.with_user(user).unlink()
+        # What was approved once stays, whatever happened to it since.
+        request.action_cancel()
+        with self.assertRaisesRegex(UserError, "never approved"):
+            request.with_user(self.manager).unlink()
+        request.action_draft()
+        request.action_submit()
+        self._as(request, self.bram).action_refuse("No")
+        with self.assertRaisesRegex(UserError, "never approved"):
+            request.with_user(self.manager).unlink()
         # For who has to be forgotten: a manager, and not what was approved.
+        request = self._request(kind)
         request.action_cancel()
         with self.assertRaisesRegex(UserError, "A manager can delete it"):
             request.unlink()

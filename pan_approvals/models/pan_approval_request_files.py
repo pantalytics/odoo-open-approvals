@@ -1,5 +1,6 @@
 # Copyright 2026 Pantalytics B.V.
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+import hashlib
 import re
 
 from lxml import etree, html
@@ -134,11 +135,14 @@ class PanApprovalRequest(models.Model):
             own(self)._message_log_batch(bodies)
 
     def _content_text(self):
-        """All that was asked for, so that the history says it whatever changes later."""
+        """What was filled in and who is asked, so that the history says it whatever changes
+        later. The description again only when it is not the one of the Submit before."""
         self.ensure_one()
-        skip = OURS.keys() | {
+        skip = OURS.keys() - {"approver_ids"} | {
+            "chosen_user_ids",  # they are approvers
             "company_id",
             "currency_id",
+            "line_ids",
             "reason",
             *LOG_ACCESS_COLUMNS,
         }
@@ -146,16 +150,23 @@ class PanApprovalRequest(models.Model):
         items = [
             f"{field._description_string(self.env)}: {self._shown(field)}"
             for name, field in self._fields.items()
-            if name in content and field.type != "one2many" and self[name]
+            if name in content and field.store and self[name]
         ]
         items += [
             f"{line.quantity:g} {line.uom_id.name or ''} {line.name or ''}"
             for line in self.line_ids
         ]
-        text = Markup("<ul>%s</ul>") % Markup().join(
-            Markup("<li>%s</li>") % item for item in items
+        reason = Markup() if is_html_empty(self.reason) else self.reason
+        reason_hash = hashlib.sha256(reason.encode()).hexdigest()
+        if reason and reason_hash == self.submitted_reason:
+            items.append(self.env._("Description: not changed"))
+            reason = Markup()
+        own(self).submitted_reason = reason_hash
+        return (
+            Markup("<ul>%s</ul>")
+            % Markup().join(Markup("<li>%s</li>") % item for item in items)
+            + reason
         )
-        return text if is_html_empty(self.reason) else text + self.reason
 
     def _shown(self, field):
         value = self[field.name]

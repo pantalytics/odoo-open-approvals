@@ -58,7 +58,7 @@ class TestAtOnce(BaseCase):
             admin = env.ref("base.user_admin")
             requests = env["pan.approval.request"].with_user(admin)
             requests = requests.search([("type_id", "=", self.kind_id)])
-            own(requests).state = "cancelled"
+            own(requests).write({"state": "cancelled", "was_approved": False})
             requests.unlink()
             env["pan.approval.type"].browse(self.kind_id).unlink()
             users = env["res.users"].browse(self.users.values())

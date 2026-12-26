@@ -352,6 +352,8 @@ class PanApprovalRequest(models.Model):
         for state, ids in requests_in.items():
             decided = own(self.browse(ids))
             decided.write({"state": state, "decision_date": fields.Datetime.now()})
+            if state == "approved":
+                decided.was_approved = True
         self._sync_activities()
         for state, ids in requests_in.items():
             self.browse(ids)._tell_requesters(state)
