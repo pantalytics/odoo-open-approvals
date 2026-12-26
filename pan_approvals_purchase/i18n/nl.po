@@ -1,0 +1,262 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pan_approvals_purchase
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+msgid "%(request)s was ordered. Cancel %(orders)s first."
+msgstr "%(request)s is besteld. Annuleer eerst %(orders)s."
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/purchase_order.py:0
+msgid "%(request)s would be ordered twice: %(orders)s."
+msgstr "%(request)s zou twee keer worden besteld: %(orders)s."
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/purchase_order.py:0
+msgid "%s is not approved any more."
+msgstr "%s is niet meer goedgekeurd."
+
+#. module: pan_approvals_purchase
+#: model:ir.model,name:pan_approvals_purchase.model_pan_approval_request
+msgid "Approval Request"
+msgstr "Goedkeuringsaanvraag"
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/purchase_order.py:0
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_purchase_order__pan_approval_count
+msgid "Approval Requests"
+msgstr "Goedkeuringsaanvragen"
+
+#. module: pan_approvals_purchase
+#: model:ir.model,name:pan_approvals_purchase.model_pan_approval_type
+msgid "Approval Type"
+msgstr "Goedkeuringstype"
+
+#. module: pan_approvals_purchase
+#: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.purchase_order_view_form
+msgid "Approvals"
+msgstr "Goedkeuringen"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_purchase_order_line__pan_approval_line_ids
+msgid "Approved Products"
+msgstr "Goedgekeurde producten"
+
+#. module: pan_approvals_purchase
+#: model:ir.actions.act_window,name:pan_approvals_purchase.pan_approval_request_action_to_order
+#: model:ir.ui.menu,name:pan_approvals_purchase.menu_to_order
+msgid "Approved Requests"
+msgstr "Goedgekeurde aanvragen"
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+msgid "Choose a product and a vendor for %s."
+msgstr "Kies een product en een leverancier voor %s."
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__company_id
+msgid "Company"
+msgstr "Bedrijf"
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+#: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.pan_approval_order_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.pan_approval_request_view_form
+msgid "Create RFQ"
+msgstr "Offerteaanvraag maken"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_request__creates_order
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_type__creates_order
+msgid "Create RFQs"
+msgstr "Offerteaanvragen maken"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__create_uid
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__create_uid
+msgid "Created by"
+msgstr "Aangemaakt door"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__create_date
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__create_date
+msgid "Created on"
+msgstr "Aangemaakt op"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__name
+#: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.pan_approval_order_view_form
+msgid "Description"
+msgstr "Omschrijving"
+
+#. module: pan_approvals_purchase
+#: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.pan_approval_order_view_form
+msgid "Discard"
+msgstr "Negeren"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_line__display_name
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__display_name
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__display_name
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_request__display_name
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_type__display_name
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_purchase_order_line__display_name
+msgid "Display Name"
+msgstr "Weergavenaam"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__has_product
+msgid "Has Product"
+msgstr "Heeft product"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_line__id
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__id
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__id
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_request__id
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_type__id
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_purchase_order__id
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_purchase_order_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__write_uid
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__write_uid
+msgid "Last Updated by"
+msgstr "Laatst bijgewerkt door"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__write_date
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__write_date
+msgid "Last Updated on"
+msgstr "Laatst bijgewerkt op"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__line_ids
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__line_id
+msgid "Line"
+msgstr "Regel"
+
+#. module: pan_approvals_purchase
+#: model_terms:ir.actions.act_window,help:pan_approvals_purchase.pan_approval_request_action_to_order
+msgid "Nothing to order"
+msgstr "Niets te bestellen"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_line__purchase_line_ids
+msgid "Order Lines"
+msgstr "Orderregels"
+
+#. module: pan_approvals_purchase
+#: model:ir.model,name:pan_approvals_purchase.model_pan_approval_order
+msgid "Order an Approved Request"
+msgstr "Een goedgekeurde aanvraag bestellen"
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+msgid "Ordered: %s"
+msgstr "Besteld: %s"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__product_id
+msgid "Product"
+msgstr "Product"
+
+#. module: pan_approvals_purchase
+#: model:ir.model,name:pan_approvals_purchase.model_pan_approval_line
+msgid "Product to Approve"
+msgstr "Goed te keuren product"
+
+#. module: pan_approvals_purchase
+#: model:ir.model,name:pan_approvals_purchase.model_pan_approval_order_line
+msgid "Product to Order"
+msgstr "Te bestellen product"
+
+#. module: pan_approvals_purchase
+#: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.pan_approval_request_view_form
+msgid "Purchase"
+msgstr "Inkoop"
+
+#. module: pan_approvals_purchase
+#: model:ir.model,name:pan_approvals_purchase.model_purchase_order
+msgid "Purchase Order"
+msgstr "Inkooporder"
+
+#. module: pan_approvals_purchase
+#: model:ir.model,name:pan_approvals_purchase.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "Inkooporderregel"
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_request__order_count
+msgid "Purchase Orders"
+msgstr "Inkooporders"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__quantity
+msgid "Quantity"
+msgstr "Aantal"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__request_id
+msgid "Request"
+msgstr "Aanvraag"
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+msgid "This approval type does not create orders."
+msgstr "Dit goedkeuringstype maakt geen orders."
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_request__to_order
+#: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.pan_approval_request_view_search
+msgid "To Order"
+msgstr "Te bestellen"
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+#: code:addons/pan_approvals_purchase/models/purchase_order.py:0
+msgid "Use Create RFQ to order this."
+msgstr "Gebruik Offerteaanvraag maken om dit te bestellen."
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_line__vendor_id
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__vendor_id
+msgid "Vendor"
+msgstr "Leverancier"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__wizard_id
+msgid "Wizard"
+msgstr "Wizard"
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+#: code:addons/pan_approvals_purchase/models/purchase_order.py:0
+msgid "id"
+msgstr "id"
