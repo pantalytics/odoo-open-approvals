@@ -4,7 +4,8 @@
 
 def uninstall_hook(env):
     """The starter types go with their table. Deleting them as records first, as Odoo does with
-    what a module shipped, fails on the requests that use them."""
+    what a module shipped, fails on the requests that use them. Their numbers are Odoo's own."""
     env["ir.model.data"].search(
         [("module", "=", "pan_approvals"), ("model", "=", "pan.approval.type")]
     ).unlink()
+    env["ir.sequence"].search([("code", "=", "pan.approval.type")]).unlink()

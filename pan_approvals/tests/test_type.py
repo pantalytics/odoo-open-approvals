@@ -24,10 +24,11 @@ class TestType(ApprovalCase):
                 with form.approver_ids.new() as line:
                     line.user_id = user
         request = self._request(form.record, submit=False, amount=300)
-        self.assertEqual(self._answers(request), {"Bram": "new", "Carla": "new"})
+        self.assertEqual(request.approver_user_ids, self.bram + self.carla)
+        self.assertTrue(all(form.record.approver_ids.mapped("required")))
 
     def test_minimum_that_cannot_be_reached(self):
-        with self.assertRaisesRegex(ValidationError, "2 approvals and has 1"):
+        with self.assertRaisesRegex(ValidationError, "needed: 2, approvers: 1"):
             self._type(self.bram, minimum=2)
         with self.assertRaises(ValidationError):
             self._type(self.bram, minimum=0)
@@ -47,10 +48,10 @@ class TestType(ApprovalCase):
         ).user_id = self.daan
         kind.approver_ids = [Command.create({"user_id": self.manager.id})]
         kind.write({"minimum": 1, "allow_own": True})
-        request.with_user(self.bram).action_approve()
+        self._as(request, self.bram).action_approve()
         self.assertEqual(request.state, "submitted")
         self.assertFalse(request.allow_own)
-        request.with_user(self.carla).action_approve()
+        self._as(request, self.carla).action_approve()
         self.assertEqual(request.state, "approved")
 
     def test_archived_and_used_type(self):
@@ -96,3 +97,34 @@ class TestType(ApprovalCase):
         self.assertEqual(added.author_id, self.manager.partner_id)
         for text in ("removed: Bram", "added: Daan, required", "removed: Carla"):
             self.assertIn(text, history)
+
+    def test_rules_are_in_the_history(self):
+        kind = self._type(self.bram, self.carla, use_amount="required")
+        self.env.flush_all()
+        self.cr.precommit.run()  # what was made in this transaction is not tracked
+        kind = kind.with_user(self.manager)
+        kind.write({"use_amount": "no", "number_prefix": "REQ"})
+        bram, carla = kind.approver_ids
+        bram.sequence, carla.sequence = 5, 1
+        self.env.flush_all()
+        self.cr.precommit.run()
+        fields = kind.sudo().message_ids.tracking_value_ids.field_id.mapped("name")
+        self.assertEqual(set(fields), {"use_amount", "number_prefix"})
+        self.assertIn("Order: Carla, Bram", " ".join(kind.message_ids.mapped("body")))
+
+    def test_prefix_is_used_once(self):
+        kind = self._type(self.bram, number_prefix="REQ")
+        self.assertFalse(kind.copy().number_prefix)
+        kind.active = False  # its numbers are still there
+        with self.assertRaisesRegex(ValidationError, "has the prefix REQ"):
+            self._type(self.bram, number_prefix="REQ")
+        kind.active = True
+        one, two = self.env["res.company"].create([{"name": "One"}, {"name": "Two"}])
+        with self.assertRaises(ValidationError):
+            self._type(self.bram, number_prefix="REQ", company_id=one.id)
+        self._type(self.bram, number_prefix="AB", company_id=one.id)
+        self._type(self.bram, number_prefix="AB", company_id=two.id)
+
+    def test_numbers_go_with_the_module(self):
+        kind = self._type(self.bram, number_prefix="REQ")
+        self.assertEqual(kind.sequence_id.code, "pan.approval.type")

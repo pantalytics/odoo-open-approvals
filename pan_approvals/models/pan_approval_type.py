@@ -21,17 +21,35 @@ class PanApprovalType(models.Model):
     image = fields.Image(max_width=128, max_height=128)
     sequence = fields.Integer(default=10)
     active = fields.Boolean(default=True, tracking=True)
-    company_id = fields.Many2one("res.company", string="Company", index=True)
+    company_id = fields.Many2one(
+        "res.company", string="Company", index=True, tracking=True
+    )
 
-    use_date = fields.Selection(USE, "Date", required=True, default="no")
-    use_period = fields.Selection(USE, "Period", required=True, default="no")
-    use_amount = fields.Selection(USE, "Amount", required=True, default="no")
-    use_quantity = fields.Selection(USE, "Quantity", required=True, default="no")
-    use_partner = fields.Selection(USE, "Contact", required=True, default="no")
-    use_reference = fields.Selection(USE, "Reference", required=True, default="no")
-    use_location = fields.Selection(USE, "Location", required=True, default="no")
-    use_products = fields.Selection(USE, "Products", required=True, default="no")
-    use_files = fields.Selection(USE, "Files", required=True, default="optional")
+    use_date = fields.Selection(USE, "Date", required=True, default="no", tracking=True)
+    use_period = fields.Selection(
+        USE, "Period", required=True, default="no", tracking=True
+    )
+    use_amount = fields.Selection(
+        USE, "Amount", required=True, default="no", tracking=True
+    )
+    use_quantity = fields.Selection(
+        USE, "Quantity", required=True, default="no", tracking=True
+    )
+    use_partner = fields.Selection(
+        USE, "Contact", required=True, default="no", tracking=True
+    )
+    use_reference = fields.Selection(
+        USE, "Reference", required=True, default="no", tracking=True
+    )
+    use_location = fields.Selection(
+        USE, "Location", required=True, default="no", tracking=True
+    )
+    use_products = fields.Selection(
+        USE, "Products", required=True, default="no", tracking=True
+    )
+    use_files = fields.Selection(
+        USE, "Files", required=True, default="optional", tracking=True
+    )
 
     approver_ids = fields.One2many(
         "pan.approval.type.approver", "type_id", "Approvers", copy=True
@@ -64,15 +82,22 @@ class PanApprovalType(models.Model):
         tracking=True,
         help="Approvers can answer requests they made themselves.",
     )
-    number_prefix = fields.Char(help="For example REQ. Empty: no numbers.")
+    number_prefix = fields.Char(
+        copy=False, tracking=True, help="For example REQ. Empty: no numbers."
+    )
     sequence_id = fields.Many2one(
         "ir.sequence", "Numbers", copy=False, readonly=True, groups="base.group_system"
     )
 
+    names_approvers = fields.Boolean(compute="_compute_names_approvers")
     has_employees = fields.Boolean(compute="_compute_has_employees")
     to_approve_count = fields.Integer(compute="_compute_to_approve_count")
 
-    @api.depends_context("uid")
+    @api.depends("approver_ids", "use_manager")
+    def _compute_names_approvers(self):
+        for kind in self:
+            kind.names_approvers = bool(kind.approver_ids) or kind.use_manager != "no"
+
     def _compute_has_employees(self):
         self.has_employees = "hr.employee" in self.env
 
@@ -99,10 +124,27 @@ class PanApprovalType(models.Model):
             if named < kind.minimum and (named or kind.choose_approvers != "required"):
                 raise ValidationError(
                     self.env._(
-                        "%(type)s asks for %(minimum)s approvals and has %(count)s approvers.",
+                        "%(type)s: approvals needed: %(minimum)s, approvers: %(count)s.",
                         type=kind.name,
                         minimum=kind.minimum,
                         count=named,
+                    )
+                )
+
+    @api.constrains("number_prefix", "company_id")
+    def _check_number_prefix(self):
+        """Two types with one prefix would give the same number twice."""
+        for kind in self.filtered("number_prefix"):
+            domain = [("id", "!=", kind.id), ("number_prefix", "=", kind.number_prefix)]
+            if kind.company_id:
+                domain.append(("company_id", "in", [kind.company_id.id, False]))
+            others = self.sudo().with_context(active_test=False)
+            for other in others.search(domain, limit=1):
+                raise ValidationError(
+                    self.env._(
+                        "%(type)s has the prefix %(prefix)s already.",
+                        type=other.name,
+                        prefix=kind.number_prefix,
                     )
                 )
 
@@ -129,6 +171,7 @@ class PanApprovalType(models.Model):
         for kind in self.sudo().filtered("number_prefix"):
             vals = {
                 "name": self.env._("Approvals: %s", kind.name),
+                "code": "pan.approval.type",
                 "prefix": kind.number_prefix,
                 "company_id": False,
             }
@@ -143,6 +186,22 @@ class PanApprovalType(models.Model):
         self.ensure_one()
         kind = self.sudo()
         return kind.number_prefix and kind.sequence_id.next_by_id()
+
+    def _approver_order(self):
+        return self.approver_ids.sorted(lambda a: (a.sequence, a.id)).user_id
+
+    def _log_new_orders(self):
+        orders = self.env.cr.precommit.data.pop("pan_approval_order", {})
+        bodies = {}
+        for kind in self.browse(orders).exists():
+            new = kind._approver_order()
+            old = orders[kind.id]
+            if (new & old).ids != (old & new).ids:
+                bodies[kind.id] = self.env._(
+                    "Approvers in Order: %s", ", ".join(new.mapped("name"))
+                )
+        if bodies:
+            self.browse(bodies)._message_log_batch(bodies)
 
     def copy_data(self, default=None):
         vals_list = super().copy_data(default)
@@ -190,7 +249,7 @@ class PanApprovalTypeApprover(models.Model):
         context={"active_test": False},
     )
     user_active = fields.Boolean(related="user_id.active", string="Active User")
-    required = fields.Boolean()
+    required = fields.Boolean(default=True)
 
     _unique_user = models.Constraint(
         "UNIQUE(type_id, user_id)", "Somebody is on this approval type twice."
@@ -236,7 +295,18 @@ class PanApprovalTypeApprover(models.Model):
         )
         return lines
 
+    def _log_order(self):
+        """The order counts when they answer one after the other. Dragging one writes each of
+        them, so the history gets one line at the end."""
+        orders = self.env.cr.precommit.data.setdefault("pan_approval_order", {})
+        if not orders:
+            self.env.cr.precommit.add(self.env["pan.approval.type"]._log_new_orders)
+        for kind in self.type_id:
+            orders.setdefault(kind.id, kind._approver_order())
+
     def write(self, vals):
+        if "sequence" in vals:
+            self._log_order()
         before = {line: (line.type_id, line._describe()) for line in self}
         res = super().write(vals)
         changes = []
