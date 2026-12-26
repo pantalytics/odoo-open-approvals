@@ -1,5 +1,6 @@
 # Copyright 2026 Pantalytics B.V.
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+from odoo.addons.mail.tools.discuss import Store
 from odoo.exceptions import UserError
 
 from .common import ApprovalCase
@@ -254,6 +255,29 @@ class TestAnswer(ApprovalCase):
         by_system = activities.sudo().create({**vals, "activity_type_id": kind.id})
         by_system.with_user(self.carla).action_done()
         self.assertEqual(self._reminded(request), self.bram + self.carla)
+
+    def test_activity_that_a_rule_made(self):
+        """Only the reminder of who has to answer gets Approve and Refuse. An activity of an
+        automation rule, or on a record of another app, opens and closes as any other."""
+        request = self._request(self._type(self.bram))
+        kind = self.env["mail.activity.type"].create(
+            {"name": "Check", "category": "pan_approval"}
+        )
+        contact = self.env["res.partner"].create({"name": "Contact"})
+        made = contact.activity_schedule(
+            activity_type_id=kind.id, user_id=self.carla.id
+        ) + request.sudo().activity_schedule(
+            activity_type_id=kind.id, user_id=self.carla.id
+        )
+        shown = Store().add(made.with_user(self.carla) + request.sudo().activity_ids)
+        rounds = {
+            a["id"]: a.get("pan_submit_round")
+            for a in shown.get_result()["mail.activity"]
+        }
+        self.assertFalse(any(rounds[activity.id] for activity in made))
+        reminder = request.sudo().activity_ids - made
+        self.assertEqual(rounds[reminder.id], request.submit_round)
+        made.with_user(self.carla).action_done()
 
     def test_message_in_the_language_of_who_gets_it(self):
         self.env["res.lang"]._activate_lang("nl_NL")

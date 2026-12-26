@@ -319,6 +319,20 @@ async function approver(id) {
         ]);
         return (asked.length === 1 && asked[0].user_id[0] === people.carla.id) || asked;
     });
+    await check("E23", "an Approval activity on a contact opens, and has Odoo's own buttons", async () => {
+        const contact = await admin.create("res.partner", {name: `Contact${TAG}`});
+        const [model] = await admin.call("ir.model", "search", [[["model", "=", "res.partner"]]]);
+        await admin.create("mail.activity", {
+            res_model_id: model,
+            res_id: contact,
+            user_id: people.bram.id,
+            activity_type_id: await admin.ref("pan_approvals.mail_activity_type_approval"),
+        });
+        await seat.go(`odoo/res.partner/${contact}`);
+        const activity = page.locator(".o-mail-Activity");
+        await activity.locator(".o-mail-Activity-markDone").waitFor();
+        return !(await activity.locator("button", {hasText: "Refuse"}).count());
+    });
     await check("E18", "no error on the approver's screens", () => complaints(seat));
 }
 

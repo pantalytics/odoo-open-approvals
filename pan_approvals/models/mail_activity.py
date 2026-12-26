@@ -6,6 +6,8 @@ from odoo.exceptions import UserError
 
 from .guard import is_own
 
+REQUEST = "pan.approval.request"
+
 
 class MailActivityType(models.Model):
     _inherit = "mail.activity.type"
@@ -21,19 +23,26 @@ class MailActivity(models.Model):
 
     _inherit = "mail.activity"
 
-    def _pan_check_approval(self):
-        if self.env.su or is_own(self.env):
-            return
+    def _pan_reminders(self):
+        """The ones with a pending answer behind them. An automation rule can make others, also
+        on another model."""
         ours = self.sudo().filtered(
-            lambda a: a.active and a.activity_category == "pan_approval"
+            lambda a: (
+                a.active
+                and a.activity_category == "pan_approval"
+                and a.res_model == REQUEST
+            )
         )
-        requests = self.env["pan.approval.request"].sudo().browse(ours.mapped("res_id"))
+        requests = self.env[REQUEST].sudo().browse(ours.mapped("res_id"))
         waits = {
             (line.request_id.id, line.user_id)
             for line in requests.exists().approver_ids
             if line.state == "pending"
         }
-        if any((a.res_id, a.user_id) in waits for a in ours):
+        return ours.filtered(lambda a: (a.res_id, a.user_id) in waits)
+
+    def _pan_check_approval(self):
+        if not (self.env.su or is_own(self.env)) and self._pan_reminders():
             raise UserError(self.env._("Approve or refuse the request."))
 
     def _pan_check_by_hand(self):
@@ -53,8 +62,8 @@ class MailActivity(models.Model):
         return super()._to_store_defaults(target) + [
             Store.Attr(
                 "pan_submit_round",
-                lambda a: a.env[a.res_model].sudo().browse(a.res_id).submit_round,
-                predicate=lambda a: a.activity_category == "pan_approval",
+                lambda a: a.env[REQUEST].sudo().browse(a.res_id).submit_round,
+                predicate=lambda a: bool(a._pan_reminders()),
             )
         ]
 

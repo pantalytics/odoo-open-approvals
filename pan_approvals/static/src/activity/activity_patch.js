@@ -6,10 +6,11 @@ import { ActivityListPopoverItem } from "@mail/core/web/activity_list_popover_it
 import { user } from "@web/core/user";
 import { patch } from "@web/core/utils/patch";
 
-// A reminder to approve has Approve and Refuse, for the approver only.
+// A reminder to approve has Approve and Refuse, for the approver only. The server gives the
+// round of a reminder only: an activity of the same type without an answer behind it has none.
 const approval = {
     get isApproval() {
-        return this.props.activity.activity_category === "pan_approval";
+        return Boolean(this.props.activity.pan_submit_round);
     },
     get canAnswerApproval() {
         const { state, user_id } = this.props.activity;
