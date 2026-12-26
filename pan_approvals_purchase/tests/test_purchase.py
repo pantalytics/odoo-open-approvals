@@ -3,7 +3,7 @@
 from odoo.addons.pan_approvals.tests.common import ApprovalCase
 from odoo.exceptions import AccessError, UserError
 from odoo.fields import Command
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 
 
 @tagged("post_install", "-at_install")
@@ -16,15 +16,12 @@ class TestPurchase(ApprovalCase):
         cls.vendor = partners.create({"name": "Vendor"})
         cls.other_vendor = partners.create({"name": "Other vendor"})
         products = cls.env["product.product"]
-        cls.laptop = products.create(
-            {
-                "name": "Laptop",
-                "seller_ids": [
-                    Command.create(
-                        {"partner_id": cls.vendor.id, "price": 900, "company_id": False}
-                    )
-                ],
-            }
+        seller = {"partner_id": cls.vendor.id, "price": 900, "company_id": False}
+        cls.laptop, cls.desk_of_vendor = products.create(
+            [
+                {"name": name, "seller_ids": [Command.create(seller)]}
+                for name in ("Laptop", "Desk of Vendor")
+            ]
         )
         cls.desk = products.create({"name": "Desk"})
         cls.kind = cls._type(
@@ -223,6 +220,76 @@ class TestPurchase(ApprovalCase):
         (first + second).action_merge()
         self.assertFalse(request.with_user(self.buyer).to_order)
         self.assertEqual(sum(first.order_line.mapped("product_qty")), 6)
+
+    def _alternative(self, order):
+        """The same RFQ at another vendor, made with Odoo's own button."""
+        if "purchase.requisition.create.alternative" not in self.env:
+            self.skipTest("Purchase Agreements is not installed")
+        wizards = self.env["purchase.requisition.create.alternative"]
+        wizard = wizards.with_user(self.buyer).create(
+            {
+                "origin_po_id": order.id,
+                "partner_ids": self.other_vendor.ids,
+                "copy_products": True,
+            }
+        )
+        wizard.action_create_alternative()
+        return order.alternative_po_ids - order
+
+    def test_alternative_is_ordered_instead(self):
+        request = self._products(self.laptop)
+        order = self._order(request)
+        other = self._alternative(order)
+        self.assertEqual(other.pan_approval_count, 1)
+        order.button_cancel()
+        other.button_confirm()
+        self.assertEqual(other.state, "purchase")
+        as_buyer = request.with_user(self.buyer)
+        self.assertFalse(as_buyer.to_order)
+        to_order = as_buyer.search([("to_order", "=", True)])
+        self.assertNotIn(request, to_order)
+        order.button_draft()
+        with self.assertRaisesRegex(UserError, "ordered twice"):
+            order.with_context(skip_alternative_check=True).button_confirm()
+
+    def test_one_of_the_alternatives(self):
+        """Both can wait next to each other; the second one is not ordered on top."""
+        order = self._order(self._products(self.laptop, self.desk_of_vendor))
+        other = self._alternative(order)
+        sure = {"skip_alternative_check": True}  # Keep Alternatives
+        order.with_context(**sure).button_confirm()
+        with (
+            self.assertRaisesRegex(UserError, "ordered twice"),
+            self.cr.savepoint(),
+        ):
+            other.with_context(**sure).button_confirm()
+        # A part here and a part there, as Compare Order Lines does it.
+        order = self._order(self._products(self.laptop, self.desk_of_vendor))
+        other = self._alternative(order)
+        order.order_line[0].action_choose()
+        other.order_line[1].action_choose()
+        order.with_context(**sure).button_confirm()
+        other.with_context(**sure).button_confirm()
+        self.assertEqual((order + other).mapped("state"), ["purchase", "purchase"])
+        order.order_line[0].product_qty = 2
+        with self.assertRaisesRegex(UserError, "ordered twice"):
+            order.order_line[1].product_qty = 1
+
+    def test_vendor_that_was_approved(self):
+        """The buyer cannot choose another vendor in the window: it would not be used."""
+        line = {"name": "Oak desk", "vendor_id": self.vendor.id}
+        request = self._request(self.kind, line_ids=[Command.create(line)])
+        self._as(request, self.bram).action_approve()
+        action = request.with_user(self.buyer).action_create_order()
+        wizards = self.env["pan.approval.order"].with_user(self.buyer)
+        with Form(wizards.with_context(**action["context"])) as form:
+            with form.line_ids.edit(0) as shown:
+                shown.product_id = self.desk
+                self.assertEqual(shown.vendor_id, self.vendor)
+                with self.assertRaisesRegex(AssertionError, "readonly"):
+                    shown.vendor_id = self.other_vendor
+        form.save().action_create_order()
+        self.assertEqual(request._orders().partner_id, self.vendor)
 
     def test_cancelled_order_comes_back(self):
         request = self._products(self.laptop)

@@ -28,7 +28,7 @@ class PanApprovalLine(models.Model):
         ondelete="restrict",
         check_company=True,
     )
-    # Every order line that was made for it, also of a cancelled order. At most one is alive.
+    # Every order line that was made for it, also of a cancelled order. At most one is ordered.
     purchase_line_ids = fields.Many2many(
         "purchase.order.line",
         "pan_approval_line_purchase_rel",
@@ -52,6 +52,19 @@ class PanApprovalLine(models.Model):
     def _live_orders(self):
         orders = self.sudo().purchase_line_ids.order_id
         return orders.filtered(lambda order: order.state != "cancel")
+
+    def _is_twice(self):
+        """Alternatives wait next to each other until one of them is ordered. The lines that
+        were not chosen from them have no quantity."""
+        orders = self._live_orders()
+        if len(orders) > 1 and "purchase_group_id" in orders._fields:
+            ordered = self.sudo().purchase_line_ids.filtered(
+                lambda x: x.state == "purchase" and x.product_qty
+            )
+            group = orders.purchase_group_id
+            together = len(group) == 1 and group.order_ids >= orders
+            return not together or len(ordered.order_id) > 1
+        return len(orders) > 1
 
     def _check_order_lines(self, linked):
         if linked and not is_own(self.env):

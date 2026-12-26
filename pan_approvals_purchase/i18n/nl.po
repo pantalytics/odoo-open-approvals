@@ -9,7 +9,7 @@ msgstr ""
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+"Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: pan_approvals_purchase
@@ -80,13 +80,13 @@ msgstr "Bedrijf"
 #: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.pan_approval_order_view_form
 #: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.pan_approval_request_view_form
 msgid "Create RFQ"
-msgstr "Offerteaanvraag maken"
+msgstr "Inkoopofferte maken"
 
 #. module: pan_approvals_purchase
 #: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_request__creates_order
 #: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_type__creates_order
 msgid "Create RFQs"
-msgstr "Offerteaanvragen maken"
+msgstr "Inkoopoffertes maken"
 
 #. module: pan_approvals_purchase
 #: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__create_uid
@@ -126,6 +126,11 @@ msgstr "Weergavenaam"
 #: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__has_product
 msgid "Has Product"
 msgstr "Heeft product"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__has_vendor
+msgid "Has Vendor"
+msgstr "Heeft leverancier"
 
 #. module: pan_approvals_purchase
 #: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_line__id
@@ -241,7 +246,7 @@ msgstr "Te bestellen"
 #: code:addons/pan_approvals_purchase/models/pan_approval.py:0
 #: code:addons/pan_approvals_purchase/models/purchase_order.py:0
 msgid "Use Create RFQ to order this."
-msgstr "Gebruik Offerteaanvraag maken om dit te bestellen."
+msgstr "Gebruik Inkoopofferte maken om dit te bestellen."
 
 #. module: pan_approvals_purchase
 #: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_line__vendor_id

@@ -46,7 +46,8 @@ class PanApprovalOrderLine(models.TransientModel):
     company_id = fields.Many2one(related="line_id.company_id", related_sudo=False)
     name = fields.Text(related="line_id.name", related_sudo=False)
     quantity = fields.Float(related="line_id.quantity", related_sudo=False)
-    has_product = fields.Boolean(compute="_compute_has_product")
+    has_product = fields.Boolean(compute="_compute_approved")
+    has_vendor = fields.Boolean(compute="_compute_approved")
     product_id = fields.Many2one(
         "product.product",
         "Product",
@@ -66,9 +67,10 @@ class PanApprovalOrderLine(models.TransientModel):
     )
 
     @api.depends("line_id")
-    def _compute_has_product(self):
+    def _compute_approved(self):
         for line in self:
             line.has_product = bool(line.line_id.product_id)
+            line.has_vendor = bool(line.line_id.vendor_id)
 
     @api.depends("line_id")
     def _compute_product_id(self):

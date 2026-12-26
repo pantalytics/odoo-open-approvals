@@ -110,4 +110,4 @@ PYTHON
 
 runs="${RUNS:-alone with}"
 [[ " $runs " != *" alone "* ]] || run alone pan_approvals pan_approvals
-[[ " $runs " != *" with "* ]] || run with pan_approvals,pan_approvals_purchase,hr pan_approvals,pan_approvals_purchase
+[[ " $runs " != *" with "* ]] || run with pan_approvals,pan_approvals_purchase,hr,purchase_requisition pan_approvals,pan_approvals_purchase

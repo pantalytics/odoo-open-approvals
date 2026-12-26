@@ -21,6 +21,18 @@ class PurchaseOrder(models.Model):
         for order in self:
             order.pan_approval_count = len(order._pan_approval_requests())
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        orders = super().create(vals_list)
+        # An alternative of Purchase Agreements is for the same approval.
+        origin_id = self.env.context.get("origin_po_id")
+        if origin_id and "purchase_group_id" in self._fields:
+            for line in self.browse(origin_id).order_line:
+                orders.order_line.filtered(
+                    lambda x, line=line: x.product_id == line.product_id
+                )._pan_take_approval(line)
+        return orders
+
     def write(self, vals):
         res = super().write(vals)
         if vals.get("state", "cancel") != "cancel":
@@ -41,13 +53,12 @@ class PurchaseOrder(models.Model):
                         "%s is not approved any more.", line.request_id.display_name
                     )
                 )
-            orders = line._live_orders()
-            if len(orders) > 1:
+            if line._is_twice():
                 raise UserError(
                     self.env._(
                         "%(request)s would be ordered twice: %(orders)s.",
                         request=line.request_id.display_name,
-                        orders=", ".join(orders.mapped("name")),
+                        orders=", ".join(line._live_orders().mapped("name")),
                     )
                 )
 
@@ -94,7 +105,11 @@ class PurchaseOrderLine(models.Model):
 
     def write(self, vals):
         self._pan_check_link("pan_approval_line_ids" in vals)
-        return super().write(vals)
+        res = super().write(vals)
+        if vals.get("product_qty"):
+            ordered = self.order_id.filtered(lambda order: order.state == "purchase")
+            ordered._pan_check_approved()
+        return res
 
     # Merging orders: what was approved goes along to the line that stays.
 

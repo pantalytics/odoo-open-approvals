@@ -3,7 +3,7 @@
 {
     "name": "Open Approvals: Purchase",
     "summary": "An approved request for products becomes a request for quotation",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "category": "Productivity",
     "author": "Pantalytics B.V.",
     "website": "https://github.com/pantalytics/odoo-open-approvals",
