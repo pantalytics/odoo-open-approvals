@@ -21,7 +21,9 @@ class IrAttachment(models.Model):
         if not ours:
             return
         requests = self.env["pan.approval.request"].sudo().browse(ours.mapped("res_id"))
-        locked = requests.exists().filtered(lambda r: r.state != "draft")
+        requests = requests.exists()
+        requests._lock_rows()
+        locked = requests.filtered(lambda r: r.state != "draft")
         for file in locked.file_ids & ours:
             raise UserError(
                 self.env._(

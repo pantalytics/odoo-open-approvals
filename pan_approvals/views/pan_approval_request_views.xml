@@ -67,7 +67,7 @@
                             <field name="reference" invisible="use_reference == 'no' and not reference" readonly="state != 'draft'"/>
                             <field name="location" invisible="use_location == 'no' and not location" readonly="state != 'draft'"/>
                             <field name="file_ids" widget="many2many_binary" string="Files"
-                                invisible="use_files == 'no' and not file_ids" readonly="state != 'draft'"/>
+                                invisible="not file_ids and (use_files == 'no' or state != 'draft')" readonly="state != 'draft'"/>
                         </group>
                     </group>
                     <notebook>
@@ -103,7 +103,7 @@
                             </field>
                         </page>
                         <page string="Description" name="description">
-                            <field name="reason" placeholder="Why, and what happens with a yes" readonly="state != 'draft'"/>
+                            <field name="reason" placeholder="Reason" readonly="state != 'draft'"/>
                         </page>
                         <page string="Approvers" name="approvers">
                             <group>
@@ -156,14 +156,16 @@
         <field name="arch" type="xml">
             <list decoration-info="state == 'draft'" decoration-muted="state == 'cancelled'">
                 <header>
-                    <button name="action_approve" type="object" string="Approve" class="btn-primary"/>
-                    <button name="action_refuse" type="object" string="Refuse"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                        invisible="not context.get('pan_to_approve')"/>
+                    <button name="action_refuse" type="object" string="Refuse"
+                        invisible="not context.get('pan_to_approve')"/>
                 </header>
                 <field name="number" optional="show"/>
                 <field name="name" class="fw-bold"/>
                 <field name="type_id"/>
                 <field name="user_id" widget="many2one_avatar_user"/>
-                <field name="submit_date" widget="date"/>
+                <field name="submit_date" options="{'show_time': False}"/>
                 <field name="date" optional="hide"/>
                 <field name="date_start" optional="hide"/>
                 <field name="date_end" optional="hide"/>
@@ -176,7 +178,8 @@
                     decoration-success="state == 'approved'"
                     decoration-danger="state == 'refused'"
                     decoration-warning="state == 'submitted'"
-                    decoration-info="state == 'draft'"/>
+                    decoration-info="state == 'draft'"
+                    column_invisible="context.get('pan_to_approve')"/>
                 <field name="to_answer" column_invisible="1"/>
                 <button name="action_approve" type="object" string="Approve" icon="fa-check" invisible="not to_answer"/>
                 <button name="action_refuse" type="object" string="Refuse" icon="fa-times" invisible="not to_answer"/>
@@ -284,7 +287,7 @@
         <field name="res_model">pan.approval.request</field>
         <field name="view_mode">list,kanban,form,activity</field>
         <field name="domain">[('to_answer', '=', True)]</field>
-        <field name="context">{'create': False}</field>
+        <field name="context">{'create': False, 'pan_to_approve': True}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_empty_folder">Nothing to approve</p>
         </field>

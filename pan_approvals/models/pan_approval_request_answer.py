@@ -25,18 +25,8 @@ class PanApprovalRequest(models.Model):
     _inherit = "pan.approval.request"
 
     def _take(self):
-        """Nobody else changes these until we are done. The update makes a second transaction
-        that waited start again: a lock alone would let it go on with what it read before."""
         self.check_access("read")
-        self.env.flush_all()
-        self.env.cr.execute(
-            "SELECT id FROM pan_approval_request WHERE id = ANY(%s) ORDER BY id FOR UPDATE",
-            [self.ids],
-        )
-        self.env.cr.execute(
-            "UPDATE pan_approval_request SET write_date = write_date WHERE id = ANY(%s)",
-            [self.ids],
-        )
+        self._lock_rows()
         self.env.invalidate_all()
 
     def _check_mine(self):

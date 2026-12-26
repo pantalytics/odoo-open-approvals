@@ -262,7 +262,24 @@ class PanApprovalRequest(models.Model):
         ):
             raise AccessError(self.env._("You can only make requests of your own."))
 
+    def _lock_rows(self):
+        """Nobody else changes these requests until we are done. The update makes a second
+        transaction that waited start again: a lock alone would let it go on with what it
+        read before."""
+        self.env.flush_all()
+        self.env.cr.execute(
+            "SELECT id FROM pan_approval_request WHERE id = ANY(%s) ORDER BY id FOR UPDATE",
+            [self.ids],
+        )
+        self.env.cr.execute(
+            "UPDATE pan_approval_request SET write_date = write_date WHERE id = ANY(%s)",
+            [self.ids],
+        )
+
     def _check_draft(self):
+        """Before a change of the request, a line or a file. With the lock, or a change that
+        started before Submit could still land after it."""
+        self._lock_rows()
         if any(request.state != "draft" for request in self.sudo()):
             raise UserError(
                 self.env._(

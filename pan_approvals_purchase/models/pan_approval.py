@@ -38,10 +38,12 @@ class PanApprovalLine(models.Model):
     @api.depends("product_id")
     def _compute_vendor_id(self):
         for line in self:
+            if not line.product_id:
+                line.vendor_id = False
+                continue
             product = line.product_id.with_company(line.company_id or self.env.company)
-            line.vendor_id = product._select_seller(
-                quantity=line.quantity, uom_id=line.uom_id
-            ).partner_id
+            seller = product._select_seller(quantity=line.quantity, uom_id=line.uom_id)
+            line.vendor_id = seller.partner_id
 
     def _check_order_line(self, vals):
         if vals.get("purchase_line_id") and not is_own(self.env):

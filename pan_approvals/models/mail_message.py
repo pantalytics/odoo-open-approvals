@@ -60,6 +60,10 @@ class MailMessage(models.Model):
     def write(self, vals):
         if vals.keys() & (CONTENT | FACTS):
             self._pan_check_history(FACTS & vals.keys())
+            if vals.get("model") == REQUEST and not is_own(self.env):
+                raise AccessError(
+                    self.env._("The history of an approval request cannot be changed.")
+                )
         return super().write(vals)
 
     @api.ondelete(at_uninstall=False)
