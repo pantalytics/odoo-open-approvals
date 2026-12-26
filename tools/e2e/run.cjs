@@ -11,6 +11,7 @@ const people = {};
 let admin = null;
 let kind = null;
 let TAG = "";
+let PREFIX = "EQ";
 const seats = [];
 
 async function person(login, name, groups = []) {
@@ -42,6 +43,29 @@ const ask = async (session, vals = {}) => {
     await session.call(REQUEST, "action_submit", [[id]]);
     return id;
 };
+const approve = async (session, id) => {
+    const round = await admin.get(REQUEST, id, "submit_round");
+    return session.call(REQUEST, "action_approve", [[id]], {context: {pan_submit_rounds: [[id, round]]}});
+};
+// One page with a few words, so that Odoo makes its preview.
+const PDF = (() => {
+    const text = "BT /F 24 Tf 40 100 Td (A quote) Tj ET";
+    const objects = [
+        "<</Type/Catalog/Pages 2 0 R>>",
+        "<</Type/Pages/Kids[3 0 R]/Count 1>>",
+        "<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]/Contents 4 0 R/Resources<</Font<</F 5 0 R>>>>>>",
+        `<</Length ${text.length}>>stream\n${text}\nendstream`,
+        "<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>",
+    ];
+    let file = "%PDF-1.4\n";
+    const places = objects.map((object, n) => {
+        const at = file.length;
+        file += `${n + 1} 0 obj${object}endobj\n`;
+        return `${String(at).padStart(10, "0")} 00000 n \n`;
+    });
+    const table = `xref\n0 6\n0000000000 65535 f \n${places.join("")}`;
+    return Buffer.from(`${file}${table}trailer<</Size 6/Root 1 0 R>>\nstartxref\n${file.length}\n%%EOF`);
+})();
 const state = (id) => admin.get(REQUEST, id, "state");
 const fits = (seat) =>
     seat.page.evaluate(() => {
@@ -72,7 +96,7 @@ async function manager() {
             await page.click(".o_field_widget[name=use_amount] input");
             await page.locator(".o_select_menu_item, .dropdown-item", {hasText: "Required"}).first().click();
         });
-        await page.fill(".o_field_widget[name=number_prefix] input", "EQ");
+        await page.fill(".o_field_widget[name=number_prefix] input", PREFIX);
         await page.locator(".o_field_x2many_list_row_add a").first().click();
         await pick(seat, "user_id", people.bram.name);
         await page.keyboard.press("Escape");
@@ -114,9 +138,9 @@ async function employee() {
         await page.fill(".o_field_widget[name=name] input", `Laptop${TAG}`);
         await page.fill(".o_field_widget[name=amount] input", "1250");
         await page.setInputFiles(".o_field_widget[name=file_ids] input[type=file]", {
-            name: "quote.txt",
-            mimeType: "text/plain",
-            buffer: Buffer.from("A quote"),
+            name: "quote.pdf",
+            mimeType: "application/pdf",
+            buffer: PDF,
         });
         await page.waitForSelector(".o_field_widget[name=file_ids] .o_attachment");
         await shot(seat, "request-new");
@@ -127,7 +151,7 @@ async function employee() {
         const [request] = await admin.call(REQUEST, "read", [[id], ["state", "number", "file_ids", "amount"]]);
         await shot(seat, "request-submitted");
         const good =
-            request.state === "submitted" && request.number === "EQ0001" && request.file_ids.length === 1;
+            request.state === "submitted" && request.number === `${PREFIX}0001` && request.file_ids.length === 1;
         return (good && request.amount === 1250 && Date.now() - start < 60000) || request;
     });
     await check("E05", "a submitted request cannot be edited on the screen", async () => {
@@ -166,6 +190,19 @@ async function employee() {
             ["user_id", "state"],
         ]);
         return (asked.length === 1 && asked[0].user_id[0] === people.carla.id && asked[0].state === "pending") || asked;
+    });
+    await check("E19", "New on My Requests shows no fields before the type is chosen", async () => {
+        await seat.go("odoo/my-approval-requests");
+        await page.locator(".o_list_button_add, .o-kanban-button-new").first().click();
+        await page.waitForSelector(".o_form_view .o_field_widget[name=type_id]");
+        const names = ["amount", "quantity", "date", "date_start", "partner_id", "reference", "location"];
+        const shown = [];
+        for (const name of names) {
+            if (await page.locator(`.o_field_widget[name=${name}]:visible`).count()) {
+                shown.push(name);
+            }
+        }
+        return !shown.length || shown.join(", ");
     });
     await check("E09", "no error on the employee's screens", () => complaints(seat));
     return id;
@@ -255,11 +292,99 @@ async function approver(id) {
         await page.waitForSelector(`text=Chair${TAG}`);
         return true;
     });
+    await check("E20", "the approver finds back what they answered", async () => {
+        await seat.go("odoo/to-approve");
+        await page.locator(".o_searchview_facet .o_facet_remove").first().click();
+        await page.click(".o_searchview_dropdown_toggler");
+        await page.locator(".o-dropdown-item, .dropdown-item", {hasText: "Answered by Me"}).first().click();
+        await page.keyboard.press("Escape");
+        await row(`Desk 1${TAG}`).waitFor();
+        await seat.settle();
+        await shot(seat, "answered-by-me");
+        const text = await page.locator(".o_list_view").innerText();
+        return (text.includes("Refused") && text.includes("Approved") && !text.includes("Chair")) || text;
+    });
+    await check("E21", "the approver delegates their own answer", async () => {
+        const away = await ask(anna, {name: `Holiday${TAG}`, amount: 5});
+        await seat.go(`odoo/to-approve/${away}`);
+        await page.getByRole("button", {name: "Delegate"}).click();
+        await pick(seat, "new_user_id", people.carla.name);
+        await page.fill(".modal .o_field_widget[name=reason] input", "On holiday");
+        await shot(seat, "delegate");
+        await page.click(".modal button[name=action_delegate]");
+        await page.waitForSelector(".o_list_view");
+        const asked = await admin.call("pan.approval.approver", "search_read", [
+            [["request_id", "=", away]],
+            ["user_id"],
+        ]);
+        return (asked.length === 1 && asked[0].user_id[0] === people.carla.id) || asked;
+    });
     await check("E18", "no error on the approver's screens", () => complaints(seat));
+}
+
+async function search() {
+    const seat = await sit("mees");
+    const {page} = seat;
+    await check("E22", "manager finds requests by typing an approver, and by when they were decided", async () => {
+        await seat.go("odoo/approval-requests");
+        await page.fill(".o_searchview_input", people.carla.name);
+        await page.locator(".o_searchview_autocomplete .o-dropdown-item, .o_searchview_autocomplete li", {hasText: "Approver"}).first().click();
+        await seat.settle();
+        const found = await page.locator(".o_list_view").innerText();
+        await page.click(".o_searchview_dropdown_toggler");
+        await page.locator(".o-dropdown-item, .dropdown-item, .o_menu_item", {hasText: "Decided On"}).first().waitFor();
+        const right = found.includes(`Party${TAG}`) && !found.includes(`Laptop${TAG}`);
+        return (right && complaints(seat) === true) || found;
+    });
 }
 
 async function clumsy() {
     const anna = await rpc("anna");
+    const change = async (id) => {
+        await anna.call(REQUEST, "action_draft", [[id]]);
+        await anna.call(REQUEST, "write", [[id], {amount: 9000}]);
+        await anna.call(REQUEST, "action_submit", [[id]]);
+    };
+    const doors = {
+        form: async ({page}) => page.locator("button[name=action_approve]:visible").first().click(),
+        chatter: async ({page}) => page.locator(".o-mail-Activity button", {hasText: "Approve"}).click(),
+        "row of the list": async ({page}, row) => row.locator("button[name=action_approve]").click(),
+        "button above the list": async ({page}) =>
+            page.locator(".o_control_panel button[name=action_approve]").first().click(),
+        "Refuse on the form": async ({page}) => {
+            await page.locator("button[name=action_refuse]:visible").first().click();
+            await page.fill(".modal textarea", "No");
+            await page.click(".modal button[name=action_refuse]");
+        },
+        "card on a small screen": async ({page}, row, card) => card.locator("button[name=action_approve]").click(),
+    };
+    for (const [door, answer] of Object.entries(doors)) {
+        await check("C06", `an old screen does not answer a changed request: ${door}`, async () => {
+            const name = `Old ${door}${TAG}`;
+            const id = await ask(anna, {name, amount: 1});
+            const seat = await sit("bram", {phone: door.includes("small")});
+            const list = door.includes("list") || door.includes("small");
+            await seat.go(list ? "odoo/to-approve" : `odoo/to-approve/${id}`);
+            const row = seat.page.locator(".o_data_row", {hasText: name});
+            if (door.includes("above")) {
+                await row.locator(".o_list_record_selector input").click();
+            }
+            if (door === "chatter") {
+                await seat.page.locator(".o-mail-Activity").waitFor();
+            }
+            await change(id);
+            await answer(seat, row, seat.page.locator(".o_kanban_record", {hasText: name}));
+            await seat.page.waitForSelector(".o_notification:has-text('Changed after you opened it')");
+            await seat.settle();
+            const first = await state(id);
+            // The screen shows the new one now, and that can be answered.
+            const text = await seat.page.locator(".o_action_manager").innerText();
+            const amount = list || (await seat.page.locator(".o_field_widget[name=amount]").innerText());
+            const wrong = complaints(seat);
+            const fresh = list ? text.includes("9,000") : String(amount).includes("9,000");
+            return (first === "submitted" && fresh && wrong === true) || {first, fresh, wrong};
+        });
+    }
     await check("C01", "old tab: refuses what was approved in another tab", async () => {
         const id = await ask(anna, {amount: 1});
         const first = await sit("bram");
@@ -295,7 +420,7 @@ async function clumsy() {
         const wrong = [];
         for (let n = 0; n < 10; n++) {
             const id = await ask(anna, {type_id: both});
-            await Promise.all([bram, carla].map((who) => who.call(REQUEST, "action_approve", [[id]])));
+            await Promise.all([bram, carla].map((who) => approve(who, id)));
             if ((await state(id)) !== "approved") {
                 wrong.push(id);
             }
@@ -398,14 +523,15 @@ async function purchase() {
     ]);
     const lines = [[0, 0, {product_id: product, quantity: 3}]];
     const id = await ask(anna, {name: `Screens${TAG}`, type_id: type, line_ids: lines});
-    await bram.call(REQUEST, "action_approve", [[id]]);
+    await approve(bram, id);
     const seat = await sit("bo");
     const {page} = seat;
     await check("O01", "buyer finds the approved request and creates the order", async () => {
         await seat.go("odoo/approved-requests");
         await page.locator(".o_data_row", {hasText: `Screens${TAG}`}).locator("[name=name]").click();
         await button(seat, "action_create_order").click();
-        await page.waitForSelector(".modal .o_field_widget[name=vendor_id]");
+        await page.waitForSelector(".modal .o_data_row");
+        await page.locator(".modal .o_data_cell[name=vendor_id]").click();
         await pick(seat, "vendor_id", `Desk Supplies${TAG}`);
         await page.click(".modal button[name=action_create_order]");
         await page.waitForSelector(".o_form_view button[name=action_pan_view_approvals]");
@@ -416,10 +542,25 @@ async function purchase() {
     });
     await check("O02", "two buyers in the same moment make one order", async () => {
         const again = await ask(anna, {type_id: type, line_ids: [[0, 0, {product_id: product, vendor_id: vendor}]]});
-        await bram.call(REQUEST, "action_approve", [[again]]);
+        await approve(bram, again);
         const buyers = [await rpc("bo"), await rpc("bo")];
         await Promise.all(buyers.map((who) => who.call(REQUEST, "action_create_order", [[again]])));
         return (await admin.get(REQUEST, again, "order_count")) === 1;
+    });
+    await check("O04", "buyer chooses the product of a line that is only described", async () => {
+        const wish = await ask(anna, {name: `Lamp${TAG}`, type_id: type, line_ids: [[0, 0, {name: "A warm lamp"}]]});
+        await approve(bram, wish);
+        await seat.go(`odoo/approved-requests/${wish}`);
+        await button(seat, "action_create_order").click();
+        await page.locator(".modal .o_data_cell[name=product_id]").click();
+        await pick(seat, "product_id", `Screen${TAG}`);
+        await page.locator(".modal .o_data_cell[name=vendor_id]").click();
+        await pick(seat, "vendor_id", `Desk Supplies${TAG}`);
+        await shot(seat, "create-rfq");
+        await page.click(".modal button[name=action_create_order]");
+        await page.waitForSelector(".o_form_view button[name=action_pan_view_approvals]");
+        const lines = await page.locator(".o_field_widget[name=order_line]").innerText();
+        return lines.includes("A warm lamp") || lines;
     });
     await check("O03", "no error on the buyer's screens", () => complaints(seat));
 }
@@ -428,6 +569,7 @@ async function purchase() {
     admin = await new Session().login("admin");
     if (await admin.count("res.users", [["login", "=like", "anna\\_%"]])) {
         TAG = ` ${RUN}`;
+        PREFIX = `EQ${RUN}-`;
     }
     await person("anna", `Anna Asker${TAG}`);
     await person("bram", `Bram Boss${TAG}`);
@@ -437,6 +579,7 @@ async function purchase() {
     if (kind) {
         const id = await employee();
         await approver(id);
+        await search();
         await clumsy();
         await phone();
         await purchase();
