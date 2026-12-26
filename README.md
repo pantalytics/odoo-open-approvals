@@ -23,7 +23,9 @@ not proven, so do not count on it.
 - Nobody approves their own request, unless the type allows it, and nobody
   answers for somebody else.
 - With Purchase: an approved request for products becomes a request for
-  quotation per vendor.
+  quotation per vendor. The buyer chooses the product of a line that is only
+  a description.
+- In English and Dutch.
 
 It is for requests people make. Approval on orders, invoices and other
 documents is what the OCA's `base_tier_validation` does.
@@ -51,9 +53,9 @@ Uninstalling the app removes the requests and their history.
 
 | Who | Sees | Does |
 |---|---|---|
-| Every internal user | Their own requests and those they answer or follow | Asks; answers what waits for them |
+| Every internal user | Their own requests and those they answer or follow | Asks; answers what waits for them, or delegates it |
 | Officer | All requests of their companies | Makes a request for somebody else, cancels |
-| Manager | The same | Makes types, delegates an answer to somebody else |
+| Manager | The same | Makes types, delegates the answer of somebody else, deletes cancelled and refused requests |
 
 ## Layout
 

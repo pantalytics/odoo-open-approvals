@@ -36,14 +36,16 @@ Approval on orders, invoices and other documents is not this app: OCA's `base_ti
    changing it means Back to Draft, which clears the answers and says so in the history.
 4. **Who approves:** fixed people, the requester's manager (when Employees is installed), or chosen by the requester,
    each required or not; a minimum number; all at once or one after another. An approver who left the
-   company is named, never skipped in silence. Delegation during absence: by hand, by a manager, in the history.
+   company is named, never skipped in silence. Delegation during absence: by hand, by the approver or a manager, in
+   the history.
 5. **Own request:** nobody answers their own, unless the type allows it.
 6. One refusal refuses, unless the minimum can still be reached and no required approver refused.
 7. Rights: everybody asks and sees their own and what they must answer; Approvals Officer sees all of their
    companies; Manager also sets up types. Followers read, never answer.
 8. Standard words only: Approval Type, Request, Approver, Submit, Approve, Refuse, Withdraw, Cancel. Reminders are Odoo's activities.
    Asking and answering by e-mail: no answer links in mail that work without login.
-9. Large numbers: 50,000 requests, 500 in one action; no loop of a query per request.
+9. Large numbers: 50,000 requests, 500 in one action. Submit, the answers and Back to Draft do no query per request;
+   two exceptions: a number from a prefix, and a request that becomes an order.
 
 ## Decisions made while building
 
@@ -57,13 +59,17 @@ What the list above left open. The rule each time: the simplest that protects th
 11. Every method that changes a request locks its row first, and so does every change of a line or file. Of two
     at the same moment, the second starts again with what the first left.
 12. The minimum, the order, "own requests" and the approvers are copied to the request at Submit. A later change
-    of the type does not touch requests that wait.
+    of the type does not touch requests that wait. A draft has no approver lines: it shows who would be asked now.
 13. All files on the request at Submit are part of it and are locked, also those from the chatter. A file added
-    later is not in Files. A link does not count as a required file. A picture in the description must be on
-    this server and belongs to the files as well.
+    later is not in Files. A link does not count as a required file. A picture or file in the description must be on
+    this server and belongs to the files as well; anything else the description loads is refused at Submit, because it can
+    change later. A link to a page is only a link. Odoo's own preview of a PDF, and the same content written again, are
+    no change.
 14. Lines that Odoo writes in the history cannot be changed or deleted. What a user posts is always a comment of
-    their own. Submit writes the products and the names of the files in the history.
-15. A request that was submitted once is never deleted, by nobody. A draft that never was can be.
+    their own. Submit writes everything that was asked for in the history: every field that is filled in, the
+    products, the names of the files and the description.
+15. A draft that was never submitted can be deleted by its requester. After Submit only a manager deletes, and only what
+    is cancelled or refused: somebody may have to be forgotten. Never an approved request.
 
 **Who answers**
 
@@ -71,29 +77,42 @@ What the list above left open. The rule each time: the simplest that protects th
     of them is a required approver, Submit is refused; when optional, they are left out, and the minimum
     must still be reachable.
 17. Approvers the requester chooses are all required. They count for the minimum only when the type names nobody
-    itself, so a friend cannot fill the minimum.
+    itself, so a friend cannot fill the minimum. Also not when the approver of the type is left out: Submit is refused
+    then. Whether somebody counts is fixed at Submit.
 18. In order: chosen by the requester first, then the manager, then those of the type.
 19. Only an Officer makes a request for somebody else. Only who made or submitted it submits it or takes it back; an
     Officer may cancel.
 20. An approver who is archived, has no access to the company or is no internal user stops Submit, by name. If it
     happens while a request waits, the request says so and All Requests has the filter Approver Left.
-21. Only a Manager delegates, with a reason, and not on their own request.
+21. An approver delegates their own answer, a Manager that of anybody: with a reason, not on a request of their own,
+    and not to who made it or who is asked already. A Manager does not delegate a colleague's answer to themselves; another
+    manager can.
 22. Withdraw is possible after the outcome too, until it was used for an order. In order: not once a
     later one answered.
 23. A refusal has a reason. An answer on many requests at once is all or nothing. A second click changes nothing.
+    An answer says which Submit it saw (`submit_round`, in the context `pan_submit_rounds`). When the request went
+    back to draft and was submitted again since, nothing is answered and the screen shows the new one. An answer
+    over the API that does not say it is refused as well.
 
 **Around it**
 
 24. Employees is no dependency: the setting Employee's Manager is on the type only when it is installed. No manager
     there means Submit is refused, not skipped.
-25. One notification per person per action, however many requests. No links in it that answer without login.
-26. The number is given at the first Submit and kept.
+25. One notification per person per action, however many requests, in the language of that person. No links in it that
+    answer without login. The history is in the language of who did it: everybody reads the same line.
+    An approver follows the request from the moment they are asked, and no longer when they are asked no more
+    (Back to Draft, delegated), unless they followed it already.
+26. The number is given at the first Submit and kept. A prefix belongs to one type per company, also when that
+    type is archived: two types would give the same number twice.
 27. The four starter types let the requester choose the approvers, because at install nobody is known.
 28. Purchase: whoever buys reads the approved requests of types that create orders. One request for quotation
-    per vendor; a line without a vendor asks for one. Lines of such a type have a product. An
-    ordered request is not taken back until its orders are cancelled.
-29. A type with requests is archived, not deleted. Who approves and the other rules of a type are in its history when they
-    change.
+    per vendor. A line can be only a description: the buyer chooses the product, and the vendor when there is none,
+    at Create RFQ. The history says which product that was. An ordered request is not taken back until its orders are cancelled.
+29. A type with requests is archived, not deleted. Everything on it that decides what is asked and who approves is in its
+    history when it changes: the approvers and their order, the minimum, the fields, the prefix, the company.
+30. An order line remembers which approved lines it is for, also when Odoo merges orders and after the order is
+    cancelled. A cancelled order does not come back when its request is not approved any more, or was ordered again.
+31. Only Submit makes the activity Approval. One that is there anyway, without a pending answer behind it, can be closed.
 
 ## Coming from Enterprise
 
@@ -126,11 +145,13 @@ Which value of a selection becomes which of ours is decided by whoever builds th
 | **approval_product_line** | **pan.approval.line** |
 | id, product_id, quantity | the same |
 | approval_request_id, product_uom_id, description | request_id, uom_id, name |
-| purchase_order_line_id, seller_id | purchase_line_id, vendor_id (the partner of that vendor line) |
+| purchase_order_line_id, seller_id | purchase_line_ids (a row in pan_approval_line_purchase_rel), vendor_id (the partner of that vendor line) |
 | company_id | No place: always the company of the request |
 | warehouse_id | No place: an order has its own Deliver To. Migrate names the requests that had one |
 
-After loading, `minimum` and `in_order` on the request are taken from its type, and its files are put in `file_ids`.
+After loading, `minimum` and `in_order` on the request are taken from its type, `submit_round` is 1 unless it is a draft,
+and its files are put in `file_ids`. A draft gets no approver lines: they are made at Submit. `counts` on an approver line
+is true: Enterprise has no column for it.
 
 ## Rules
 
