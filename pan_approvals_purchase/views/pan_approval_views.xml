@@ -20,8 +20,15 @@
         <field name="arch" type="xml">
             <xpath expr="//header/button[@name='action_withdraw']" position="before">
                 <field name="to_order" invisible="1"/>
+                <field name="order_count" invisible="1"/>
                 <button name="action_create_order" type="object" string="Create RFQ" class="btn-primary"
                     groups="purchase.group_purchase_user" invisible="not to_order"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_draft']" position="attributes">
+                <attribute name="invisible" add="order_count" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_cancel']" position="attributes">
+                <attribute name="invisible" add="order_count" separator=" or "/>
             </xpath>
             <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
                 <div class="oe_button_box" name="button_box">

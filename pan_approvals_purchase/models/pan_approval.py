@@ -2,6 +2,8 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 from collections import defaultdict
 
+from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.addons.pan_approvals.models.guard import is_own, own
 from odoo.exceptions import AccessError, UserError
@@ -26,13 +28,15 @@ class PanApprovalLine(models.Model):
         ondelete="restrict",
         check_company=True,
     )
-    purchase_line_id = fields.Many2one(
+    # Every order line that was made for it, also of a cancelled order. At most one is alive.
+    purchase_line_ids = fields.Many2many(
         "purchase.order.line",
-        "Order Line",
+        "pan_approval_line_purchase_rel",
+        "approval_line_id",
+        "purchase_line_id",
+        "Order Lines",
         readonly=True,
         copy=False,
-        index="btree_not_null",
-        ondelete="set null",
     )
 
     @api.depends("product_id")
@@ -45,19 +49,22 @@ class PanApprovalLine(models.Model):
             seller = product._select_seller(quantity=line.quantity, uom_id=line.uom_id)
             line.vendor_id = seller.partner_id
 
-    def _check_order_line(self, vals):
-        if vals.get("purchase_line_id") and not is_own(self.env):
+    def _live_orders(self):
+        orders = self.sudo().purchase_line_ids.order_id
+        return orders.filtered(lambda order: order.state != "cancel")
+
+    def _check_order_lines(self, linked):
+        if linked and not is_own(self.env):
             raise AccessError(self.env._("Use Create RFQ to order this."))
 
     @api.model_create_multi
     def create(self, vals_list):
         lines = super().create(vals_list)
-        for line in lines.sudo():
-            self._check_order_line({"purchase_line_id": line.purchase_line_id})
+        self._check_order_lines(lines.sudo().purchase_line_ids)
         return lines
 
     def write(self, vals):
-        self._check_order_line(vals)
+        self._check_order_lines("purchase_line_ids" in vals)
         return super().write(vals)
 
 
@@ -68,7 +75,7 @@ class PanApprovalRequest(models.Model):
     to_order = fields.Boolean(compute="_compute_orders", search="_search_to_order")
     order_count = fields.Integer("Purchase Orders", compute="_compute_orders")
 
-    @api.depends("state", "line_ids.purchase_line_id.state")
+    @api.depends("state", "line_ids.purchase_line_ids.state")
     def _compute_orders(self):
         for request in self:
             request.order_count = len(request._orders())
@@ -88,26 +95,25 @@ class PanApprovalRequest(models.Model):
                 "line_ids",
                 "any",
                 [
-                    "|",
-                    ("purchase_line_id", "=", False),
-                    ("purchase_line_id.order_id.state", "=", "cancel"),
+                    (
+                        "purchase_line_ids",
+                        "not any",
+                        [("order_id.state", "!=", "cancel")],
+                    )
                 ],
             ),
         ]
 
     def _orders(self):
-        return self.sudo().line_ids.purchase_line_id.order_id
+        return self.line_ids._live_orders()
 
     def _lines_to_order(self):
-        return self.sudo().line_ids.filtered(
-            lambda line: line.purchase_line_id.order_id.state in (False, "cancel")
-        )
+        return self.sudo().line_ids.filtered(lambda line: not line._live_orders())
 
     def _check_not_used(self):
         super()._check_not_used()
         for request in self:
-            orders = request._orders().filtered(lambda o: o.state != "cancel")
-            if orders:
+            if orders := request._orders():
                 raise UserError(
                     self.env._(
                         "%(request)s was ordered. Cancel %(orders)s first.",
@@ -116,17 +122,12 @@ class PanApprovalRequest(models.Model):
                     )
                 )
 
-    def _check_complete(self):
-        if self.type_id.sudo().creates_order and any(
-            not line.product_id for line in self.line_ids
-        ):
-            raise UserError(self.env._("Choose a product on every line."))
-        return super()._check_complete()
-
     def action_create_order(self):
-        """The vendor is asked for when a product has none."""
+        """Asks for the product of what was only described, and for a vendor where there is none."""
         self.ensure_one()
-        if self.to_order and any(not line.vendor_id for line in self._lines_to_order()):
+        if self.to_order and not all(
+            line.product_id and line.vendor_id for line in self._lines_to_order()
+        ):
             self._check_can_order()
             return {
                 "type": "ir.actions.act_window",
@@ -145,18 +146,25 @@ class PanApprovalRequest(models.Model):
         if not self.type_id.sudo().creates_order:
             raise UserError(self.env._("This approval type does not create orders."))
 
-    def _create_orders(self, vendor=None):
-        """One request for quotation per vendor, as the user who asks for it."""
+    def _create_orders(self, choices=()):
+        """One request for quotation per vendor, as the user who asks for it. The choices give
+        a line the product or the vendor it does not have, never another one."""
         self.ensure_one()
         self._take()
         self._check_can_order()
-        lines_by_vendor = defaultdict(self.env["pan.approval.line"].sudo().browse)
+        chosen = {choice.line_id: choice for choice in choices}
+        by_vendor = defaultdict(list)
         for line in self._lines_to_order():
-            lines_by_vendor[line.vendor_id or vendor or self.env["res.partner"]] |= line
-        if not all(lines_by_vendor):
-            raise UserError(self.env._("Choose a vendor."))
-        orders = self.env["purchase.order"].with_company(self.company_id)
-        for partner, lines in lines_by_vendor.items():
+            choice = chosen.get(line, self.env["pan.approval.order.line"])
+            product = line.product_id or choice.product_id
+            vendor = line.vendor_id or choice.vendor_id
+            if not (product and vendor):
+                raise UserError(
+                    self.env._("Choose a product and a vendor for %s.", line.name)
+                )
+            by_vendor[vendor].append((line, product))
+        orders = self.env["purchase.order"]
+        for partner, found in by_vendor.items():
             order = orders.create(
                 {
                     "partner_id": partner.id,
@@ -165,22 +173,28 @@ class PanApprovalRequest(models.Model):
                     "order_line": [
                         Command.create(
                             {
-                                "product_id": line.product_id.id,
+                                "product_id": product.id,
                                 "name": line.name,
                                 "product_qty": line.quantity,
-                                "product_uom_id": line.uom_id.id,
+                                "product_uom_id": (line.uom_id or product.uom_id).id,
                             }
                         )
-                        for line in lines
+                        for line, product in found
                     ],
                 }
             )
             orders += order
-            for line, order_line in zip(lines, order.order_line):
-                own(line).purchase_line_id = order_line.id
+            for (line, _product), order_line in zip(found, order.order_line):
+                own(line).purchase_line_ids = [Command.link(order_line.id)]
         if orders:
             text = self.env._("Ordered: %s", ", ".join(orders.mapped("name")))
-            self._log({self.id: text})
+            chosen_products = [
+                Markup("<br/>%s: %s") % (line.name, product.display_name)
+                for found in by_vendor.values()
+                for line, product in found
+                if not line.product_id
+            ]
+            self._log({self.id: Markup("%s") % text + Markup().join(chosen_products)})
         return self.action_view_orders()
 
     def action_view_orders(self):
