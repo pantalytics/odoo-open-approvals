@@ -58,13 +58,15 @@ class PanApprovalRequest(models.Model):
             line["required"] |= required
             line["counts"] |= counts
 
+        chosen = self.sudo().chosen_user_ids._origin
+        optional = self.sudo().optional_user_ids._origin
         if kind.choose_approvers != "no":
-            for user in self.sudo().chosen_user_ids._origin:
+            for user in chosen | optional:
                 # Next to approvers of the type a friend does not count for its minimum.
-                ask(user, True, counts=not kind.names_approvers)
+                ask(user, user in chosen, counts=not kind.names_approvers)
             if kind.choose_approvers == "required" and not asked:
                 problems.append(self.env._("Choose who has to approve."))
-        elif self.sudo().chosen_user_ids:
+        elif chosen or optional:
             problems.append(self.env._("This approval type has its own approvers."))
         if kind.use_manager != "no":
             manager = self._manager()

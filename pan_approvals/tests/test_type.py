@@ -9,8 +9,8 @@ from .common import ApprovalCase
 
 class TestType(ApprovalCase):
     def test_starter_types(self):
-        names = ("general", "purchase", "day_off_site", "contract")
-        for name in names:
+        names = "general purchase day_off_site contract borrow payment car referral"
+        for name in names.split():
             kind = self.env.ref(f"pan_approvals.type_{name}")
             self.assertTrue(kind.active and kind.image)
             self.assertEqual(kind.choose_approvers, "required")

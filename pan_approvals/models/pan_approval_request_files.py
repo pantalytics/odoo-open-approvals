@@ -140,6 +140,7 @@ class PanApprovalRequest(models.Model):
         self.ensure_one()
         skip = OURS.keys() - {"approver_ids"} | {
             "chosen_user_ids",  # they are approvers
+            "optional_user_ids",
             "company_id",
             "currency_id",
             "line_ids",

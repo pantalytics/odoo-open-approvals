@@ -47,6 +47,7 @@ class TestLocked(ApprovalCase):
                     {"user_id": self.daan.id},
                     {"currency_id": self.env.ref("base.USD").id},
                     {"chosen_user_ids": [Command.link(self.daan.id)]},
+                    {"optional_user_ids": [Command.link(self.daan.id)]},
                     {"line_ids": [Command.create({"name": "Chair"})]},
                     {"line_ids": [Command.update(line.id, {"quantity": 99})]},
                     {"line_ids": [Command.clear()]},

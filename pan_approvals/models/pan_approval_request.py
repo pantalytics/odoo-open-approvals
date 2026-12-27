@@ -115,6 +115,15 @@ class PanApprovalRequest(models.Model):
         domain="[('share', '=', False), ('company_ids', 'in', company_id)]",
         context={"active_test": False},  # who left is named, not skipped
     )
+    optional_user_ids = fields.Many2many(
+        "res.users",
+        "pan_approval_request_optional_rel",
+        "request_id",
+        "user_id",
+        "Optional Approvers",
+        domain="[('share', '=', False), ('company_ids', 'in', company_id)]",
+        context={"active_test": False},
+    )
 
     approver_ids = fields.One2many(
         "pan.approval.approver", "request_id", "Approvers", readonly=True, copy=False
@@ -230,6 +239,7 @@ class PanApprovalRequest(models.Model):
         "user_id",
         "company_id",
         "chosen_user_ids",
+        "optional_user_ids",
         "approver_ids.state",
         "approver_ids.user_id",
     )
@@ -266,7 +276,11 @@ class PanApprovalRequest(models.Model):
         if company and company != self.company_id:
             self.company_id = company
         if self.type_id.choose_approvers == "no":
-            self.chosen_user_ids = False
+            self.chosen_user_ids = self.optional_user_ids = False
+        # The subject starts as the type, until somebody writes a better one.
+        kinds = self.env["pan.approval.type"].with_context(active_test=False)
+        if not self.name or kinds.search_count([("name", "=", self.name)], limit=1):
+            self.name = self.type_id.name
 
     @api.onchange("company_id")
     def _onchange_company_id(self):

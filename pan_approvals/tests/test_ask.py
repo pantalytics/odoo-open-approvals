@@ -119,6 +119,52 @@ class TestAsk(ApprovalCase):
         self._as(request, self.carla).action_approve()
         self.assertEqual(request.state, "approved")
 
+    def test_optional_approvers(self):
+        """The requester names two people: either of them will do."""
+        kind = self._type(choose_approvers="required")
+        either = (self.bram + self.carla).ids
+        request = self._request(kind, optional_user_ids=either)
+        self.assertEqual(request.needed, 1)
+        self._as(request, self.carla).action_approve()
+        self.assertEqual(request.state, "approved")
+        # Next to somebody who has to, that one decides.
+        request = self._request(
+            kind, chosen_user_ids=self.bram.ids, optional_user_ids=self.carla.ids
+        )
+        self._as(request, self.carla).action_approve()
+        self.assertEqual(request.state, "submitted")
+        self._as(request, self.bram).action_approve()
+        self.assertEqual(request.state, "approved")
+        # Chosen twice is required.
+        request = self._request(
+            kind, chosen_user_ids=self.bram.ids, optional_user_ids=either
+        )
+        lines = request.sudo().approver_ids
+        self.assertEqual(lines.filtered("required").user_id, self.bram)
+
+    def test_optional_friend_does_not_count(self):
+        kind = self._type(self.bram, choose_approvers="optional")
+        request = self._request(kind, optional_user_ids=self.daan.ids)
+        self._as(request, self.daan).action_approve()
+        self.assertEqual(request.state, "submitted")
+        self._as(request, self.bram).action_approve()
+        self.assertEqual(request.state, "approved")
+        kind.choose_approvers = "no"
+        request = self._request(kind, submit=False, optional_user_ids=self.daan.ids)
+        with self.assertRaisesRegex(UserError, "has its own approvers"):
+            request.action_submit()
+
+    def test_subject_starts_as_the_type(self):
+        first, second = self._type(self.bram), self._type(self.bram, name="Trip")
+        with Form(self.env["pan.approval.request"].with_user(self.anna)) as form:
+            form.type_id = first
+            self.assertEqual(form.name, "Test")
+            form.type_id = second
+            self.assertEqual(form.name, "Trip")
+            form.name = "Two days in Ghent"
+            form.type_id = first
+            self.assertEqual(form.name, "Two days in Ghent")
+
     def test_refused_and_again(self):
         request = self._request(self._type(self.bram, self.carla, number_prefix="R"))
         number = request.number
