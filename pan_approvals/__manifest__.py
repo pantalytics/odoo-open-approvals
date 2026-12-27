@@ -2,7 +2,7 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 {
     "name": "Open Approvals",
-    "summary": "Ask for a yes: requests with approvers, a minimum, an order, and a history nobody can change",
+    "summary": "Approval requests with approvers, a minimum number, an order, and a history nobody can change",
     "version": "19.0.1.2.0",
     "category": "Productivity",
     "author": "Pantalytics B.V.",
