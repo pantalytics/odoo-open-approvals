@@ -168,7 +168,8 @@ Which value of a selection becomes which of ours is decided by whoever builds th
 | warehouse_id | No place: an order has its own Deliver To. Migrate names the requests that had one |
 
 After loading, `minimum` and `in_order` on the request are taken from its type, `submit_round` is 1 unless it is a draft,
-and its files are put in `file_ids`. A draft gets no approver lines: they are made at Submit. `counts` on an approver line
+and its files are put in `file_ids`. A draft gets no approver lines: they are made at Submit. Who is on
+a draft and not on its type goes to `chosen_user_ids`, or to `optional_user_ids` (new in 19.0.1.3.0) when not required. `counts` on an approver line
 is true: Enterprise has no column for it.
 
 ## Rules
