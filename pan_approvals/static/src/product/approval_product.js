@@ -9,33 +9,36 @@ import { xml } from "@odoo/owl";
 // would be gone with the line.
 export class ApprovalProductField extends Many2OneField {
     static template = xml`
-        <div class="d-contents" t-on-input="(ev) => this.typed = ev.target.value.trim()"
+        <div class="d-contents" t-on-input="(ev) => this.input.typed = ev.target.value.trim()"
             t-on-focusout="keepTyped" t-on-keydown="onKeydown">
             <Many2One t-props="m2oProps"/>
         </div>`;
 
-    typed = "";
+    // An object: what the template reads m2oProps from is not the component itself.
+    input = { typed: "" };
 
     get m2oProps() {
+        const { input } = this;
         const props = super.m2oProps;
         return {
             ...props,
             update: (value, options) => {
-                this.typed = "";
+                input.typed = "";
                 return props.update(value, options);
             },
         };
     }
     onKeydown(ev) {
         if (ev.key === "Escape") {
-            this.typed = "";
+            this.input.typed = "";
         } else if (ev.key === "Enter") {
             this.keepTyped(ev); // the list leaves the line before the field does
         }
     }
     keepTyped(ev) {
-        const { typed, props } = this;
-        this.typed = "";
+        const { props } = this;
+        const { typed } = this.input;
+        this.input.typed = "";
         if (typed && !props.record.data[props.name] && !props.record.data.name) {
             props.record.update({ name: typed });
             ev.target.value = ""; // or it would look like a product until the line is left

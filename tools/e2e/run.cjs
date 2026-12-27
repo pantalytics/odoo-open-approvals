@@ -390,6 +390,22 @@ async function hasty() {
             await top(2).waitFor({state: "detached"});
             return (await state(ids[2])) === "approved" && complaints(seat);
         });
+        if (what === "list") {
+            await check("H13", "answers one and at once ticks the next ones", async () => {
+                for (const n of [1, 2, 3]) {
+                    await ask(anna, {name: `Tick ${n}${TAG}`, amount: 1});
+                }
+                await seat.go("odoo/to-approve");
+                const row = (n) => page.locator(line, {hasText: `Tick ${n}${TAG}`});
+                await row(3).locator("button[name=action_approve]").click();
+                await row(3).waitFor({state: "detached"});
+                for (const n of [2, 1]) {
+                    await row(n).locator(".o_list_record_selector input").click();
+                }
+                const ticked = await page.locator(".o_data_row .o_list_record_selector input:checked").count();
+                return ticked === 2 || `${ticked} ticked`;
+            });
+        }
     }
     const seat = await sit("bram");
     const {page} = seat;
@@ -451,6 +467,39 @@ async function hasty() {
         await asks.go("odoo/my-approval-requests");
         const kept = await admin.count(REQUEST, [["name", "=", `Equipment${TAG} for two`]]);
         return (before === after && kept === 1) || {before, after, kept};
+    });
+    await check("H11", "looks at a type and the page is hidden, as a phone does when it locks: no draft is left", async () => {
+        const before = await mine();
+        await start(`Equipment${TAG}`);
+        await asks.page.evaluate(() => {
+            Object.defineProperty(document, "visibilityState", {value: "hidden", configurable: true});
+            document.dispatchEvent(new Event("visibilitychange"));
+        });
+        await asks.page.waitForTimeout(1500);
+        await asks.page.evaluate(() => delete document.visibilityState);
+        const after = await mine();
+        return after === before || `${after - before} left`;
+    });
+    await check("H12", "part of a product's name and Tab: the description is the product's name", async () => {
+        const product = `Corkboard${TAG}`;
+        await admin.call("product.product", "create", [{name: product}]);
+        const name = `Tab picks${TAG}`;
+        await start("Purchase");
+        await asks.page.fill(".o_field_widget[name=name] input", name);
+        await pick(asks, "chosen_user_ids", people.carla.name);
+        await asks.page.locator(".o_field_x2many_list_row_add a").first().click();
+        const input = asks.page.locator(".o_data_row .o_field_widget[name=product_id] input").first();
+        await input.pressSequentially(product.slice(0, -1));
+        await asks.page.locator(".o-autocomplete--dropdown-item", {hasText: product}).first().waitFor();
+        await asks.page.keyboard.press("Tab");
+        await asks.page.waitForTimeout(800);
+        await button(asks, "action_submit").click();
+        await asks.page.waitForSelector(".o_arrow_button_current:has-text('Submitted')");
+        const [line] = await admin.call("pan.approval.line", "search_read", [
+            [["request_id.name", "=", name]],
+            ["name", "product_id"],
+        ]);
+        return (line.product_id && line.name === product) || line;
     });
     await check("H08", "the draft says what is still needed, and stops when it is there", async () => {
         await start(`Equipment${TAG}`);

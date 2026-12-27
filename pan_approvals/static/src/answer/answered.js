@@ -23,6 +23,9 @@ function onClick(ev) {
     if (!(ev.target instanceof Element)) {
         return;
     }
+    if (ev.target.closest(".o_list_record_selector")) {
+        return; // a tick answers nothing
+    }
     const running = document.querySelector(`${ANSWER}[disabled]`);
     if ((running || performance.now() < until) && ev.target.closest(MOVES)) {
         ev.preventDefault();

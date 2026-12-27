@@ -47,8 +47,8 @@ Approvals, and what a small company expects of a yes.
 | E14 | Employee | Works in Dutch | Every text of the app is Dutch, and so is the notification, also when the approver works in English | | unit test_every_text_has_dutch, test_message_in_the_language_of_who_gets_it |
 | E17 | Employee | Opens a type that asks for things | The yellow bar names what is still needed, and stops when it is there; the same words as the refusal | | unit test_form_says_what_is_still_needed; browser H08 |
 | E18 | Employee | Submits a type as it opened: no subject of their own, no description, nothing filled in | Refused, asks for a subject or a description. Any detail is enough | | unit test_request_that_says_nothing |
-| E19 | Employee | Types something in Product that is no product | It is the description of the line. On a phone Odoo opens its own product search there, where nothing can be typed on the line | | browser H09 |
-| E20 | Employee | Opens a type, touches nothing and goes to another address | No draft is left; what was typed is kept | | browser H07 |
+| E19 | Employee | Types something in Product that is no product | It is the description of the line. On a phone Odoo opens its own product search there, where nothing can be typed on the line. Part of a name and Tab picks the product, with its own description | | browser H09, H12 |
+| E20 | Employee | Opens a type, touches nothing and goes to another address, or locks the phone | No draft is left; what was typed is kept | | browser H07, H11 |
 | E21 | Employee | Changes the type of a draft | What the new type does not ask for is emptied; products and files stay, in sight | | unit test_another_type_empties_what_it_does_not_ask |
 
 ## Answering
@@ -133,7 +133,7 @@ Approvals, and what a small company expects of a yes.
 | C06 | Approver | Answers on a phone, 390 wide | Approve and Refuse are on the first screen | must | browser P02. On the form Refuse is behind the menu next to Approve, and in the activity |
 | C07 | Approver | Approves 500 requests in one action | Within seconds; the number of queries does not follow the number of requests | must | unit test_queries_do_not_follow_the_number (Submit and Back to Draft too); hand: 0.6 s and 60 queries for 500, Back to Draft 43; Submit 608, because each takes a number |
 | C08 | Officer | Opens All Requests with 50,000 requests | Within a few seconds | | hand: 50,500 requests, the list in 0.03 s, To Approve with 16,667 waiting in 1.0 s, on the server without the browser |
-| C09 | Approver | Clicks again half a second after Approve, in the list or on a card | The next request is not answered and nothing opens; a message says what was answered. At a normal pace each row is answered | must | browser H01 to H03; unit test_says_what_was_answered; hand: the same on a server that takes 1.5 s |
+| C09 | Approver | Clicks again half a second after Approve, in the list or on a card | The next request is not answered and nothing opens; a message says what was answered. At a normal pace each row is answered, and rows can be ticked at once | must | browser H01 to H03, H13; unit test_says_what_was_answered; hand: the same on a server that takes 1.5 s |
 
 ## Purchase
 

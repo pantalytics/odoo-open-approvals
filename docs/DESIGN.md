@@ -130,7 +130,7 @@ What the list above left open. The rule each time: the simplest that protects th
     real one, so this is in the browser only. A message says what was answered.
 33. What a draft still needs is said by one method, in the yellow bar and at Submit. Another type empties the
     fields it does not ask for on the screen; over the API a value that the type does not ask for stays, and is in the history.
-34. Only looking at a new request leaves no draft: Odoo saves a valid new record when the page closes, touched or not.
+34. Only looking at a new request leaves no draft: Odoo saves a valid new record when the page closes or is hidden, touched or not.
 
 ## Coming from Enterprise
 
