@@ -189,6 +189,50 @@ class TestPurchase(ApprovalCase):
         self.assertFalse(as_buyer.to_order)
         self.assertIn("Standing desk, oak: Laptop", self._history(request))
 
+    def test_line_that_is_left_out(self):
+        """The others are ordered now, this one later, and nothing twice."""
+        lines = [
+            {"product_id": self.laptop.id, "quantity": 2},
+            {"name": "Something green"},
+        ]
+        request = self._request(self.kind, line_ids=[Command.create(x) for x in lines])
+        self._as(request, self.bram).action_approve()
+        laptop, green = request.sudo().line_ids
+        as_buyer = request.with_user(self.buyer)
+        action = as_buyer.action_create_order()
+        wizards = self.env["pan.approval.order"].with_user(self.buyer)
+        with Form(wizards.with_context(**action["context"])) as form:
+            with form.line_ids.edit(0) as shown:
+                shown.leave_out = True
+        wizard, old_tab = form.record, self._wizard(action)
+        old_tab.line_ids.leave_out = True
+        wizard.action_create_order()
+        order = request._orders()
+        self.assertEqual(order.order_line.product_id, self.laptop)
+        self.assertFalse(green.purchase_line_ids)
+        self.assertIn("Left out for now: Something green", self._history(request))
+        # It stays under To Order, and the laptop is not ordered again.
+        self.assertTrue(as_buyer.to_order)
+        self.assertIn(request, as_buyer.search([("to_order", "=", True)]))
+        with self.assertRaisesRegex(UserError, "nothing to order"):
+            old_tab.action_create_order()
+        rest = self._wizard(as_buyer.action_create_order())
+        self.assertEqual(rest.line_ids.line_id, green)
+        rest.line_ids.product_id = self.laptop
+        rest.action_create_order()
+        self.assertEqual(len(request._orders()), 2)
+        self.assertEqual(len(laptop.purchase_line_ids), 1)
+        self.assertEqual(len(green.purchase_line_ids), 1)
+        self.assertFalse(as_buyer.to_order)
+        with self.assertRaisesRegex(UserError, "was ordered"):
+            request.action_draft()
+
+    def test_actions_have_views(self):
+        request = self._products(self.laptop, self.desk).with_user(self.buyer)
+        self.assertEqual(request.action_create_order()["views"], [(False, "form")])
+        views = request.action_view_orders()["views"]
+        self.assertEqual(views, [(False, "list"), (False, "form")])
+
     def test_merged_orders(self):
         """Odoo puts two RFQs into one, and cancels the other: nothing is ordered twice."""
         requests = [

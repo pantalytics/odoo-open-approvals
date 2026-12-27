@@ -122,6 +122,12 @@ msgid "Display Name"
 msgstr ""
 
 #. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+msgid "Everything is left out: nothing to order."
+msgstr ""
+
+#. module: pan_approvals_purchase
 #: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__has_product
 msgid "Has Product"
 msgstr ""
@@ -155,9 +161,25 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__leave_out
+msgid "Leave Out"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+msgid "Left out for now: %s"
+msgstr ""
+
+#. module: pan_approvals_purchase
 #: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__line_ids
 #: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__line_id
 msgid "Line"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,help:pan_approvals_purchase.field_pan_approval_order_line__leave_out
+msgid "Not in this order. The request stays under To Order."
 msgstr ""
 
 #. module: pan_approvals_purchase
@@ -256,11 +278,4 @@ msgstr ""
 #. module: pan_approvals_purchase
 #: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__wizard_id
 msgid "Wizard"
-msgstr ""
-
-#. module: pan_approvals_purchase
-#. odoo-python
-#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
-#: code:addons/pan_approvals_purchase/models/purchase_order.py:0
-msgid "id"
 msgstr ""

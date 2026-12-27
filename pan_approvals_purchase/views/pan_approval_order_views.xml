@@ -9,15 +9,16 @@
             <form>
                 <field name="request_id" invisible="1"/>
                 <field name="line_ids">
-                    <list editable="bottom" create="0" delete="0">
+                    <list editable="bottom" create="0" delete="0" decoration-muted="leave_out">
                         <field name="company_id" column_invisible="1"/>
                         <field name="line_id" column_invisible="1"/>
                         <field name="has_product" column_invisible="1"/>
                         <field name="name" string="Description" readonly="1"/>
+                        <field name="leave_out" widget="boolean_toggle"/>
                         <field name="quantity" readonly="1"/>
-                        <field name="product_id" required="1" readonly="has_product" force_save="1"/>
+                        <field name="product_id" required="not leave_out" readonly="leave_out or has_product" force_save="1"/>
                         <field name="has_vendor" column_invisible="1"/>
-                        <field name="vendor_id" required="1" readonly="has_vendor" force_save="1"/>
+                        <field name="vendor_id" required="not leave_out" readonly="leave_out or has_vendor" force_save="1"/>
                     </list>
                 </field>
                 <footer>

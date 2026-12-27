@@ -123,6 +123,12 @@ msgid "Display Name"
 msgstr "Weergavenaam"
 
 #. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+msgid "Everything is left out: nothing to order."
+msgstr "Alles is overgeslagen: er is niets te bestellen."
+
+#. module: pan_approvals_purchase
 #: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__has_product
 msgid "Has Product"
 msgstr "Heeft product"
@@ -156,10 +162,26 @@ msgid "Last Updated on"
 msgstr "Laatst bijgewerkt op"
 
 #. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__leave_out
+msgid "Leave Out"
+msgstr "Overslaan"
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+msgid "Left out for now: %s"
+msgstr "Voorlopig overgeslagen: %s"
+
+#. module: pan_approvals_purchase
 #: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__line_ids
 #: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__line_id
 msgid "Line"
 msgstr "Regel"
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,help:pan_approvals_purchase.field_pan_approval_order_line__leave_out
+msgid "Not in this order. The request stays under To Order."
+msgstr "Niet in deze bestelling. De aanvraag blijft onder Te bestellen staan."
 
 #. module: pan_approvals_purchase
 #: model_terms:ir.actions.act_window,help:pan_approvals_purchase.pan_approval_request_action_to_order
@@ -258,10 +280,3 @@ msgstr "Leverancier"
 #: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__wizard_id
 msgid "Wizard"
 msgstr "Wizard"
-
-#. module: pan_approvals_purchase
-#. odoo-python
-#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
-#: code:addons/pan_approvals_purchase/models/purchase_order.py:0
-msgid "id"
-msgstr "id"

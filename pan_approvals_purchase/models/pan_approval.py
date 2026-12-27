@@ -147,6 +147,7 @@ class PanApprovalRequest(models.Model):
                 "name": self.env._("Create RFQ"),
                 "res_model": "pan.approval.order",
                 "view_mode": "form",
+                "views": [(False, "form")],
                 "target": "new",
                 "context": {"default_request_id": self.id},
             }
@@ -161,14 +162,19 @@ class PanApprovalRequest(models.Model):
 
     def _create_orders(self, choices=()):
         """One request for quotation per vendor, as the user who asks for it. The choices give
-        a line the product or the vendor it does not have, never another one."""
+        a line the product or the vendor it does not have, never another one, or leave it out:
+        then it waits for a next order."""
         self.ensure_one()
         self._take()
         self._check_can_order()
         chosen = {choice.line_id: choice for choice in choices}
         by_vendor = defaultdict(list)
+        left_out = self.env["pan.approval.line"]
         for line in self._lines_to_order():
             choice = chosen.get(line, self.env["pan.approval.order.line"])
+            if choice.leave_out:
+                left_out += line
+                continue
             product = line.product_id or choice.product_id
             vendor = line.vendor_id or choice.vendor_id
             if not (product and vendor):
@@ -176,6 +182,8 @@ class PanApprovalRequest(models.Model):
                     self.env._("Choose a product and a vendor for %s.", line.name)
                 )
             by_vendor[vendor].append((line, product))
+        if left_out and not by_vendor:
+            raise UserError(self.env._("Everything is left out: nothing to order."))
         orders = self.env["purchase.order"]
         for partner, found in by_vendor.items():
             order = orders.create(
@@ -207,6 +215,10 @@ class PanApprovalRequest(models.Model):
                 for line, product in found
                 if not line.product_id
             ]
+            if left_out:
+                names = ", ".join(line.name or "" for line in left_out)
+                waits = self.env._("Left out for now: %s", names)
+                chosen_products.append(Markup("<br/>%s") % waits)
             self._log({self.id: Markup("%s") % text + Markup().join(chosen_products)})
         return self.action_view_orders()
 
@@ -219,8 +231,9 @@ class PanApprovalRequest(models.Model):
             "name": self.env._("Purchase Orders"),
             "res_model": "purchase.order",
             "view_mode": "list,form",
+            "views": [(False, "list"), (False, "form")],
             "domain": [("id", "in", orders.ids)],
         }
         if len(orders) == 1:
-            action.update(view_mode="form", res_id=orders.id)
+            action.update(view_mode="form", views=[(False, "form")], res_id=orders.id)
         return action
