@@ -12,7 +12,7 @@
                     <field name="reason"/>
                 </group>
                 <footer>
-                    <button name="action_refuse" type="object" string="Refuse" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_refuse" type="object" string="Refuse" class="btn-primary o_pan_answer" data-hotkey="q"/>
                     <button string="Discard" special="cancel" class="btn-secondary" data-hotkey="x"/>
                 </footer>
             </form>

@@ -64,6 +64,77 @@ class TestAsk(ApprovalCase):
         request.action_submit()
         self.assertEqual(request.state, "submitted")
 
+    def test_half_a_period(self):
+        kind = self._type(self.bram, use_period="required")
+        day = datetime(2027, 1, 4, 9)
+        for vals, text in (
+            ({"date_start": day}, "Still needed: the end of the period"),
+            ({"date_end": day}, "Still needed: the start of the period"),
+            ({}, "Still needed: Period"),
+        ):
+            request = self._request(kind, submit=False, **vals)
+            with self.assertRaisesRegex(UserError, text):
+                request.action_submit()
+
+    def test_form_says_what_is_still_needed(self):
+        """The same words as Submit, and they go when it is filled in."""
+        kind = self._type(
+            choose_approvers="required", use_amount="required", use_files="required"
+        )
+        requests = self.env["pan.approval.request"].with_user(self.anna)
+        with Form(requests.with_context(default_type_id=kind.id)) as form:
+            self.assertEqual(
+                form.problem,
+                "Still needed: Amount, Files\nChoose who has to approve.",
+            )
+            form.amount = 5
+            self.assertIn("Still needed: Files\n", form.problem)
+            form.chosen_user_ids = self.bram
+            self.assertEqual(form.problem, "Still needed: Files")
+        request = form.record
+        with self.assertRaisesRegex(UserError, "^Still needed: Files$"):
+            request.action_submit()
+        # One in the chatter counts at Submit, so it counts here.
+        self._file(res_model=request._name, res_id=request.id)
+        self.env.invalidate_all()
+        self.assertFalse(request.problem)
+        request.action_submit()
+        self.assertFalse(request.problem)
+
+    def test_request_that_says_nothing(self):
+        kind = self._type(choose_approvers="required", use_amount="optional")
+        start = {"name": " test", "chosen_user_ids": self.bram.ids}
+        empty = self._request(kind, submit=False, reason="<p><br></p>", **start)
+        self.assertEqual(empty.problem, "Still needed: a subject or a description")
+        with self.assertRaisesRegex(UserError, "a subject or a description"):
+            empty.action_submit()
+        file = self._file()
+        for vals in (
+            {"name": "A laptop"},
+            {"reason": "<p>Two days in Ghent</p>"},
+            {"amount": 3},
+            {"date": datetime(2027, 1, 4)},
+            {"line_ids": [Command.create({"name": "Desk"})]},
+            {"file_ids": file.ids},
+        ):
+            request = self._request(kind, **{**start, **vals})
+            self.assertEqual(request.state, "submitted")
+
+    def test_another_type_empties_what_it_does_not_ask(self):
+        first = self._type(
+            self.bram, use_amount="optional", use_period="optional", use_date="optional"
+        )
+        second = self._type(self.bram, name="Trip", use_date="optional")
+        day = datetime(2027, 1, 4, 9)
+        with Form(self.env["pan.approval.request"].with_user(self.anna)) as form:
+            form.type_id = first
+            form.amount = 250
+            form.date = form.date_start = form.date_end = day
+            form.type_id = second
+        request = form.record
+        self.assertFalse(request.amount or request.date_start or request.date_end)
+        self.assertEqual(request.date, day)
+
     def test_link_is_not_a_file(self):
         kind = self._type(self.bram, use_files="required")
         link = self._file(raw=False, type="url", url="https://example.com/a.pdf")

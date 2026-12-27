@@ -78,50 +78,6 @@ class PanApprovalRequest(models.Model):
         )
         self._settle()
 
-    def _check_complete(self):
-        """Everything the type asks for is there. Returns the approver lines."""
-        self.ensure_one()
-        kind = self.type_id.sudo()
-        if not kind.active:
-            raise UserError(self.env._("%s is no longer used.", kind.name))
-        missing = [
-            self.type_id._fields[f"use_{name}"]._description_string(self.env)
-            for name in (
-                "date",
-                "period",
-                "amount",
-                "quantity",
-                "partner",
-                "reference",
-                "location",
-                "products",
-                "files",
-            )
-            if kind[f"use_{name}"] == "required" and not self._is_filled(name)
-        ]
-        if missing:
-            raise UserError(self.env._("Still needed: %s", ", ".join(missing)))
-        if self.date_start and self.date_end and self.date_end < self.date_start:
-            raise UserError(self.env._("The period ends before it starts."))
-        if self.amount < 0 or self.quantity < 0:
-            raise UserError(self.env._("An amount or quantity cannot be negative."))
-        self.line_ids._check_complete()
-        lines, problems = self._approvers_to_ask()
-        if problems or not lines:
-            raise UserError(
-                "\n".join(problems) or self.env._("Nobody is there to approve this.")
-            )
-        return lines
-
-    def _is_filled(self, name):
-        if name == "period":
-            return self.date_start and self.date_end
-        if name == "products":
-            return self.line_ids
-        if name == "files":
-            return self.sudo().file_ids.filtered(lambda f: f.type == "binary")
-        return self[f"{name}_id" if name == "partner" else name]
-
     def action_draft(self):
         self._take()
         self._check_mine()
@@ -225,6 +181,20 @@ class PanApprovalRequest(models.Model):
         )
         requests._log({r.id: text for r in requests})
         requests._settle()
+        return requests._answered(state)
+
+    def _answered(self, state):
+        """Says what was answered: in a list the next request is under the pointer by then."""
+        if not self:
+            return None
+        what = dict(self._fields["state"]._description_selection(self.env))[state]
+        few = len(self) <= 5
+        names = ", ".join(self.mapped("display_name")) if few else len(self)
+        return {
+            "type": "ir.actions.client",
+            "tag": "pan_approval_answered",
+            "params": {"message": f"{what}: {names}"},
+        }
 
     def action_approve(self):
         return self._answer("approved")
@@ -238,6 +208,7 @@ class PanApprovalRequest(models.Model):
             "name": self.env._("Refuse"),
             "res_model": "pan.approval.refuse",
             "view_mode": "form",
+            "views": [(False, "form")],  # the activity runs it without Odoo adding them
             "target": "new",
             "context": {
                 "default_request_ids": self.ids,

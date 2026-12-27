@@ -58,7 +58,7 @@ What the list above left open. The rule each time: the simplest that protects th
     and for superuser rights too. Migrate therefore loads with SQL.
 11. Every method that changes a request locks its row first, and so does every change of a line or file. Of two
     at the same moment, the second starts again with what the first left.
-12. The minimum, the order, "own requests" and the approvers are copied to the request at Submit. A later change
+12. The minimum, the order, "May Approve Own Requests" and the approvers are copied to the request at Submit. A later change
     of the type does not touch requests that wait. A draft has no approver lines: it shows who would be asked now.
 13. All files on the request at Submit are part of it and are locked, also those from the chatter. A file added
     later is not in Files. A link does not count as a required file. A picture or file in the description must be on
@@ -111,10 +111,12 @@ What the list above left open. The rule each time: the simplest that protects th
     type is archived: two types would give the same number twice.
 27. The eight starter types let the requester choose the approvers, because at install nobody is known. An update
     adds none: a type somebody deleted stays away. General asks little; a manager turns on more.
-    The subject of a new request starts as the name of its type.
+    The subject of a new request starts as the name of its type. When it still is, there is no description and no other
+    detail, Submit asks for a subject or a description. Who has to approve is no detail.
 28. Purchase: whoever buys reads the approved requests of types that create orders. One request for quotation
     per vendor. A line can be only a description: the buyer chooses the product, and the vendor when there is none,
-    at Create RFQ, never another vendor than the approved one. The history says which product that was. An ordered request is not taken back until its orders are cancelled.
+    at Create RFQ, never another vendor than the approved one. The history says which product that was.
+    A line can be left out for now: the request stays under To Order until every line is ordered. An ordered request is not taken back until its orders are cancelled.
 29. A type with requests is archived, not deleted. Everything on it that decides what is asked and who approves is in its
     history when it changes: the approvers and their order, the minimum, the fields, the prefix, the company.
 30. An order line remembers which approved lines it is for, also when Odoo merges orders and after the order is
@@ -123,6 +125,12 @@ What the list above left open. The rule each time: the simplest that protects th
     can wait next to each other; each approved line is ordered from one of them.
 31. Only Submit makes the activity Approval. One that is there anyway, without a pending answer behind it or on another
     model (an automation rule), has Odoo's own buttons and can be closed.
+32. After an answer the rows, the cards and the buttons of a request ignore clicks for a second, and at least half a second
+    after the screen changed: the next request is under the pointer by then. The server cannot tell such a click from a
+    real one, so this is in the browser only. A message says what was answered.
+33. What a draft still needs is said by one method, in the yellow bar and at Submit. Another type empties the
+    fields it does not ask for on the screen; over the API a value that the type does not ask for stays, and is in the history.
+34. Only looking at a new request leaves no draft: Odoo saves a valid new record when the page closes, touched or not.
 
 ## Coming from Enterprise
 

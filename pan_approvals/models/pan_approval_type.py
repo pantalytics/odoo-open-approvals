@@ -64,13 +64,11 @@ class PanApprovalType(models.Model):
     )
     choose_approvers = fields.Selection(
         USE,
-        "Chosen by Requester",
+        "Requester Chooses Approvers",
         required=True,
         default="no",
         tracking=True,
-        help="Required: at least one, who has to approve next to the approvers of the "
-        "type. Who the requester chooses only counts for the minimum when the type has no "
-        "approvers of its own.",
+        help="Whoever makes the request also says who has to approve it.",
     )
     minimum = fields.Integer(
         "Minimum Approvals", required=True, default=1, tracking=True
@@ -79,7 +77,7 @@ class PanApprovalType(models.Model):
         "Approvers in Order", tracking=True, help="One is asked after the other."
     )
     allow_own = fields.Boolean(
-        "Own Requests",
+        "May Approve Own Requests",
         tracking=True,
         help="Approvers can answer requests they made themselves.",
     )
@@ -220,6 +218,7 @@ class PanApprovalType(models.Model):
             "name": self.env._("New Request"),
             "res_model": "pan.approval.request",
             "view_mode": "form",
+            "views": [(False, "form")],
             "context": {"default_type_id": self.id},
         }
 

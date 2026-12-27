@@ -66,6 +66,8 @@ const PDF = (() => {
     const table = `xref\n0 6\n0000000000 65535 f \n${places.join("")}`;
     return Buffer.from(`${file}${table}trailer<</Size 6/Root 1 0 R>>\nstartxref\n${file.length}\n%%EOF`);
 })();
+// For a second after an answer the rows do not listen: a person needs that to look at the next one.
+const look = (seat) => seat.page.waitForTimeout(1100);
 const state = (id) => admin.get(REQUEST, id, "state");
 const fits = (seat) =>
     seat.page.evaluate(() => {
@@ -226,6 +228,7 @@ async function approver(id) {
     await check("E11", "approves from the row", async () => {
         await row(`Desk 0${TAG}`).locator("button[name=action_approve]").click();
         await row(`Desk 0${TAG}`).waitFor({state: "detached"});
+        await look(seat);
         return (await state(others[0])) === "approved";
     });
     await check("E12", "refuses from the row, with a reason", async () => {
@@ -338,6 +341,155 @@ async function approver(id) {
         return !(await activity.locator("button", {hasText: "Refuse"}).count());
     });
     await check("E18", "no error on the approver's screens", () => complaints(seat));
+}
+
+// Clicks faster than the screen, on a list and on cards, and closes what was only opened.
+async function hasty() {
+    const anna = await rpc("anna");
+    const boxes = {
+        list: [false, ".o_data_row"],
+        cards: [true, ".o_kanban_record"],
+    };
+    for (const [what, [phone, line]] of Object.entries(boxes)) {
+        const names = [1, 2, 3].map((n) => `Hasty ${what} ${n}${TAG}`);
+        const ids = [];
+        for (const name of names) {
+            ids.unshift(await ask(anna, {name, amount: 1})); // the last one is on top
+        }
+        names.reverse();
+        const seat = await sit("bram", {phone});
+        const {page} = seat;
+        const states = () => Promise.all(ids.map(state));
+        const top = (n) => page.locator(line, {hasText: names[n]}).locator("button[name=action_approve]");
+        const middle = async (n) => {
+            const box = await top(n).boundingBox();
+            return [box.x + box.width / 2, box.y + box.height / 2];
+        };
+        await seat.go("odoo/to-approve");
+        await check("H01", `${what}: a second click 450 ms after Approve does not reach the next request`, async () => {
+            const place = await middle(0);
+            await page.mouse.click(...place);
+            await page.waitForTimeout(450);
+            await page.mouse.click(...place);
+            await page.locator(".o_notification", {hasText: "Approved: "}).filter({hasText: names[0]}).waitFor();
+            await seat.settle(700);
+            const now = await states();
+            const right = now.join() === "approved,submitted,submitted" && !(await page.locator(".o_form_view").count());
+            return right || now;
+        });
+        await check("H02", `${what}: a double click answers one, and opens nothing`, async () => {
+            await page.mouse.dblclick(...(await middle(1)));
+            await top(1).waitFor({state: "detached"});
+            await seat.settle();
+            const now = await states();
+            return (now.join() === "approved,approved,submitted" && !(await page.locator(".o_form_view").count())) || now;
+        });
+        await check("H03", `${what}: at a normal pace the next one is answered`, async () => {
+            await look(seat);
+            await top(2).click();
+            await top(2).waitFor({state: "detached"});
+            return (await state(ids[2])) === "approved" && complaints(seat);
+        });
+    }
+    const seat = await sit("bram");
+    const {page} = seat;
+    const reason = async () => {
+        await page.fill(".modal textarea", "We have one left");
+        await page.click(".modal button[name=action_refuse]");
+        await page.waitForSelector(".modal", {state: "detached"});
+        await page.waitForSelector(".o_notification:has-text('Refused: ')");
+        await seat.settle();
+    };
+    await check("H04", "refuses from the activity in the chatter", async () => {
+        const id = await ask(anna, {name: `Chatter${TAG}`, amount: 1});
+        await seat.go(`odoo/to-approve/${id}`);
+        await page.locator(".o-mail-Activity button", {hasText: "Refuse"}).click();
+        await reason();
+        await page.waitForSelector(".o_arrow_button_current:has-text('Refused')");
+        return (await state(id)) === "refused" && complaints(seat);
+    });
+    await check("H05", "refuses from the activity button in the list", async () => {
+        const name = `Popover${TAG}`;
+        const id = await ask(anna, {name, amount: 1});
+        await seat.go("odoo/to-approve");
+        await page.click(".o_optional_columns_dropdown button");
+        await page.locator(".o-dropdown-item", {hasText: "Activities"}).click();
+        await page.keyboard.press("Escape");
+        await page.locator(".o_data_row", {hasText: name}).locator(".o-mail-ActivityButton").click();
+        await page.locator(".o-mail-ActivityListPopoverItem button", {hasText: "Refuse"}).click();
+        await reason();
+        return (await state(id)) === "refused" && complaints(seat);
+    });
+    await check("H06", "phone: refuses from the activity", async () => {
+        const small = await sit("bram", {phone: true});
+        const id = await ask(anna, {name: `Pocket${TAG}`, amount: 1});
+        await small.go(`odoo/to-approve/${id}`);
+        await small.page.locator(".o-mail-Activity button", {hasText: "Refuse"}).click();
+        await small.page.fill(".modal textarea", "No");
+        await small.page.click(".modal button[name=action_refuse]");
+        await small.page.waitForSelector(".modal", {state: "detached"});
+        await small.settle();
+        return (await state(id)) === "refused" && complaints(small);
+    });
+    const asks = await sit("anna");
+    const start = async (type) => {
+        await asks.go("odoo/approvals");
+        const tile = asks.page.locator(".o_kanban_record", {hasText: type});
+        await tile.locator("button[name=action_new_request]").click();
+        await asks.page.waitForSelector(".o_form_view .o_field_widget[name=name] input");
+        await asks.settle();
+    };
+    const mine = () => admin.count(REQUEST, [["user_id", "=", people.anna.id]]);
+    await check("H07", "looks at a type and goes to another address: no draft is left", async () => {
+        const before = await mine();
+        await start(`Equipment${TAG}`);
+        await asks.go("odoo/my-approval-requests");
+        const after = await mine();
+        // What somebody did write is kept, also when the field still has the focus.
+        await start(`Equipment${TAG}`);
+        await asks.page.locator(".o_field_widget[name=name] input").pressSequentially(" for two");
+        await asks.go("odoo/my-approval-requests");
+        const kept = await admin.count(REQUEST, [["name", "=", `Equipment${TAG} for two`]]);
+        return (before === after && kept === 1) || {before, after, kept};
+    });
+    await check("H08", "the draft says what is still needed, and stops when it is there", async () => {
+        await start(`Equipment${TAG}`);
+        const bar = asks.page.locator(".alert-warning");
+        await bar.filter({hasText: "Still needed: Amount"}).waitFor();
+        await asks.page.fill(".o_field_widget[name=amount] input", "5");
+        await asks.page.keyboard.press("Tab");
+        await bar.waitFor({state: "hidden"});
+        return complaints(asks);
+    });
+    for (const [how, leave] of Object.entries({
+        Tab: () => asks.page.keyboard.press("Tab"),
+        Enter: () => asks.page.keyboard.press("Enter"),
+        "a click elsewhere": () => asks.page.locator(".o_form_sheet .oe_title").click({position: {x: 5, y: 5}}),
+        Submit: () => {},
+    })) {
+        await check("H09", `text in Product that is no product stays as the description: ${how}`, async () => {
+            const name = `Shelf ${how}${TAG}`;
+            await start("Purchase");
+            await asks.page.fill(".o_field_widget[name=name] input", name);
+            await pick(asks, "chosen_user_ids", people.carla.name);
+            await asks.page.locator(".o_field_x2many_list_row_add a").first().click();
+            const input = asks.page.locator(".o_data_row .o_field_widget[name=product_id] input").first();
+            await input.pressSequentially("A shelf of cork");
+            if (how !== "Submit") {
+                await asks.page.waitForTimeout(500);
+            }
+            await leave();
+            const left = how === "Tab" && (await input.inputValue());
+            await button(asks, "action_submit").click();
+            await asks.page.waitForSelector(".o_arrow_button_current:has-text('Submitted')");
+            const lines = await admin.call("pan.approval.line", "search_read", [
+                [["request_id.name", "=", name]],
+                ["name", "product_id"],
+            ]);
+            return (!left && lines.length === 1 && lines[0].name === "A shelf of cork" && !lines[0].product_id) || lines;
+        });
+    }
+    await check("H10", "no error on the asker's screens", () => complaints(asks));
 }
 
 async function search() {
@@ -580,6 +732,23 @@ async function purchase() {
         const lines = await page.locator(".o_field_widget[name=order_line]").innerText();
         return lines.includes("A warm lamp") || lines;
     });
+    await check("O05", "buyer leaves out what is no product yet, and orders the rest", async () => {
+        const lines = [
+            [0, 0, {product_id: product, vendor_id: vendor}],
+            [0, 0, {name: "Something green"}],
+        ];
+        const part = await ask(anna, {name: `Partly${TAG}`, type_id: type, line_ids: lines});
+        await approve(bram, part);
+        await seat.go(`odoo/approved-requests/${part}`);
+        await button(seat, "action_create_order").click();
+        await page.locator(".modal .o_data_row [name=leave_out] input").click();
+        await shot(seat, "leave-out");
+        await page.click(".modal button[name=action_create_order]");
+        await page.waitForSelector(".o_form_view button[name=action_pan_view_approvals]");
+        await seat.go("odoo/approved-requests");
+        await page.locator(".o_data_row", {hasText: `Partly${TAG}`}).waitFor(); // the filter To Order is on
+        return (await admin.get(REQUEST, part, "order_count")) === 1;
+    });
     await check("O03", "no error on the buyer's screens", () => complaints(seat));
 }
 
@@ -598,6 +767,7 @@ async function purchase() {
         const id = await employee();
         await approver(id);
         await search();
+        await hasty();
         await clumsy();
         await phone();
         await purchase();

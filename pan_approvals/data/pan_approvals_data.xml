@@ -35,7 +35,7 @@
         <field name="use_amount">optional</field>
     </record>
     <record id="type_day_off_site" model="pan.approval.type" forcecreate="0">
-        <field name="name">Day Off Site</field>
+        <field name="name">Business Trip</field>
         <field name="description">A fair, a course, a customer abroad</field>
         <field name="image" type="base64" file="pan_approvals/static/img/off_site.png"/>
         <field name="sequence">30</field>

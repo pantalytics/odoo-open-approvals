@@ -130,7 +130,7 @@ class PanApprovalRequest(models.Model):
     )
     minimum = fields.Integer("Minimum Approvals", readonly=True, copy=False)
     in_order = fields.Boolean("Approvers in Order", readonly=True, copy=False)
-    allow_own = fields.Boolean("Own Requests", readonly=True, copy=False)
+    allow_own = fields.Boolean("May Approve Own Requests", readonly=True, copy=False)
     submitted_by_id = fields.Many2one(
         "res.users", "Submitted By", readonly=True, copy=False, ondelete="restrict"
     )
@@ -242,6 +242,18 @@ class PanApprovalRequest(models.Model):
         "optional_user_ids",
         "approver_ids.state",
         "approver_ids.user_id",
+        "name",
+        "date",
+        "date_start",
+        "date_end",
+        "amount",
+        "quantity",
+        "partner_id",
+        "reference",
+        "location",
+        "reason",
+        "line_ids",
+        "file_ids",
     )
     def _compute_approvers(self):
         for request in self:
@@ -250,6 +262,8 @@ class PanApprovalRequest(models.Model):
                 lines = []
                 if request.type_id:
                     lines, problems = request._approvers_to_ask()
+                    if missing := request._still_needed():
+                        problems = [missing, *problems]
                 users = self.env["res.users"].browse([x["user_id"] for x in lines])
                 minimum = request.type_id.minimum
             else:

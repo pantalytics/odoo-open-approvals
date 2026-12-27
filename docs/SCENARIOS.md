@@ -18,7 +18,7 @@ Approvals, and what a small company expects of a yes.
 | Id | Who | What | Expected | Must | How |
 |---|---|---|---|---|---|
 | B01 | Manager | Makes an approval type on one form: which fields, who answers, how many | Saved without developer mode; the type is a tile for every employee | must | browser E01, E04; unit test_made_on_one_form |
-| B02 | Manager | Opens the app right after installing | Eight types: General, Purchase, Day Off Site, Contract, Borrow Items, Payment, Rental Car, Referral Reward; no requests | must | unit test_starter_types |
+| B02 | Manager | Opens the app right after installing | Eight types: General, Purchase, Business Trip, Contract, Borrow Items, Payment, Rental Car, Referral Reward; no requests | must | unit test_starter_types |
 | B03 | Manager | Asks for a minimum that the named approvers cannot reach | Refused when saving, in words | | unit test_minimum_that_cannot_be_reached |
 | B04 | Manager | Names a portal user as approver | Refused | | unit test_portal_user_is_no_approver |
 | B05 | Manager | Changes the type while requests are waiting: lower minimum, other approver | A submitted request keeps what it was submitted under | must | unit test_submitted_requests_keep_the_old_rules |
@@ -32,7 +32,7 @@ Approvals, and what a small company expects of a yes.
 |---|---|---|---|---|---|
 | E01 | Employee | Opens Approvals | Sees the types as tiles, New Request on each | must | browser E03 |
 | E02 | Employee | Asks: tile, subject, amount, Submit | Submitted in under a minute; sees who has to answer, and how many | must | browser E04; unit test_from_tile_to_submitted, test_draft_shows_who_would_be_asked_now, test_approvals_needed |
-| E03 | Employee | Submits without a required field, file or product, or with a period or amount that cannot be | Refused, names every one | must | unit test_everything_missing_is_named, test_values_that_cannot_be; browser E07 |
+| E03 | Employee | Submits without a required field, file or product, or with a period or amount that cannot be | Refused, names every one; of a period that is half filled in, which half | must | unit test_everything_missing_is_named, test_half_a_period, test_values_that_cannot_be; browser E07 |
 | E04 | Employee | Adds a file before the request was saved | The file is on the request; approvers can open it | must | browser E04; unit test_file_from_before_the_first_save, test_who_reads |
 | E06 | Employee | Type lets them choose approvers and they choose nobody | Refused: choose an approver | must | unit test_choose_approvers; browser E08 |
 | E15 | Employee | Names two optional approvers | Either of them will do; next to a required one that one decides, and next to approvers of the type they do not count | | unit test_optional_approvers, test_optional_friend_does_not_count, test_optional_is_no_way_around_choosing, test_history_says_who_was_optional |
@@ -45,6 +45,11 @@ Approvals, and what a small company expects of a yes.
 | E12 | Employee | Pastes a picture in the description, submits, and duplicates the request | The picture is part of the request; the duplicate has its own | | unit test_file_in_the_description, test_duplicate_has_its_own_pictures |
 | E13 | Employee | Presses New on My Requests | No fields that depend on the type before a type is chosen | | browser E19 |
 | E14 | Employee | Works in Dutch | Every text of the app is Dutch, and so is the notification, also when the approver works in English | | unit test_every_text_has_dutch, test_message_in_the_language_of_who_gets_it |
+| E17 | Employee | Opens a type that asks for things | The yellow bar names what is still needed, and stops when it is there; the same words as the refusal | | unit test_form_says_what_is_still_needed; browser H08 |
+| E18 | Employee | Submits a type as it opened: no subject of their own, no description, nothing filled in | Refused, asks for a subject or a description. Any detail is enough | | unit test_request_that_says_nothing |
+| E19 | Employee | Types something in Product that is no product | It is the description of the line. On a phone Odoo opens its own product search there, where nothing can be typed on the line | | browser H09 |
+| E20 | Employee | Opens a type, touches nothing and goes to another address | No draft is left; what was typed is kept | | browser H07 |
+| E21 | Employee | Changes the type of a draft | What the new type does not ask for is emptied; products and files stay, in sight | | unit test_another_type_empties_what_it_does_not_ask |
 
 ## Answering
 
@@ -52,7 +57,7 @@ Approvals, and what a small company expects of a yes.
 |---|---|---|---|---|---|
 | A01 | Approver | Opens To Approve | Exactly the requests that wait for them now | must | unit test_to_approve_is_what_waits_for_me; browser E10 |
 | A02 | Approver | Approves from the form, the list, the activity | Same result each time | must | browser E11, E13 to E16 |
-| A03 | Approver | Refuses | Asked for a reason; it is on the request. Only spaces is no reason | must | unit test_refuse_asks_for_a_reason; browser E12 |
+| A03 | Approver | Refuses | Asked for a reason; it is on the request. Only spaces is no reason. The same from the activity in the chatter, in the list and on a phone | must | unit test_refuse_asks_for_a_reason, test_actions_have_views; browser E12, H04 to H06 |
 | A04 | Approver | Minimum of two, one approved | Still Submitted; Approved after the second | must | unit test_minimum |
 | A05 | Approver | Required approver has not answered, minimum is reached | Still Submitted | must | unit test_required |
 | A06 | Approver | Approvers in order: second one looks | Not in their list and cannot answer until the first did | must | unit test_in_order |
@@ -128,6 +133,7 @@ Approvals, and what a small company expects of a yes.
 | C06 | Approver | Answers on a phone, 390 wide | Approve and Refuse are on the first screen | must | browser P02. On the form Refuse is behind the menu next to Approve, and in the activity |
 | C07 | Approver | Approves 500 requests in one action | Within seconds; the number of queries does not follow the number of requests | must | unit test_queries_do_not_follow_the_number (Submit and Back to Draft too); hand: 0.6 s and 60 queries for 500, Back to Draft 43; Submit 608, because each takes a number |
 | C08 | Officer | Opens All Requests with 50,000 requests | Within a few seconds | | hand: 50,500 requests, the list in 0.03 s, To Approve with 16,667 waiting in 1.0 s, on the server without the browser |
+| C09 | Approver | Clicks again half a second after Approve, in the list or on a card | The next request is not answered and nothing opens; a message says what was answered. At a normal pace each row is answered | must | browser H01 to H03; unit test_says_what_was_answered; hand: the same on a server that takes 1.5 s |
 
 ## Purchase
 
@@ -145,6 +151,7 @@ Approvals, and what a small company expects of a yes.
 | P10 | Buyer | Sets a cancelled order back while its request is a draft again or refused | Refused | must | unit test_order_of_a_request_that_is_not_approved_any_more |
 | P11 | Buyer | Makes an alternative of the RFQ (Purchase Agreements), confirms that one and cancels the first | Ordered once; confirming both is refused, also by a quantity afterwards | must | unit test_alternative_is_ordered_instead, test_one_of_the_alternatives |
 | P12 | Buyer | Wants another vendor than the approved one in Create RFQ | Read-only: only what is missing is asked | | unit test_vendor_that_was_approved |
+| P13 | Buyer | One line is no product yet | Leave Out: the others are ordered, the request stays under To Order for this line, the history says it; nothing is ordered twice | must | unit test_line_that_is_left_out; browser O05 |
 
 ## Install, removal, coming from Enterprise
 

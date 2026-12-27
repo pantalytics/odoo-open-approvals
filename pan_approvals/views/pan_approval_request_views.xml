@@ -6,13 +6,13 @@
         <field name="name">pan.approval.request.form</field>
         <field name="model">pan.approval.request</field>
         <field name="arch" type="xml">
-            <form>
+            <form js_class="pan_approval_form">
                 <header>
                     <button name="action_submit" type="object" string="Submit" class="btn-primary" data-hotkey="q"
                         invisible="state != 'draft' or not is_mine"/>
-                    <button name="action_approve" type="object" context="{'pan_submit_rounds': [[id, submit_round]]}" string="Approve" class="btn-primary" data-hotkey="q"
+                    <button name="action_approve" type="object" context="{'pan_submit_rounds': [[id, submit_round]]}" string="Approve" class="btn-primary o_pan_answer" data-hotkey="q"
                         invisible="not to_answer"/>
-                    <button name="action_refuse" type="object" context="{'pan_submit_rounds': [[id, submit_round]]}" string="Refuse" class="btn-secondary" data-hotkey="x"
+                    <button name="action_refuse" type="object" context="{'pan_submit_rounds': [[id, submit_round]]}" string="Refuse" class="btn-secondary o_pan_answer" data-hotkey="x"
                         invisible="not to_answer"/>
                     <button name="action_withdraw" type="object" string="Withdraw"
                         invisible="not can_withdraw"/>
@@ -83,7 +83,7 @@
                                 <list editable="bottom">
                                     <field name="sequence" widget="handle"/>
                                     <field name="company_id" column_invisible="1"/>
-                                    <field name="product_id" options="{'no_create': True}"/>
+                                    <field name="product_id" widget="pan_approval_product" options="{'no_create': True}"/>
                                     <field name="name" required="1" widget="text"/>
                                     <field name="quantity"/>
                                     <field name="uom_id" groups="uom.group_uom" options="{'no_create': True}"/>
@@ -166,9 +166,9 @@
         <field name="arch" type="xml">
             <list js_class="pan_approval_list" decoration-info="state == 'draft'" decoration-muted="state == 'cancelled'">
                 <header>
-                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary o_pan_answer"
                         invisible="not context.get('pan_to_approve')"/>
-                    <button name="action_refuse" type="object" string="Refuse"
+                    <button name="action_refuse" type="object" string="Refuse" class="o_pan_answer"
                         invisible="not context.get('pan_to_approve')"/>
                 </header>
                 <field name="number" optional="show"/>
@@ -193,8 +193,8 @@
                     decoration-info="state == 'draft'"/>
                 <field name="to_answer" column_invisible="1"/>
                 <field name="submit_round" column_invisible="1"/>
-                <button name="action_approve" type="object" context="{'pan_submit_rounds': [[id, submit_round]]}" string="Approve" icon="fa-check" invisible="not to_answer"/>
-                <button name="action_refuse" type="object" context="{'pan_submit_rounds': [[id, submit_round]]}" string="Refuse" icon="fa-times" invisible="not to_answer"/>
+                <button name="action_approve" type="object" context="{'pan_submit_rounds': [[id, submit_round]]}" string="Approve" class="o_pan_answer" icon="fa-check" invisible="not to_answer"/>
+                <button name="action_refuse" type="object" context="{'pan_submit_rounds': [[id, submit_round]]}" string="Refuse" class="o_pan_answer" icon="fa-times" invisible="not to_answer"/>
             </list>
         </field>
     </record>
@@ -219,8 +219,8 @@
                         <footer class="align-items-center">
                             <field name="user_id" widget="many2one_avatar_user" options="{'display_avatar_name': True}"/>
                             <div class="ms-auto d-flex gap-1" t-if="record.to_answer.raw_value">
-                                <button name="action_approve" type="object" context="{'pan_submit_rounds': [[id, submit_round]]}" class="btn btn-primary btn-sm">Approve</button>
-                                <button name="action_refuse" type="object" context="{'pan_submit_rounds': [[id, submit_round]]}" class="btn btn-secondary btn-sm">Refuse</button>
+                                <button name="action_approve" type="object" context="{'pan_submit_rounds': [[id, submit_round]]}" class="btn btn-primary btn-sm o_pan_answer">Approve</button>
+                                <button name="action_refuse" type="object" context="{'pan_submit_rounds': [[id, submit_round]]}" class="btn btn-secondary btn-sm o_pan_answer">Refuse</button>
                             </div>
                         </footer>
                     </t>

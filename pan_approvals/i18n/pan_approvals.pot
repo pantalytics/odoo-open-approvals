@@ -98,7 +98,7 @@ msgstr ""
 
 #. module: pan_approvals
 #. odoo-python
-#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
 msgid "%s is no longer used."
 msgstr ""
 
@@ -250,7 +250,7 @@ msgstr ""
 
 #. module: pan_approvals
 #. odoo-python
-#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
 msgid "An amount or quantity cannot be negative."
 msgstr ""
 
@@ -485,6 +485,11 @@ msgid "Borrow Items"
 msgstr ""
 
 #. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_day_off_site
+msgid "Business Trip"
+msgstr ""
+
+#. module: pan_approvals
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__can_cancel
 msgid "Can Cancel"
 msgstr ""
@@ -526,12 +531,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
 msgid "Choose who has to approve."
-msgstr ""
-
-#. module: pan_approvals
-#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__choose_approvers
-#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__choose_approvers
-msgid "Chosen by Requester"
 msgstr ""
 
 #. module: pan_approvals
@@ -595,11 +594,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__date
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_date
 msgid "Date"
-msgstr ""
-
-#. module: pan_approvals
-#: model:pan.approval.type,name:pan_approvals.type_day_off_site
-msgid "Day Off Site"
 msgstr ""
 
 #. module: pan_approvals
@@ -852,6 +846,12 @@ msgid "Manager"
 msgstr ""
 
 #. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__allow_own
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__allow_own
+msgid "May Approve Own Requests"
+msgstr ""
+
+#. module: pan_approvals
 #: model:ir.model,name:pan_approvals.model_mail_message
 msgid "Message"
 msgstr ""
@@ -949,7 +949,7 @@ msgstr ""
 
 #. module: pan_approvals
 #. odoo-python
-#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
 msgid "Nobody is there to approve this."
 msgstr ""
 
@@ -1082,12 +1082,6 @@ msgid "Options"
 msgstr ""
 
 #. module: pan_approvals
-#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__allow_own
-#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__allow_own
-msgid "Own Requests"
-msgstr ""
-
-#. module: pan_approvals
 #: model:pan.approval.type,name:pan_approvals.type_payment
 msgid "Payment"
 msgstr ""
@@ -1207,6 +1201,12 @@ msgid "Requested By"
 msgstr ""
 
 #. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__choose_approvers
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__choose_approvers
+msgid "Requester Chooses Approvers"
+msgstr ""
+
+#. module: pan_approvals
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_activity
 msgid "Requests"
 msgstr ""
@@ -1228,15 +1228,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
 msgid "Required"
-msgstr ""
-
-#. module: pan_approvals
-#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__choose_approvers
-#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__choose_approvers
-msgid ""
-"Required: at least one, who has to approve next to the approvers of the "
-"type. Who the requester chooses only counts for the minimum when the type "
-"has no approvers of its own."
 msgstr ""
 
 #. module: pan_approvals
@@ -1285,7 +1276,7 @@ msgstr ""
 
 #. module: pan_approvals
 #. odoo-python
-#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
 msgid "Still needed: %s"
 msgstr ""
 
@@ -1350,7 +1341,7 @@ msgstr ""
 
 #. module: pan_approvals
 #. odoo-python
-#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
 msgid "The period ends before it starts."
 msgstr ""
 
@@ -1489,6 +1480,12 @@ msgid ""
 msgstr ""
 
 #. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__choose_approvers
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__choose_approvers
+msgid "Whoever makes the request also says who has to approve it."
+msgstr ""
+
+#. module: pan_approvals
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
 msgid "Withdraw"
 msgstr ""
@@ -1541,6 +1538,12 @@ msgid "You did not answer %s."
 msgstr ""
 
 #. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "a subject or a description"
+msgstr ""
+
+#. module: pan_approvals
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
 msgid "e.g. Laptop for a new colleague"
 msgstr ""
@@ -1553,4 +1556,16 @@ msgstr ""
 #. module: pan_approvals
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
 msgid "e.g. REQ"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "the end of the period"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "the start of the period"
 msgstr ""

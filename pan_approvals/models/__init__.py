@@ -6,6 +6,7 @@ from . import pan_approval_request
 from . import pan_approval_request_files
 from . import pan_approval_request_approvers
 from . import pan_approval_request_answer
+from . import pan_approval_request_complete
 from . import pan_approval_approver
 from . import pan_approval_line
 from . import ir_attachment

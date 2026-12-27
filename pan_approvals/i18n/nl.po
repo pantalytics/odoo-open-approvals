@@ -99,7 +99,7 @@ msgstr "%s is geen gebruiker meer en kan niet goedkeuren."
 
 #. module: pan_approvals
 #. odoo-python
-#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
 msgid "%s is no longer used."
 msgstr "%s wordt niet meer gebruikt."
 
@@ -255,7 +255,7 @@ msgstr "Bedrag"
 
 #. module: pan_approvals
 #. odoo-python
-#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
 msgid "An amount or quantity cannot be negative."
 msgstr "Een bedrag of aantal kan niet negatief zijn."
 
@@ -496,6 +496,11 @@ msgid "Borrow Items"
 msgstr "Lenen"
 
 #. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_day_off_site
+msgid "Business Trip"
+msgstr "Zakenreis"
+
+#. module: pan_approvals
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__can_cancel
 msgid "Can Cancel"
 msgstr "Kan annuleren"
@@ -538,12 +543,6 @@ msgstr "Gewijzigd nadat je het opende: %s"
 #: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
 msgid "Choose who has to approve."
 msgstr "Kies wie moet goedkeuren."
-
-#. module: pan_approvals
-#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__choose_approvers
-#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__choose_approvers
-msgid "Chosen by Requester"
-msgstr "Gekozen door aanvrager"
 
 #. module: pan_approvals
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__company_id
@@ -607,11 +606,6 @@ msgstr "Valuta"
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_date
 msgid "Date"
 msgstr "Datum"
-
-#. module: pan_approvals
-#: model:pan.approval.type,name:pan_approvals.type_day_off_site
-msgid "Day Off Site"
-msgstr "Dag buiten de deur"
 
 #. module: pan_approvals
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__decision_date
@@ -863,6 +857,12 @@ msgid "Manager"
 msgstr "Beheerder"
 
 #. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__allow_own
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__allow_own
+msgid "May Approve Own Requests"
+msgstr "Mag eigen aanvragen goedkeuren"
+
+#. module: pan_approvals
 #: model:ir.model,name:pan_approvals.model_mail_message
 msgid "Message"
 msgstr "Bericht"
@@ -960,7 +960,7 @@ msgstr "Nog geen aanvragen"
 
 #. module: pan_approvals
 #. odoo-python
-#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
 msgid "Nobody is there to approve this."
 msgstr "Er is niemand om dit goed te keuren."
 
@@ -1093,12 +1093,6 @@ msgid "Options"
 msgstr "Opties"
 
 #. module: pan_approvals
-#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__allow_own
-#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__allow_own
-msgid "Own Requests"
-msgstr "Eigen aanvragen"
-
-#. module: pan_approvals
 #: model:pan.approval.type,name:pan_approvals.type_payment
 msgid "Payment"
 msgstr "Betaling"
@@ -1218,6 +1212,12 @@ msgid "Requested By"
 msgstr "Aangevraagd door"
 
 #. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__choose_approvers
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__choose_approvers
+msgid "Requester Chooses Approvers"
+msgstr "Aanvrager kiest goedkeurders"
+
+#. module: pan_approvals
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_activity
 msgid "Requests"
 msgstr "Aanvragen"
@@ -1240,18 +1240,6 @@ msgstr "Aanvragen"
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
 msgid "Required"
 msgstr "Verplicht"
-
-#. module: pan_approvals
-#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__choose_approvers
-#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__choose_approvers
-msgid ""
-"Required: at least one, who has to approve next to the approvers of the "
-"type. Who the requester chooses only counts for the minimum when the type "
-"has no approvers of its own."
-msgstr ""
-"Verplicht: minstens één, die naast de goedkeurders van het type moet "
-"goedkeuren. Wie de aanvrager kiest telt alleen mee voor het minimum als het "
-"type zelf geen goedkeurders heeft."
 
 #. module: pan_approvals
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_user_id
@@ -1303,7 +1291,7 @@ msgstr ""
 
 #. module: pan_approvals
 #. odoo-python
-#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
 msgid "Still needed: %s"
 msgstr "Nog nodig: %s"
 
@@ -1371,7 +1359,7 @@ msgstr "De manager van de aanvrager, zoals ingesteld in Werknemers."
 
 #. module: pan_approvals
 #. odoo-python
-#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
 msgid "The period ends before it starts."
 msgstr "De periode eindigt voordat die begint."
 
@@ -1514,6 +1502,12 @@ msgstr ""
 "concept om het te wijzigen."
 
 #. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__choose_approvers
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__choose_approvers
+msgid "Whoever makes the request also says who has to approve it."
+msgstr "Wie de aanvraag doet, zegt ook wie hem moet goedkeuren."
+
+#. module: pan_approvals
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
 msgid "Withdraw"
 msgstr "Intrekken"
@@ -1566,6 +1560,12 @@ msgid "You did not answer %s."
 msgstr "Je hebt %s niet beantwoord."
 
 #. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "a subject or a description"
+msgstr "een onderwerp of een omschrijving"
+
+#. module: pan_approvals
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
 msgid "e.g. Laptop for a new colleague"
 msgstr "bijv. Laptop voor een nieuwe collega"
@@ -1579,3 +1579,15 @@ msgstr "bijv. Inkoop"
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
 msgid "e.g. REQ"
 msgstr "bijv. REQ"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "the end of the period"
+msgstr "het einde van de periode"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "the start of the period"
+msgstr "het begin van de periode"

@@ -15,8 +15,8 @@ class PanApprovalRefuse(models.TransientModel):
 
     def action_refuse(self):
         self.ensure_one()
-        changed = self.request_ids._answer("refused", self.reason)
-        return changed or {"type": "ir.actions.act_window_close"}
+        told = self.request_ids._answer("refused", self.reason)
+        return told or {"type": "ir.actions.act_window_close"}
 
 
 class PanApprovalDelegate(models.TransientModel):

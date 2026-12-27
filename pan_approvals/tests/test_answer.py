@@ -24,6 +24,37 @@ class TestAnswer(ApprovalCase):
         self.assertFalse(self._waiting_for(self.anna))
         self.assertFalse(self._waiting_for(self.officer))
 
+    def test_says_what_was_answered(self):
+        """In a list the next request is under the pointer by then."""
+        kind = self._type(self.bram)
+        request = self._as(self._request(kind, name="Whiteboard"), self.bram)
+        told = request.action_approve()
+        self.assertEqual(told["tag"], "pan_approval_answered")
+        self.assertEqual(told["params"], {"message": "Approved: Whiteboard"})
+        self.assertFalse(request.action_approve())  # the second click did nothing
+        many = self._request(kind)
+        for _n in range(5):
+            many += self._request(kind)
+        told = self._as(many, self.bram).action_approve()
+        self.assertEqual(told["params"], {"message": "Approved: 6"})
+        request = self._as(self._request(kind, name="Chair"), self.bram)
+        wizards = self.env["pan.approval.refuse"].with_user(self.bram)
+        action = request.action_refuse()
+        wizard = wizards.with_context(**action["context"]).create({"reason": "No"})
+        told = wizard.action_refuse()
+        self.assertEqual(told["params"], {"message": "Refused: Chair"})
+
+    def test_actions_have_views(self):
+        """An activity runs what the method returns itself: Odoo does not add the views then."""
+        request = self._as(self._request(self._type(self.bram)), self.bram)
+        kind = request.type_id
+        for action in (
+            request.action_refuse(),
+            kind.action_new_request(),
+            kind.action_to_approve(),
+        ):
+            self.assertIn("form", [kind for _id, kind in action["views"]])
+
     def test_minimum(self):
         request = self._request(self._type(self.bram, self.carla, self.daan, minimum=2))
         self._as(request, self.bram).action_approve()
@@ -220,7 +251,8 @@ class TestAnswer(ApprovalCase):
         both.with_context(pan_submit_rounds=rounds).action_approve()
         self.assertEqual(self._answers(request + other), {"Bram": "pending"})
         self.assertEqual(set((request + other).mapped("state")), {"submitted"})
-        self.assertFalse(self._as(request, self.bram).action_approve())
+        action = self._as(request, self.bram).action_approve()
+        self.assertEqual(action["tag"], "pan_approval_answered")
         self.assertEqual(request.state, "approved")
 
     def test_answer_that_does_not_say_what_it_saw(self):

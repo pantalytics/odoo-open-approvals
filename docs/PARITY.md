@@ -13,7 +13,7 @@ this app. Read on 2026-12-27. Not from Enterprise's code.
 | Type | State | Here |
 |---|---|---|
 | General Approval | partly | General; date, contact and amount. Less to fill in; a manager turns on the other fields |
-| Business Trip | there | Day Off Site |
+| Business Trip | there | |
 | Borrow Items | there | |
 | Contract Approval | there | Contract |
 | Payment Application | there | Payment |
