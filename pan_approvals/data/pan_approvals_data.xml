@@ -22,12 +22,8 @@
         <field name="sequence">10</field>
         <field name="choose_approvers">required</field>
         <field name="use_date">optional</field>
-        <field name="use_period">optional</field>
-        <field name="use_location">optional</field>
-        <field name="use_partner">optional</field>
-        <field name="use_reference">optional</field>
         <field name="use_amount">optional</field>
-        <field name="use_products">optional</field>
+        <field name="use_partner">optional</field>
     </record>
     <record id="type_purchase" model="pan.approval.type" forcecreate="0">
         <field name="name">Purchase</field>

@@ -133,6 +133,11 @@ msgid "A fair, a course, a customer abroad"
 msgstr "Een beurs, een cursus, een klant in het buitenland"
 
 #. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_borrow
+msgid "A laptop, a projector, a van"
+msgstr "Een laptop, een beamer, een busje"
+
+#. module: pan_approvals
 #: model:pan.approval.type,description:pan_approvals.type_purchase
 msgid "A laptop, a tool, office supplies"
 msgstr "Een laptop, gereedschap, kantoorartikelen"
@@ -480,6 +485,11 @@ msgid "Before somebody signs it"
 msgstr "Voordat iemand tekent"
 
 #. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_borrow
+msgid "Borrow Items"
+msgstr "Lenen"
+
+#. module: pan_approvals
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__can_cancel
 msgid "Can Cancel"
 msgstr "Kan annuleren"
@@ -664,16 +674,6 @@ msgid "Every product needs a description and a quantity."
 msgstr "Elk product heeft een omschrijving en een aantal nodig."
 
 #. module: pan_approvals
-#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__choose_approvers
-#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__choose_approvers
-msgid ""
-"Everybody the requester chooses has to approve. They only count for the "
-"minimum when the type has no approvers of its own."
-msgstr ""
-"Iedereen die de aanvrager kiest moet goedkeuren. Ze tellen alleen mee voor "
-"het minimum als het type zelf geen goedkeurders heeft."
-
-#. module: pan_approvals
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
 msgid "Fields"
 msgstr "Velden"
@@ -706,6 +706,11 @@ msgstr "Volgt omdat het antwoord is gevraagd."
 #: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Font Awesome-pictogram, bijv. fa-tasks"
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_car
+msgid "For a customer visit or a delivery"
+msgstr "Voor een klantbezoek of een levering"
 
 #. module: pan_approvals
 #: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__number_prefix
@@ -1072,6 +1077,11 @@ msgid "Optional"
 msgstr "Optioneel"
 
 #. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__optional_user_ids
+msgid "Optional Approvers"
+msgstr "Optionele goedkeurders"
+
+#. module: pan_approvals
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
 msgid "Options"
 msgstr "Opties"
@@ -1081,6 +1091,11 @@ msgstr "Opties"
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__allow_own
 msgid "Own Requests"
 msgstr "Eigen aanvragen"
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_payment
+msgid "Payment"
+msgstr "Betaling"
 
 #. module: pan_approvals
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_period
@@ -1143,6 +1158,11 @@ msgid "Reference"
 msgstr "Referentie"
 
 #. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_referral
+msgid "Referral Reward"
+msgstr "Aanbrengbonus"
+
+#. module: pan_approvals
 #. odoo-javascript
 #. odoo-python
 #: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
@@ -1171,6 +1191,11 @@ msgstr "Afgewezen"
 #: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
 msgid "Refused: %s"
 msgstr "Afgewezen: %s"
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_car
+msgid "Rental Car"
+msgstr "Huurauto"
 
 #. module: pan_approvals
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__request_id
@@ -1232,6 +1257,11 @@ msgstr "Iemand staat twee keer op dit goedkeuringstype."
 #: model:ir.model.constraint,message:pan_approvals.constraint_pan_approval_approver_unique_user
 msgid "Somebody is on this request twice."
 msgstr "Iemand staat twee keer op deze aanvraag."
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_payment
+msgid "Something the company pays itself"
+msgstr "Iets wat het bedrijf zelf betaalt"
 
 #. module: pan_approvals
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__state
@@ -1326,6 +1356,16 @@ msgstr "De manager van de aanvrager, zoals ingesteld in Werknemers."
 #: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
 msgid "The period ends before it starts."
 msgstr "De periode eindigt voordat die begint."
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__choose_approvers
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__choose_approvers
+msgid ""
+"The requester says who of them is optional. They only count for the minimum "
+"when the type has no approvers of its own."
+msgstr ""
+"De aanvrager zegt wie van hen optioneel is. Ze tellen alleen mee voor het "
+"minimum als het type zelf geen goedkeurders heeft."
 
 #. module: pan_approvals
 #. odoo-python
@@ -1487,6 +1527,11 @@ msgstr "Antwoord ingetrokken"
 #: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
 msgid "You are not an approver of %s."
 msgstr "Je bent geen goedkeurder van %s."
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_referral
+msgid "You brought in a new colleague"
+msgstr "Je hebt een nieuwe collega aangebracht"
 
 #. module: pan_approvals
 #. odoo-python

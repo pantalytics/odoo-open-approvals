@@ -18,7 +18,7 @@ Approvals, and what a small company expects of a yes.
 | Id | Who | What | Expected | Must | How |
 |---|---|---|---|---|---|
 | B01 | Manager | Makes an approval type on one form: which fields, who answers, how many | Saved without developer mode; the type is a tile for every employee | must | browser E01, E04; unit test_made_on_one_form |
-| B02 | Manager | Opens the app right after installing | Four types: General, Purchase, Day Off Site, Contract; no requests | must | unit test_starter_types |
+| B02 | Manager | Opens the app right after installing | Eight types: General, Purchase, Day Off Site, Contract, Borrow Items, Payment, Rental Car, Referral Reward; no requests | must | unit test_starter_types |
 | B03 | Manager | Asks for a minimum that the named approvers cannot reach | Refused when saving, in words | | unit test_minimum_that_cannot_be_reached |
 | B04 | Manager | Names a portal user as approver | Refused | | unit test_portal_user_is_no_approver |
 | B05 | Manager | Changes the type while requests are waiting: lower minimum, other approver | A submitted request keeps what it was submitted under | must | unit test_submitted_requests_keep_the_old_rules |
@@ -35,6 +35,8 @@ Approvals, and what a small company expects of a yes.
 | E03 | Employee | Submits without a required field, file or product, or with a period or amount that cannot be | Refused, names every one | must | unit test_everything_missing_is_named, test_values_that_cannot_be; browser E07 |
 | E04 | Employee | Adds a file before the request was saved | The file is on the request; approvers can open it | must | browser E04; unit test_file_from_before_the_first_save, test_who_reads |
 | E06 | Employee | Type lets them choose approvers and they choose nobody | Refused: choose an approver | must | unit test_choose_approvers; browser E08 |
+| E15 | Employee | Names two optional approvers | Either of them will do; next to a required one that one decides, and next to approvers of the type they do not count | | unit test_optional_approvers, test_optional_friend_does_not_count |
+| E16 | Employee | Opens New Request, or changes the type of a draft | The subject is the name of the type, until somebody writes their own | | unit test_subject_starts_as_the_type |
 | E07 | Employee | Looks at My Requests | Only their own, with the state | must | unit test_my_requests |
 | E08 | Employee | Changes their mind before the answer | Cancel; approvers have nothing left to do | | unit test_cancel |
 | E09 | Employee | Request is refused, fixes it and submits again | Back to Draft, change, Submit; same number; everybody answers again | must | unit test_refused_and_again, test_back_to_draft_opens_and_clears |
@@ -149,4 +151,5 @@ Approvals, and what a small company expects of a yes.
 | Id | Who | What | Expected | Must | How |
 |---|---|---|---|---|---|
 | I01 | Administrator | Installs and uninstalls both modules | No error in the log; the numbers of the types are gone too; orders, contacts and products stay | must | tools/ci_test.sh, both modules and the app alone; hand: orders, contacts and products counted before and after |
+| I04 | Administrator | Updates from 19.0.1.2.0 with a draft, a waiting and an approved request, and a deleted starter type | Requests go on where they were; the deleted type stays away | must | hand |
 | I03 | Manager | Opens the types and requests that came from Enterprise | Everything in docs/DESIGN.md's table is there | must | todo: the table is there, Migrate's part is not built |

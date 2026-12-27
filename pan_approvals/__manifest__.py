@@ -3,7 +3,7 @@
 {
     "name": "Open Approvals",
     "summary": "Approval requests with approvers, a minimum number, an order, and a history nobody can change",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "category": "Productivity",
     "author": "Pantalytics B.V.",
     "website": "https://github.com/pantalytics/odoo-open-approvals",

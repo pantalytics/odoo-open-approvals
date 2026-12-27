@@ -78,7 +78,8 @@ What the list above left open. The rule each time: the simplest that protects th
 16. Own request: the one it is for, the one who made it and the one who submitted it. When the type forbids it and one
     of them is a required approver, Submit is refused; when optional, they are left out, and the minimum
     must still be reachable.
-17. Approvers the requester chooses are all required. They count for the minimum only when the type names nobody
+17. Approvers the requester chooses are required, or optional when the requester says so: with two optional ones
+    and a minimum of one, either will do. They count for the minimum only when the type names nobody
     itself, so a friend cannot fill the minimum. Also not when the approver of the type is left out: Submit is refused
     then. Whether somebody counts is fixed at Submit.
 18. In order: chosen by the requester first, then the manager, then those of the type.
@@ -106,7 +107,9 @@ What the list above left open. The rule each time: the simplest that protects th
     (Back to Draft, delegated), unless they followed it already.
 26. The number is given at the first Submit and kept. A prefix belongs to one type per company, also when that
     type is archived: two types would give the same number twice.
-27. The four starter types let the requester choose the approvers, because at install nobody is known.
+27. The eight starter types let the requester choose the approvers, because at install nobody is known. An update
+    adds none: a type somebody deleted stays away. General asks little; a manager turns on more.
+    The subject of a new request starts as the name of its type.
 28. Purchase: whoever buys reads the approved requests of types that create orders. One request for quotation
     per vendor. A line can be only a description: the buyer chooses the product, and the vendor when there is none,
     at Create RFQ, never another vendor than the approved one. The history says which product that was. An ordered request is not taken back until its orders are cancelled.

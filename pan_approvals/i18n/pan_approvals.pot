@@ -132,6 +132,11 @@ msgid "A fair, a course, a customer abroad"
 msgstr ""
 
 #. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_borrow
+msgid "A laptop, a projector, a van"
+msgstr ""
+
+#. module: pan_approvals
 #: model:pan.approval.type,description:pan_approvals.type_purchase
 msgid "A laptop, a tool, office supplies"
 msgstr ""
@@ -469,6 +474,11 @@ msgid "Before somebody signs it"
 msgstr ""
 
 #. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_borrow
+msgid "Borrow Items"
+msgstr ""
+
+#. module: pan_approvals
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__can_cancel
 msgid "Can Cancel"
 msgstr ""
@@ -653,14 +663,6 @@ msgid "Every product needs a description and a quantity."
 msgstr ""
 
 #. module: pan_approvals
-#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__choose_approvers
-#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__choose_approvers
-msgid ""
-"Everybody the requester chooses has to approve. They only count for the "
-"minimum when the type has no approvers of its own."
-msgstr ""
-
-#. module: pan_approvals
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
 msgid "Fields"
 msgstr ""
@@ -692,6 +694,11 @@ msgstr ""
 #. module: pan_approvals
 #: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_car
+msgid "For a customer visit or a delivery"
 msgstr ""
 
 #. module: pan_approvals
@@ -1059,6 +1066,11 @@ msgid "Optional"
 msgstr ""
 
 #. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__optional_user_ids
+msgid "Optional Approvers"
+msgstr ""
+
+#. module: pan_approvals
 #: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
 msgid "Options"
 msgstr ""
@@ -1067,6 +1079,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__allow_own
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__allow_own
 msgid "Own Requests"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_payment
+msgid "Payment"
 msgstr ""
 
 #. module: pan_approvals
@@ -1130,6 +1147,11 @@ msgid "Reference"
 msgstr ""
 
 #. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_referral
+msgid "Referral Reward"
+msgstr ""
+
+#. module: pan_approvals
 #. odoo-javascript
 #. odoo-python
 #: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
@@ -1157,6 +1179,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
 msgid "Refused: %s"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_car
+msgid "Rental Car"
 msgstr ""
 
 #. module: pan_approvals
@@ -1218,6 +1245,11 @@ msgstr ""
 #. module: pan_approvals
 #: model:ir.model.constraint,message:pan_approvals.constraint_pan_approval_approver_unique_user
 msgid "Somebody is on this request twice."
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_payment
+msgid "Something the company pays itself"
 msgstr ""
 
 #. module: pan_approvals
@@ -1305,6 +1337,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
 msgid "The period ends before it starts."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__choose_approvers
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__choose_approvers
+msgid ""
+"The requester says who of them is optional. They only count for the minimum "
+"when the type has no approvers of its own."
 msgstr ""
 
 #. module: pan_approvals
@@ -1462,6 +1502,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
 msgid "You are not an approver of %s."
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_referral
+msgid "You brought in a new colleague"
 msgstr ""
 
 #. module: pan_approvals
