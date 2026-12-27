@@ -154,6 +154,44 @@ class TestAsk(ApprovalCase):
         with self.assertRaisesRegex(UserError, "has its own approvers"):
             request.action_submit()
 
+    def test_optional_is_no_way_around_choosing(self):
+        """The type wants its own approver and one more: an optional one decides nothing."""
+        kind = self._type(
+            self.bram, required=self.bram, choose_approvers="required", allow_own=False
+        )
+        for user in (self.anna, self.daan):
+            request = self._request(kind, submit=False, optional_user_ids=user.ids)
+            with self.assertRaisesRegex(UserError, "Choose who has to approve"):
+                request.action_submit()
+        request.chosen_user_ids = self.carla
+        request.action_submit()
+        self._as(request, self.bram).action_approve()
+        self.assertEqual(request.state, "submitted")
+        # Without approvers of the type: the requester alone is nobody.
+        kind = self._type(choose_approvers="required")
+        request = self._request(kind, submit=False, optional_user_ids=self.anna.ids)
+        with self.assertRaisesRegex(UserError, "Choose who has to approve"):
+            request.action_submit()
+
+    def test_history_says_who_was_optional(self):
+        kind = self._type(choose_approvers="required")
+        request = self._request(
+            kind, chosen_user_ids=self.bram.ids, optional_user_ids=self.carla.ids
+        )
+        request.action_draft()
+        history = self._history(request)
+        self.assertIn("Approvers: Bram (required), Carla<", history)
+        self.assertIn("Approvals Needed: 1<", history)
+
+    def test_choosing_does_not_move_the_types_approvers(self):
+        kind = self._type(
+            self.bram, self.carla, in_order=True, choose_approvers="optional"
+        )
+        for field in ("chosen_user_ids", "optional_user_ids"):
+            request = self._request(kind, **{field: (self.carla + self.daan).ids})
+            order = request.sudo().approver_ids.sorted("sequence").user_id
+            self.assertEqual(order.mapped("name"), ["Daan", "Bram", "Carla"], field)
+
     def test_subject_starts_as_the_type(self):
         first, second = self._type(self.bram), self._type(self.bram, name="Trip")
         with Form(self.env["pan.approval.request"].with_user(self.anna)) as form:

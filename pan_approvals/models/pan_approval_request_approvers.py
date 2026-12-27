@@ -50,6 +50,7 @@ class PanApprovalRequest(models.Model):
         kind = self.type_id.sudo()
         problems = []
         asked = {}
+        manager = self.env["res.users"]
 
         def ask(user, required, counts=True):
             line = asked.setdefault(
@@ -64,8 +65,6 @@ class PanApprovalRequest(models.Model):
             for user in chosen | optional:
                 # Next to approvers of the type a friend does not count for its minimum.
                 ask(user, user in chosen, counts=not kind.names_approvers)
-            if kind.choose_approvers == "required" and not asked:
-                problems.append(self.env._("Choose who has to approve."))
         elif chosen or optional:
             problems.append(self.env._("This approval type has its own approvers."))
         if kind.use_manager != "no":
@@ -80,6 +79,10 @@ class PanApprovalRequest(models.Model):
                 )
         for line in kind.approver_ids:
             ask(line.user_id, line.required)
+        # Who the type names keeps the place it has there: the requester does not move them.
+        named = manager | kind._approver_order()
+        first = [user for user in asked if user not in named]
+        asked = {user: asked[user] for user in [*first, *named]}
 
         makers = self._makers() if self.id else self._makers() | self.env.user
         for user in list(asked):
@@ -93,6 +96,11 @@ class PanApprovalRequest(models.Model):
                     )
                 else:
                     del asked[user]
+        if kind.choose_approvers == "required":
+            # Next to approvers of the type an optional one decides nothing.
+            wanted = chosen if kind.names_approvers else chosen | optional
+            if not any(user in asked for user in wanted):
+                problems.append(self.env._("Choose who has to approve."))
         lines = [{**vals, "sequence": n} for n, vals in enumerate(asked.values(), 1)]
         counted = [vals for vals in lines if vals["counts"]]
         if len(counted) < kind.minimum and not problems:

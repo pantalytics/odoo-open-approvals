@@ -68,8 +68,9 @@ class PanApprovalType(models.Model):
         required=True,
         default="no",
         tracking=True,
-        help="The requester says who of them is optional. They only count for the "
-        "minimum when the type has no approvers of its own.",
+        help="Required: at least one, who has to approve next to the approvers of the "
+        "type. Who the requester chooses only counts for the minimum when the type has no "
+        "approvers of its own.",
     )
     minimum = fields.Integer(
         "Minimum Approvals", required=True, default=1, tracking=True

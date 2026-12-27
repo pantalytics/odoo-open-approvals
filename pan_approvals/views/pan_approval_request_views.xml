@@ -44,12 +44,12 @@
                                 groups="!pan_approvals.group_pan_approvals_officer"/>
                             <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'" options="{'no_create': True}"/>
                             <label for="chosen_user_ids" string="Approvers"
-                                invisible="names_approvers or (choose_approvers in ('no', False) and not chosen_user_ids)"/>
+                                invisible="names_approvers or (not chosen_user_ids and (choose_approvers in ('no', False) or state != 'draft'))"/>
                             <label for="chosen_user_ids"
-                                invisible="not names_approvers or (choose_approvers in ('no', False) and not chosen_user_ids)"/>
+                                invisible="not names_approvers or (not chosen_user_ids and (choose_approvers in ('no', False) or state != 'draft'))"/>
                             <field name="chosen_user_ids" widget="many2many_avatar_user" options="{'no_create': True}" nolabel="1"
-                                invisible="choose_approvers in ('no', False) and not chosen_user_ids"
-                                required="choose_approvers == 'required' and state == 'draft' and not optional_user_ids"
+                                invisible="not chosen_user_ids and (choose_approvers in ('no', False) or state != 'draft')"
+                                required="choose_approvers == 'required' and state == 'draft' and (names_approvers or not optional_user_ids)"
                                 readonly="state != 'draft'"/>
                             <field name="optional_user_ids" widget="many2many_avatar_user" options="{'no_create': True}"
                                 invisible="not optional_user_ids and (choose_approvers in ('no', False) or state != 'draft')"

@@ -35,7 +35,7 @@ Approvals, and what a small company expects of a yes.
 | E03 | Employee | Submits without a required field, file or product, or with a period or amount that cannot be | Refused, names every one | must | unit test_everything_missing_is_named, test_values_that_cannot_be; browser E07 |
 | E04 | Employee | Adds a file before the request was saved | The file is on the request; approvers can open it | must | browser E04; unit test_file_from_before_the_first_save, test_who_reads |
 | E06 | Employee | Type lets them choose approvers and they choose nobody | Refused: choose an approver | must | unit test_choose_approvers; browser E08 |
-| E15 | Employee | Names two optional approvers | Either of them will do; next to a required one that one decides, and next to approvers of the type they do not count | | unit test_optional_approvers, test_optional_friend_does_not_count |
+| E15 | Employee | Names two optional approvers | Either of them will do; next to a required one that one decides, and next to approvers of the type they do not count | | unit test_optional_approvers, test_optional_friend_does_not_count, test_optional_is_no_way_around_choosing, test_history_says_who_was_optional |
 | E16 | Employee | Opens New Request, or changes the type of a draft | The subject is the name of the type, until somebody writes their own | | unit test_subject_starts_as_the_type |
 | E07 | Employee | Looks at My Requests | Only their own, with the state | must | unit test_my_requests |
 | E08 | Employee | Changes their mind before the answer | Cancel; approvers have nothing left to do | | unit test_cancel |

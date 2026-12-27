@@ -49,6 +49,12 @@ msgstr ""
 
 #. module: pan_approvals
 #. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_files.py:0
+msgid "%s (required)"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
 #: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
 msgid "%s answered after you."
 msgstr ""
@@ -1225,6 +1231,15 @@ msgid "Required"
 msgstr ""
 
 #. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__choose_approvers
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__choose_approvers
+msgid ""
+"Required: at least one, who has to approve next to the approvers of the "
+"type. Who the requester chooses only counts for the minimum when the type "
+"has no approvers of its own."
+msgstr ""
+
+#. module: pan_approvals
 #: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_user_id
 msgid "Responsible User"
 msgstr ""
@@ -1337,14 +1352,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
 msgid "The period ends before it starts."
-msgstr ""
-
-#. module: pan_approvals
-#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__choose_approvers
-#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__choose_approvers
-msgid ""
-"The requester says who of them is optional. They only count for the minimum "
-"when the type has no approvers of its own."
 msgstr ""
 
 #. module: pan_approvals

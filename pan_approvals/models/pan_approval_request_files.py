@@ -138,7 +138,7 @@ class PanApprovalRequest(models.Model):
         """What was filled in and who is asked, so that the history says it whatever changes
         later. The description again only when it is not the one of the Submit before."""
         self.ensure_one()
-        skip = OURS.keys() - {"approver_ids"} | {
+        skip = OURS.keys() | {
             "chosen_user_ids",  # they are approvers
             "optional_user_ids",
             "company_id",
@@ -153,6 +153,18 @@ class PanApprovalRequest(models.Model):
             for name, field in self._fields.items()
             if name in content and field.store and self[name]
         ]
+        approvers = ", ".join(
+            self.env._("%s (required)", line.user_id.name)
+            if line.required
+            else line.user_id.name
+            for line in self.approver_ids
+        )
+        items.append(
+            f"{self._fields['approver_ids']._description_string(self.env)}: {approvers}"
+        )
+        if self.needed < len(self.approver_ids):
+            label = self._fields["needed"]._description_string(self.env)
+            items.append(f"{label}: {self.needed}")
         items += [
             f"{line.quantity:g} {line.uom_id.name or ''} {line.name or ''}"
             for line in self.line_ids

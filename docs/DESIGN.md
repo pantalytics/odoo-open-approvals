@@ -79,10 +79,12 @@ What the list above left open. The rule each time: the simplest that protects th
     of them is a required approver, Submit is refused; when optional, they are left out, and the minimum
     must still be reachable.
 17. Approvers the requester chooses are required, or optional when the requester says so: with two optional ones
-    and a minimum of one, either will do. They count for the minimum only when the type names nobody
+    and a minimum of one, either will do. When the type names approvers and wants one chosen, an optional one is not
+    enough. They count for the minimum only when the type names nobody
     itself, so a friend cannot fill the minimum. Also not when the approver of the type is left out: Submit is refused
     then. Whether somebody counts is fixed at Submit.
-18. In order: chosen by the requester first, then the manager, then those of the type.
+18. In order: chosen by the requester first, then the manager, then those of the type. Choosing somebody the type
+    names does not move them.
 19. Only an Officer makes a request for somebody else. Only who made or submitted it submits it or takes it back; an
     Officer may cancel.
 20. An approver who is archived, has no access to the company or is no internal user stops Submit, by name. If it
