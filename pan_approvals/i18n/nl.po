@@ -1,0 +1,1593 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pan_approvals
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "%(new)s answers instead of %(old)s: %(reason)s"
+msgstr "%(new)s antwoordt in plaats van %(old)s: %(reason)s"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "%(request)s is %(state)s."
+msgstr "%(request)s heeft de status %(state)s."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "%(type)s has the prefix %(prefix)s already."
+msgstr "%(type)s gebruikt het voorvoegsel %(prefix)s al."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "%(type)s: approvals needed: %(minimum)s, approvers: %(count)s."
+msgstr "%(type)s: goedkeuringen nodig: %(minimum)s, goedkeurders: %(count)s."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
+msgid "%(user)s has no access to %(company)s and cannot approve."
+msgstr "%(user)s heeft geen toegang tot %(company)s en kan niet goedkeuren."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "%s (copy)"
+msgstr "%s (kopie)"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_files.py:0
+msgid "%s (required)"
+msgstr "%s (verplicht)"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "%s answered after you."
+msgstr "%s heeft na jou geantwoord."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
+msgid "%s cannot approve their own request."
+msgstr "%s kan de eigen aanvraag niet goedkeuren."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
+msgid "%s has no manager in Employees."
+msgstr "%s heeft geen manager in Werknemers."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "%s has nothing to answer."
+msgstr "%s heeft niets te beantwoorden."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "%s has requests. Archive it."
+msgstr "%s heeft aanvragen. Archiveer het."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "%s is an approver already."
+msgstr "%s is al goedkeurder."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
+msgid "%s is no longer a user and cannot approve."
+msgstr "%s is geen gebruiker meer en kan niet goedkeuren."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "%s is no longer used."
+msgstr "%s wordt niet meer gebruikt."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "%s is not an internal user and cannot approve."
+msgstr "%s is geen interne gebruiker en kan niet goedkeuren."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "%s is not waiting for you yet."
+msgstr "%s wacht nog niet op jou."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/ir_attachment.py:0
+msgid "%s was submitted for approval and stays as it is."
+msgstr "%s is ter goedkeuring ingediend en blijft zoals het is."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "%s, required"
+msgstr "%s, verplicht"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "%s: at least one approval is needed."
+msgstr "%s: er is minstens één goedkeuring nodig."
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_day_off_site
+msgid "A fair, a course, a customer abroad"
+msgstr "Een beurs, een cursus, een klant in het buitenland"
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_borrow
+msgid "A laptop, a projector, a van"
+msgstr "Een laptop, een beamer, een busje"
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_purchase
+msgid "A laptop, a tool, office supplies"
+msgstr "Een laptop, gereedschap, kantoorartikelen"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_line.py:0
+msgid "A product stays on its own request."
+msgstr "Een product blijft op de eigen aanvraag."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request.py:0
+msgid ""
+"A request that was submitted is not deleted. A manager can delete it when it"
+" is cancelled or refused, and was never approved."
+msgstr ""
+"Een ingediende aanvraag wordt niet verwijderd. Een beheerder kan dat als die"
+" geannuleerd of afgewezen is en nooit is goedgekeurd."
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity_type__category
+msgid "Action"
+msgstr "Actie"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_needaction
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_needaction
+msgid "Action Needed"
+msgstr "Actie gevraagd"
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_mail_activity_type__category
+msgid ""
+"Actions may trigger specific behavior like opening calendar view or "
+"automatically mark as done when a document is uploaded"
+msgstr ""
+"Acties kunnen specifiek gedrag geven, zoals het openen van de agenda of "
+"automatisch gereed melden als een document is geüpload"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__active
+msgid "Active"
+msgstr "Actief"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__user_active
+msgid "Active User"
+msgstr "Actieve gebruiker"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_ids
+msgid "Activities"
+msgstr "Activiteiten"
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_mail_activity
+msgid "Activity"
+msgstr "Activiteit"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Activiteit uitzondering decoratie"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_state
+msgid "Activity State"
+msgstr "Activiteitsfase"
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_mail_activity_type
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity_schedule__activity_type_id
+msgid "Activity Type"
+msgstr "Activiteitstype"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Pictogram activiteitstype"
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_mail_activity_schedule
+msgid "Activity schedule plan Wizard"
+msgstr "Wizard activiteiten plannen"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_list
+msgid "All Companies"
+msgstr "Alle bedrijven"
+
+#. module: pan_approvals
+#: model:ir.actions.act_window,name:pan_approvals.pan_approval_request_action_all
+#: model:ir.ui.menu,name:pan_approvals.menu_all
+msgid "All Requests"
+msgstr "Alle aanvragen"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "All answers will be cleared."
+msgstr "Alle antwoorden worden gewist."
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__amount
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_amount
+msgid "Amount"
+msgstr "Bedrag"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "An amount or quantity cannot be negative."
+msgstr "Een bedrag of aantal kan niet negatief zijn."
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__submit_round
+msgid ""
+"An answer says which of these it is about: what it was asked for can have "
+"changed since."
+msgstr ""
+"Een antwoord zegt over welke het gaat: de aanvraag kan daarna gewijzigd "
+"zijn."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "And %s more"
+msgstr "En nog %s"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Another manager has to delegate on your own request."
+msgstr "Bij je eigen aanvraag moet een andere beheerder delegeren."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Another manager has to delegate to you."
+msgstr "Alleen een andere beheerder kan aan jou delegeren."
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__answer_date
+msgid "Answered On"
+msgstr "Beantwoord op"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Answered by Me"
+msgstr "Door mij beantwoord"
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_general
+msgid "Anything that needs a yes"
+msgstr "Alles waar een akkoord voor nodig is"
+
+#. module: pan_approvals
+#: model:ir.model.fields.selection,name:pan_approvals.selection__mail_activity_type__category__pan_approval
+#: model:mail.activity.type,name:pan_approvals.mail_activity_type_approval
+#: model:mail.activity.type,summary:pan_approvals.mail_activity_type_approval
+msgid "Approval"
+msgstr "Goedkeuring"
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_pan_approval_request
+msgid "Approval Request"
+msgstr "Goedkeuringsaanvraag"
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_pan_approval_type
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__type_id
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Approval Type"
+msgstr "Goedkeuringstype"
+
+#. module: pan_approvals
+#: model:ir.actions.act_window,name:pan_approvals.pan_approval_type_action
+#: model:ir.ui.menu,name:pan_approvals.menu_types
+msgid "Approval Types"
+msgstr "Goedkeuringstypes"
+
+#. module: pan_approvals
+#: model:ir.ui.menu,name:pan_approvals.menu_root
+#: model:res.groups.privilege,name:pan_approvals.res_groups_privilege_approvals
+msgid "Approvals"
+msgstr "Goedkeuringen"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__needed
+msgid "Approvals Needed"
+msgstr "Goedkeuringen nodig"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
+msgid "Approvals needed: %(minimum)s. People who can give one: %(count)s."
+msgstr ""
+"Goedkeuringen nodig: %(minimum)s. Mensen die er een kunnen geven: %(count)s."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "Approvals: %s"
+msgstr "Goedkeuringen: %s"
+
+#. module: pan_approvals
+#. odoo-javascript
+#: code:addons/pan_approvals/static/src/activity/activity_patch.xml:0
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_kanban
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_list
+msgid "Approve"
+msgstr "Goedkeuren"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/mail_activity.py:0
+msgid "Approve or refuse the request."
+msgstr "Keur de aanvraag goed of af."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_approver__state__approved
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_request__state__approved
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Approved"
+msgstr "Goedgekeurd"
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__was_approved
+msgid "Approved now, or before it was taken back."
+msgstr "Nu goedgekeurd, of voordat de aanvraag werd teruggenomen."
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_pan_approval_approver
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__user_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__old_user_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__user_id
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Approver"
+msgstr "Goedkeurder"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Approver Left"
+msgstr "Goedkeurder vertrokken"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "Approver added: %s"
+msgstr "Goedkeurder toegevoegd: %s"
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_pan_approval_type_approver
+msgid "Approver of a Type"
+msgstr "Goedkeurder van een type"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "Approver removed: %s"
+msgstr "Goedkeurder verwijderd: %s"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__approver_ids
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__approver_ids
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_list
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+msgid "Approvers"
+msgstr "Goedkeurders"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_approver.py:0
+msgid ""
+"Approvers and their answers are only changed with Submit, Approve, Refuse, "
+"Withdraw and Delegate."
+msgstr ""
+"Goedkeurders en hun antwoorden wijzig je alleen met Indienen, Goedkeuren, "
+"Afkeuren, Intrekken en Delegeren."
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__allow_own
+msgid "Approvers can answer requests they made themselves."
+msgstr ""
+"Goedkeurders kunnen aanvragen beantwoorden die ze zelf hebben gemaakt."
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__in_order
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__in_order
+msgid "Approvers in Order"
+msgstr "Goedkeurders op volgorde"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "Approvers in Order: %s"
+msgstr "Goedkeurders op volgorde: %s"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_search
+msgid "Archived"
+msgstr "Gearchiveerd"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__chosen_user_ids
+msgid "Ask Also"
+msgstr "Vraag ook"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__approver_user_ids
+msgid "Asked"
+msgstr "Gevraagd"
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_ir_attachment
+msgid "Attachment"
+msgstr "Bijlage"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_attachment_count
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_attachment_count
+msgid "Attachment Count"
+msgstr "Aantal bijlagen"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Back to Draft"
+msgstr "Terug naar concept"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Back to draft: all answers are cleared"
+msgstr "Terug naar concept: alle antwoorden zijn gewist"
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_contract
+msgid "Before somebody signs it"
+msgstr "Voordat iemand tekent"
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_borrow
+msgid "Borrow Items"
+msgstr "Lenen"
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_day_off_site
+msgid "Business Trip"
+msgstr "Zakenreis"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__can_cancel
+msgid "Can Cancel"
+msgstr "Kan annuleren"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__can_delegate
+msgid "Can Delegate"
+msgstr "Kan delegeren"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__can_withdraw
+msgid "Can Withdraw"
+msgstr "Kan intrekken"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Cancel"
+msgstr "Annuleren"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Cancel this request?"
+msgstr "Deze aanvraag annuleren?"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_request__state__cancelled
+msgid "Cancelled"
+msgstr "Geannuleerd"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Changed after you opened it: %s"
+msgstr "Gewijzigd nadat je het opende: %s"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
+msgid "Choose who has to approve."
+msgstr "Kies wie moet goedkeuren."
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__company_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__company_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__company_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__company_id
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Company"
+msgstr "Bedrijf"
+
+#. module: pan_approvals
+#: model:ir.ui.menu,name:pan_approvals.menu_configuration
+msgid "Configuration"
+msgstr "Configuratie"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__partner_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_contract
+msgid "Contract"
+msgstr "Contract"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__counts
+msgid "Counts for the Minimum"
+msgstr "Telt mee voor het minimum"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__create_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__create_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__create_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__create_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__create_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__create_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__create_uid
+msgid "Created by"
+msgstr "Aangemaakt door"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__create_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__create_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__create_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__create_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__create_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__create_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__create_date
+msgid "Created on"
+msgstr "Aangemaakt op"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_date
+msgid "Date"
+msgstr "Datum"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__decision_date
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Decided On"
+msgstr "Besloten op"
+
+#. module: pan_approvals
+#: model:ir.actions.act_window,name:pan_approvals.pan_approval_delegate_action
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_delegate_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Delegate"
+msgstr "Delegeren"
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_pan_approval_delegate
+msgid "Delegate an Approval"
+msgstr "Een goedkeuring delegeren"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__reason
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__description
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+msgid "Description"
+msgstr "Omschrijving"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_files.py:0
+msgid "Description: not changed"
+msgstr "Omschrijving: niet gewijzigd"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_delegate_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_refuse_view_form
+msgid "Discard"
+msgstr "Negeren"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity_schedule__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity_type__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_message__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__display_name
+msgid "Display Name"
+msgstr "Weergavenaam"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_manager
+msgid "Employee's Manager"
+msgstr "Manager van de werknemer"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_line.py:0
+msgid "Every product needs a description and a quantity."
+msgstr "Elk product heeft een omschrijving en een aantal nodig."
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+msgid "Fields"
+msgstr "Velden"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__file_ids
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_files
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Files"
+msgstr "Bestanden"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_follower_ids
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_follower_ids
+msgid "Followers"
+msgstr "Volgers"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_partner_ids
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Volgers (Partners)"
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_approver__made_follower
+msgid "Follows because they were asked."
+msgstr "Volgt omdat het antwoord is gevraagd."
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome-pictogram, bijv. fa-tasks"
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_car
+msgid "For a customer visit or a delivery"
+msgstr "Voor een klantbezoek of een levering"
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__number_prefix
+msgid "For example REQ. Empty: no numbers."
+msgstr "Bijvoorbeeld REQ. Leeg: geen nummers."
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__date_start
+msgid "From"
+msgstr "Van"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Future Activities"
+msgstr "Toekomstige activiteiten"
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_general
+msgid "General"
+msgstr "Algemeen"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Give a reason."
+msgstr "Geef een reden."
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__has_employees
+msgid "Has Employees"
+msgstr "Heeft Werknemers"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__has_message
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__has_message
+msgid "Has Message"
+msgstr "Heeft bericht"
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__submitted_reason
+msgid "Hash of the description at the last Submit."
+msgstr "Hash van de omschrijving bij de laatste keer indienen."
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_ir_attachment__id
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity__id
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity_schedule__id
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity_type__id
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_message__id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__id
+msgid "ID"
+msgstr "ID"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_exception_icon
+msgid "Icon"
+msgstr "Icoon"
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Pictogram om een uitzondering aan te geven."
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__message_needaction
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Indien aangevinkt vragen nieuwe berichten je aandacht."
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__message_has_error
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Indien aangevinkt hebben sommige berichten een leveringsfout."
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__image
+msgid "Image"
+msgstr "Afbeelding"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__instead_of_id
+msgid "Instead Of"
+msgstr "In plaats van"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_is_follower
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_is_follower
+msgid "Is Follower"
+msgstr "Is een volger"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__is_mine
+msgid "Is Mine"
+msgstr "Is van mij"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__write_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__write_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__write_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__write_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__write_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__write_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__write_uid
+msgid "Last Updated by"
+msgstr "Laatst bijgewerkt door"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__write_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__write_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__write_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__write_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__write_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__write_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__write_date
+msgid "Last Updated on"
+msgstr "Laatst bijgewerkt op"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Late Activities"
+msgstr "Te late activiteiten"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__location
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_location
+msgid "Location"
+msgstr "Locatie"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__made_follower
+msgid "Made Follower"
+msgstr "Volger gemaakt"
+
+#. module: pan_approvals
+#: model:res.groups,name:pan_approvals.group_pan_approvals_manager
+msgid "Manager"
+msgstr "Beheerder"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__allow_own
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__allow_own
+msgid "May Approve Own Requests"
+msgstr "Mag eigen aanvragen goedkeuren"
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_mail_message
+msgid "Message"
+msgstr "Bericht"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_has_error
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_has_error
+msgid "Message Delivery error"
+msgstr "Leveringsfout bericht"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_ids
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_ids
+msgid "Messages"
+msgstr "Berichten"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_list
+msgid "Minimum"
+msgstr "Minimum"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__minimum
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__minimum
+msgid "Minimum Approvals"
+msgstr "Minimaal aantal goedkeuringen"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "My Activities"
+msgstr "Mijn activiteiten"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Mijn activiteit deadline"
+
+#. module: pan_approvals
+#: model:ir.actions.act_window,name:pan_approvals.pan_approval_request_action_mine
+#: model:ir.ui.menu,name:pan_approvals.menu_mine
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "My Requests"
+msgstr "Mijn aanvragen"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__name
+msgid "Name"
+msgstr "Naam"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__names_approvers
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__names_approvers
+msgid "Names Approvers"
+msgstr "Noemt goedkeurders"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__new_user_id
+msgid "New Approver"
+msgstr "Nieuwe goedkeurder"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+#: model:ir.actions.act_window,name:pan_approvals.pan_approval_type_action_tiles
+#: model:ir.ui.menu,name:pan_approvals.menu_new
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_kanban_tiles
+msgid "New Request"
+msgstr "Nieuwe aanvraag"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Deadline volgende activiteit"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "Samenvatting volgende activiteit"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type volgende activiteit"
+
+#. module: pan_approvals
+#: model_terms:ir.actions.act_window,help:pan_approvals.pan_approval_type_action_tiles
+msgid "No approval types yet"
+msgstr "Nog geen goedkeuringstypes"
+
+#. module: pan_approvals
+#: model_terms:ir.actions.act_window,help:pan_approvals.pan_approval_request_action_all
+#: model_terms:ir.actions.act_window,help:pan_approvals.pan_approval_request_action_mine
+msgid "No requests yet"
+msgstr "Nog geen aanvragen"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "Nobody is there to approve this."
+msgstr "Er is niemand om dit goed te keuren."
+
+#. module: pan_approvals
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__choose_approvers__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_amount__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_date__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_files__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_location__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_manager__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_partner__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_period__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_products__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_quantity__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_reference__no
+msgid "None"
+msgstr "Geen"
+
+#. module: pan_approvals
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_approver__state__not_needed
+msgid "Not Needed"
+msgstr "Niet nodig"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Not answered"
+msgstr "Niet beantwoord"
+
+#. module: pan_approvals
+#: model_terms:ir.actions.act_window,help:pan_approvals.pan_approval_request_action_to_approve
+msgid "Nothing to approve"
+msgstr "Niets om goed te keuren"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__number
+msgid "Number"
+msgstr "Nummer"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__number_prefix
+msgid "Number Prefix"
+msgstr "Voorvoegsel nummer"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_needaction_counter
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aantal acties"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_has_error_counter
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_has_error_counter
+msgid "Number of errors"
+msgstr "Aantal fouten"
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__message_needaction_counter
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aantal berichten die actie vragen"
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__message_has_error_counter
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Aantal berichten met leveringsfout"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__sequence_id
+msgid "Numbers"
+msgstr "Nummers"
+
+#. module: pan_approvals
+#: model:res.groups,name:pan_approvals.group_pan_approvals_officer
+msgid "Officer: All Requests"
+msgstr "Medewerker: alle aanvragen"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__old_user_ids
+msgid "Old User"
+msgstr "Oude gebruiker"
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__in_order
+msgid "One is asked after the other."
+msgstr "De een wordt na de ander gevraagd."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Only a manager of Approvals can delegate for somebody else."
+msgstr "Alleen een beheerder van Goedkeuringen kan voor een ander delegeren."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Only the requester can do this."
+msgstr "Alleen de aanvrager kan dit doen."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Open the request first: an answer is about what you saw."
+msgstr "Open eerst de aanvraag: een antwoord gaat over wat je zag."
+
+#. module: pan_approvals
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__choose_approvers__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_amount__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_date__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_files__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_location__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_manager__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_partner__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_period__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_products__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_quantity__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_reference__optional
+msgid "Optional"
+msgstr "Optioneel"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__optional_user_ids
+msgid "Optional Approvers"
+msgstr "Optionele goedkeurders"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+msgid "Options"
+msgstr "Opties"
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_payment
+msgid "Payment"
+msgstr "Betaling"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_period
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Period"
+msgstr "Periode"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/mail_message.py:0
+msgid "Post a message on the request itself."
+msgstr "Plaats een bericht op de aanvraag zelf."
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__problem
+msgid "Problem"
+msgstr "Probleem"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__product_id
+msgid "Product"
+msgstr "Product"
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_pan_approval_line
+msgid "Product to Approve"
+msgstr "Goed te keuren product"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__line_ids
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_products
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Products"
+msgstr "Producten"
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_purchase
+msgid "Purchase"
+msgstr "Inkoop"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__quantity
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__quantity
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_quantity
+msgid "Quantity"
+msgstr "Aantal"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__reason
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__reason
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__reason
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Reason"
+msgstr "Reden"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__reference
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_reference
+msgid "Reference"
+msgstr "Referentie"
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_referral
+msgid "Referral Reward"
+msgstr "Aanbrengbonus"
+
+#. module: pan_approvals
+#. odoo-javascript
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: code:addons/pan_approvals/static/src/activity/activity_patch.xml:0
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_refuse_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_kanban
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_list
+msgid "Refuse"
+msgstr "Afkeuren"
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_pan_approval_refuse
+msgid "Refuse Requests"
+msgstr "Aanvragen afkeuren"
+
+#. module: pan_approvals
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_approver__state__refused
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_request__state__refused
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Refused"
+msgstr "Afgewezen"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Refused: %s"
+msgstr "Afgewezen: %s"
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_car
+msgid "Rental Car"
+msgstr "Huurauto"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__request_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__request_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__request_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__request_ids
+msgid "Request"
+msgstr "Aanvraag"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__user_id
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Requested By"
+msgstr "Aangevraagd door"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__choose_approvers
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__choose_approvers
+msgid "Requester Chooses Approvers"
+msgstr "Aanvrager kiest goedkeurders"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_activity
+msgid "Requests"
+msgstr "Aanvragen"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__required
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__choose_approvers__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_amount__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_date__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_files__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_location__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_manager__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_partner__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_period__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_products__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_quantity__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_reference__required
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+msgid "Required"
+msgstr "Verplicht"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_user_id
+msgid "Responsible User"
+msgstr "Verantwoordelijke gebruiker"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__sequence
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__sequence
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__sequence
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__sequence
+msgid "Sequence"
+msgstr "Volgorde"
+
+#. module: pan_approvals
+#: model:ir.model.constraint,message:pan_approvals.constraint_pan_approval_type_approver_unique_user
+msgid "Somebody is on this approval type twice."
+msgstr "Iemand staat twee keer op dit goedkeuringstype."
+
+#. module: pan_approvals
+#: model:ir.model.constraint,message:pan_approvals.constraint_pan_approval_approver_unique_user
+msgid "Somebody is on this request twice."
+msgstr "Iemand staat twee keer op deze aanvraag."
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_payment
+msgid "Something the company pays itself"
+msgstr "Iets wat het bedrijf zelf betaalt"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__state
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__state
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Status"
+msgstr "Status"
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status op basis van activiteiten\n"
+"Te laat: de datum is al voorbij\n"
+"Vandaag: de datum is vandaag\n"
+"Gepland: toekomstige activiteiten."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "Still needed: %s"
+msgstr "Nog nodig: %s"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__name
+msgid "Subject"
+msgstr "Onderwerp"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Submit"
+msgstr "Indienen"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/mail_activity.py:0
+msgid "Submit a request to ask for an approval."
+msgstr "Dien een aanvraag in om goedkeuring te vragen."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_request__state__submitted
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Submitted"
+msgstr "Ingediend"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__submitted_by_id
+msgid "Submitted By"
+msgstr "Ingediend door"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__submit_date
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Submitted On"
+msgstr "Ingediend op"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__submitted_reason
+msgid "Submitted Reason"
+msgstr "Ingediende omschrijving"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_files.py:0
+msgid ""
+"The description shows something that can change later: %s. Paste the "
+"picture, or add it to Files."
+msgstr ""
+"De omschrijving toont iets dat later kan veranderen: %s. Plak de afbeelding,"
+" of voeg die toe aan Bestanden."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/mail_message.py:0
+msgid "The history of an approval request cannot be changed."
+msgstr ""
+"De geschiedenis van een goedkeuringsaanvraag kan niet worden gewijzigd."
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__use_manager
+msgid "The manager of the requester, as set in Employees."
+msgstr "De manager van de aanvrager, zoals ingesteld in Werknemers."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "The period ends before it starts."
+msgstr "De periode eindigt voordat die begint."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request.py:0
+msgid ""
+"The status, the number and the approvers of a request are only changed with "
+"its buttons."
+msgstr ""
+"De status, het nummer en de goedkeurders van een aanvraag wijzig je alleen "
+"met de knoppen."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
+msgid "This approval type has its own approvers."
+msgstr "Dit goedkeuringstype heeft eigen goedkeurders."
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__submit_round
+msgid "Times Submitted"
+msgstr "Aantal keer ingediend"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__date_end
+msgid "To"
+msgstr "T/m"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: model:ir.actions.act_window,name:pan_approvals.pan_approval_request_action_to_approve
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_approver__state__pending
+#: model:ir.ui.menu,name:pan_approvals.menu_to_approve
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_kanban_tiles
+msgid "To Approve"
+msgstr "Goed te keuren"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__to_approve_count
+msgid "To Approve Count"
+msgstr "Aantal goed te keuren"
+
+#. module: pan_approvals
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_request__state__draft
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "To Submit"
+msgstr "In te dienen"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Today Activities"
+msgstr "Activiteiten van vandaag"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__type_id
+msgid "Type"
+msgstr "Type"
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type uitzondering op het record."
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__uom_id
+msgid "Unit"
+msgstr "Eenheid"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_amount
+msgid "Use Amount"
+msgstr "Gebruik bedrag"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_date
+msgid "Use Date"
+msgstr "Gebruik datum"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_files
+msgid "Use Files"
+msgstr "Gebruik bestanden"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_location
+msgid "Use Location"
+msgstr "Gebruik locatie"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_partner
+msgid "Use Partner"
+msgstr "Gebruik contact"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_period
+msgid "Use Period"
+msgstr "Gebruik periode"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_products
+msgid "Use Products"
+msgstr "Gebruik producten"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_quantity
+msgid "Use Quantity"
+msgstr "Gebruik aantal"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_reference
+msgid "Use Reference"
+msgstr "Gebruik referentie"
+
+#. module: pan_approvals
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_approver__state__waiting
+msgid "Waiting"
+msgstr "In afwachting"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__to_answer
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Waiting for My Answer"
+msgstr "Wacht op mijn antwoord"
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__was_approved
+msgid "Was Approved"
+msgstr "Was goedgekeurd"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request.py:0
+msgid ""
+"What was submitted for approval stays as it is. Use Back to Draft to change "
+"it."
+msgstr ""
+"Wat ter goedkeuring is ingediend blijft zoals het is. Gebruik Terug naar "
+"concept om het te wijzigen."
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__choose_approvers
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__choose_approvers
+msgid "Whoever makes the request also says who has to approve it."
+msgstr "Wie de aanvraag doet, zegt ook wie hem moet goedkeuren."
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Withdraw"
+msgstr "Intrekken"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Withdraw your answer on %s first."
+msgstr "Trek eerst je antwoord op %s in."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Withdrew the answer"
+msgstr "Antwoord ingetrokken"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "You are not an approver of %s."
+msgstr "Je bent geen goedkeurder van %s."
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_referral
+msgid "You brought in a new colleague"
+msgstr "Je hebt een nieuwe collega aangebracht"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_files.py:0
+msgid "You can only add files that you upload here."
+msgstr "Je kunt alleen bestanden toevoegen die je hier uploadt."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request.py:0
+msgid "You can only make requests of your own."
+msgstr "Je kunt alleen eigen aanvragen maken."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "You cannot approve your own request."
+msgstr "Je kunt je eigen aanvraag niet goedkeuren."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "You did not answer %s."
+msgstr "Je hebt %s niet beantwoord."
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "a subject or a description"
+msgstr "een onderwerp of een omschrijving"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "e.g. Laptop for a new colleague"
+msgstr "bijv. Laptop voor een nieuwe collega"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+msgid "e.g. Purchase"
+msgstr "bijv. Inkoop"
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+msgid "e.g. REQ"
+msgstr "bijv. REQ"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "the end of the period"
+msgstr "het einde van de periode"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "the start of the period"
+msgstr "het begin van de periode"

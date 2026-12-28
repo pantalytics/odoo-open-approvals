@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Pantalytics B.V.
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <menuitem id="menu_root" name="Approvals" web_icon="pan_approvals,static/description/icon.png"
+        groups="base.group_user" sequence="190">
+        <menuitem id="menu_new" name="New Request" action="pan_approval_type_action_tiles" sequence="10"/>
+        <menuitem id="menu_mine" name="My Requests" action="pan_approval_request_action_mine" sequence="20"/>
+        <menuitem id="menu_to_approve" name="To Approve" action="pan_approval_request_action_to_approve" sequence="30"/>
+        <menuitem id="menu_all" name="All Requests" action="pan_approval_request_action_all"
+            groups="group_pan_approvals_officer" sequence="40"/>
+        <menuitem id="menu_configuration" name="Configuration" groups="group_pan_approvals_manager" sequence="90">
+            <menuitem id="menu_types" name="Approval Types" action="pan_approval_type_action" sequence="10"/>
+        </menuitem>
+    </menuitem>
+</odoo>

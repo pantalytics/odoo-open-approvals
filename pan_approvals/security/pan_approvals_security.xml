@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Pantalytics B.V.
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="res_groups_privilege_approvals" model="res.groups.privilege">
+        <field name="name">Approvals</field>
+        <field name="sequence">50</field>
+        <field name="category_id" ref="base.module_category_productivity"/>
+    </record>
+    <record id="group_pan_approvals_officer" model="res.groups">
+        <field name="name">Officer: All Requests</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_approvals"/>
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+    <record id="group_pan_approvals_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_approvals"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_pan_approvals_officer'))]"/>
+        <field name="user_ids" eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"/>
+    </record>
+
+    <data noupdate="1">
+        <record id="rule_type_company" model="ir.rule">
+            <field name="name">Approval Type: company</field>
+            <field name="model_id" ref="model_pan_approval_type"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
+        <record id="rule_type_approver_company" model="ir.rule">
+            <field name="name">Approver of a Type: company</field>
+            <field name="model_id" ref="model_pan_approval_type_approver"/>
+            <field name="domain_force">[('type_id.company_id', 'in', company_ids + [False])]</field>
+        </record>
+
+        <record id="rule_request_company" model="ir.rule">
+            <field name="name">Approval Request: company</field>
+            <field name="model_id" ref="model_pan_approval_request"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_request_read" model="ir.rule">
+            <field name="name">Approval Request: own, to answer, followed</field>
+            <field name="model_id" ref="model_pan_approval_request"/>
+            <field name="domain_force">[
+                '|', '|', '|',
+                ('user_id', '=', user.id),
+                ('create_uid', '=', user.id),
+                ('message_partner_ids', 'in', [user.partner_id.id]),
+                '&amp;', ('state', '!=', 'draft'), ('approver_ids.user_id', '=', user.id),
+            ]</field>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_request_write" model="ir.rule">
+            <field name="name">Approval Request: change own</field>
+            <field name="model_id" ref="model_pan_approval_request"/>
+            <field name="domain_force">['|', ('user_id', '=', user.id), ('create_uid', '=', user.id)]</field>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="perm_read" eval="False"/>
+        </record>
+        <record id="rule_request_officer" model="ir.rule">
+            <field name="name">Approval Request: officer reads all</field>
+            <field name="model_id" ref="model_pan_approval_request"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[Command.link(ref('group_pan_approvals_officer'))]"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_request_manager" model="ir.rule">
+            <field name="name">Approval Request: manager deletes what was not approved</field>
+            <field name="model_id" ref="model_pan_approval_request"/>
+            <field name="domain_force">[('state', 'in', ['cancelled', 'refused'])]</field>
+            <field name="groups" eval="[Command.link(ref('group_pan_approvals_manager'))]"/>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+        </record>
+
+        <record id="rule_approver_read" model="ir.rule">
+            <field name="name">Approver: as the request</field>
+            <field name="model_id" ref="model_pan_approval_approver"/>
+            <field name="domain_force">[('request_id', 'any', [
+                '|', '|', '|',
+                ('user_id', '=', user.id),
+                ('create_uid', '=', user.id),
+                ('message_partner_ids', 'in', [user.partner_id.id]),
+                '&amp;', ('state', '!=', 'draft'), ('approver_ids.user_id', '=', user.id),
+            ])]</field>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+        </record>
+        <record id="rule_approver_officer" model="ir.rule">
+            <field name="name">Approver: officer reads all</field>
+            <field name="model_id" ref="model_pan_approval_approver"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[Command.link(ref('group_pan_approvals_officer'))]"/>
+        </record>
+        <record id="rule_approver_company" model="ir.rule">
+            <field name="name">Approver: company</field>
+            <field name="model_id" ref="model_pan_approval_approver"/>
+            <field name="domain_force">[('request_id.company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_line_read" model="ir.rule">
+            <field name="name">Product to Approve: as the request</field>
+            <field name="model_id" ref="model_pan_approval_line"/>
+            <field name="domain_force">[('request_id', 'any', [
+                '|', '|', '|',
+                ('user_id', '=', user.id),
+                ('create_uid', '=', user.id),
+                ('message_partner_ids', 'in', [user.partner_id.id]),
+                '&amp;', ('state', '!=', 'draft'), ('approver_ids.user_id', '=', user.id),
+            ])]</field>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_line_write" model="ir.rule">
+            <field name="name">Product to Approve: change own</field>
+            <field name="model_id" ref="model_pan_approval_line"/>
+            <field name="domain_force">['|', ('request_id.user_id', '=', user.id), ('request_id.create_uid', '=', user.id)]</field>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+            <field name="perm_read" eval="False"/>
+        </record>
+        <record id="rule_line_officer" model="ir.rule">
+            <field name="name">Product to Approve: officer reads all</field>
+            <field name="model_id" ref="model_pan_approval_line"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[Command.link(ref('group_pan_approvals_officer'))]"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_line_company" model="ir.rule">
+            <field name="name">Product to Approve: company</field>
+            <field name="model_id" ref="model_pan_approval_line"/>
+            <field name="domain_force">[('request_id.company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

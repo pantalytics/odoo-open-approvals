@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Pantalytics B.V.
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo noupdate="1">
+    <record id="mail_activity_type_approval" model="mail.activity.type">
+        <field name="name">Approval</field>
+        <field name="summary">Approval</field>
+        <field name="res_model">pan.approval.request</field>
+        <field name="category">pan_approval</field>
+        <field name="icon">fa-check-square-o</field>
+        <field name="delay_count">0</field>
+        <field name="sequence">100</field>
+    </record>
+
+    <!-- Nobody is known yet when the app is installed: the requester chooses who approves,
+         until a manager names approvers on the type. -->
+    <!-- Not created by an update: a type that was deleted stays away. -->
+    <record id="type_general" model="pan.approval.type" forcecreate="0">
+        <field name="name">General</field>
+        <field name="description">Anything that needs a yes</field>
+        <field name="image" type="base64" file="pan_approvals/static/img/general.png"/>
+        <field name="sequence">10</field>
+        <field name="choose_approvers">required</field>
+        <field name="use_date">optional</field>
+        <field name="use_amount">optional</field>
+        <field name="use_partner">optional</field>
+    </record>
+    <record id="type_purchase" model="pan.approval.type" forcecreate="0">
+        <field name="name">Purchase</field>
+        <field name="description">A laptop, a tool, office supplies</field>
+        <field name="image" type="base64" file="pan_approvals/static/img/purchase.png"/>
+        <field name="sequence">20</field>
+        <field name="choose_approvers">required</field>
+        <field name="use_products">required</field>
+        <field name="use_amount">optional</field>
+    </record>
+    <record id="type_day_off_site" model="pan.approval.type" forcecreate="0">
+        <field name="name">Business Trip</field>
+        <field name="description">A fair, a course, a customer abroad</field>
+        <field name="image" type="base64" file="pan_approvals/static/img/off_site.png"/>
+        <field name="sequence">30</field>
+        <field name="choose_approvers">required</field>
+        <field name="use_period">required</field>
+        <field name="use_location">required</field>
+        <field name="use_amount">optional</field>
+    </record>
+    <record id="type_contract" model="pan.approval.type" forcecreate="0">
+        <field name="name">Contract</field>
+        <field name="description">Before somebody signs it</field>
+        <field name="image" type="base64" file="pan_approvals/static/img/contract.png"/>
+        <field name="sequence">40</field>
+        <field name="choose_approvers">required</field>
+        <field name="use_partner">required</field>
+        <field name="use_amount">optional</field>
+        <field name="use_reference">optional</field>
+        <field name="use_files">required</field>
+    </record>
+    <record id="type_borrow" model="pan.approval.type" forcecreate="0">
+        <field name="name">Borrow Items</field>
+        <field name="description">A laptop, a projector, a van</field>
+        <field name="image" type="base64" file="pan_approvals/static/img/borrow.png"/>
+        <field name="sequence">50</field>
+        <field name="choose_approvers">required</field>
+        <field name="use_period">required</field>
+        <field name="use_products">required</field>
+    </record>
+    <record id="type_payment" model="pan.approval.type" forcecreate="0">
+        <field name="name">Payment</field>
+        <field name="description">Something the company pays itself</field>
+        <field name="image" type="base64" file="pan_approvals/static/img/payment.png"/>
+        <field name="sequence">60</field>
+        <field name="choose_approvers">required</field>
+        <field name="use_date">optional</field>
+        <field name="use_partner">required</field>
+        <field name="use_amount">required</field>
+    </record>
+    <record id="type_car" model="pan.approval.type" forcecreate="0">
+        <field name="name">Rental Car</field>
+        <field name="description">For a customer visit or a delivery</field>
+        <field name="image" type="base64" file="pan_approvals/static/img/car.png"/>
+        <field name="sequence">70</field>
+        <field name="choose_approvers">required</field>
+        <field name="use_period">required</field>
+        <field name="use_location">optional</field>
+        <field name="use_amount">optional</field>
+    </record>
+    <record id="type_referral" model="pan.approval.type" forcecreate="0">
+        <field name="name">Referral Reward</field>
+        <field name="description">You brought in a new colleague</field>
+        <field name="image" type="base64" file="pan_approvals/static/img/referral.png"/>
+        <field name="sequence">80</field>
+        <field name="choose_approvers">required</field>
+        <field name="use_partner">required</field>
+        <field name="use_amount">optional</field>
+    </record>
+</odoo>

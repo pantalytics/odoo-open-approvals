@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Pantalytics B.V.
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="pan_approval_refuse_view_form" model="ir.ui.view">
+        <field name="name">pan.approval.refuse.form</field>
+        <field name="model">pan.approval.refuse</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="request_ids" invisible="1"/>
+                <group>
+                    <field name="reason"/>
+                </group>
+                <footer>
+                    <button name="action_refuse" type="object" string="Refuse" class="btn-primary o_pan_answer" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="pan_approval_delegate_view_form" model="ir.ui.view">
+        <field name="name">pan.approval.delegate.form</field>
+        <field name="model">pan.approval.delegate</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="request_id" invisible="1"/>
+                <group>
+                    <field name="old_user_id" widget="many2one_avatar_user" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="new_user_id" widget="many2one_avatar_user" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="reason"/>
+                </group>
+                <footer>
+                    <button name="action_delegate" type="object" string="Delegate" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="pan_approval_delegate_action" model="ir.actions.act_window">
+        <field name="name">Delegate</field>
+        <field name="res_model">pan.approval.delegate</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_request_id': active_id}</field>
+    </record>
+</odoo>

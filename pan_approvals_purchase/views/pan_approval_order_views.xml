@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Pantalytics B.V.
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="pan_approval_order_view_form" model="ir.ui.view">
+        <field name="name">pan.approval.order.form</field>
+        <field name="model">pan.approval.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="request_id" invisible="1"/>
+                <field name="line_ids">
+                    <list editable="bottom" create="0" delete="0" decoration-muted="leave_out">
+                        <field name="company_id" column_invisible="1"/>
+                        <field name="line_id" column_invisible="1"/>
+                        <field name="has_product" column_invisible="1"/>
+                        <field name="name" string="Description" readonly="1"/>
+                        <field name="leave_out" widget="boolean_toggle"/>
+                        <field name="quantity" readonly="1"/>
+                        <field name="product_id" required="not leave_out" readonly="leave_out or has_product" force_save="1"/>
+                        <field name="has_vendor" column_invisible="1"/>
+                        <field name="vendor_id" required="not leave_out" readonly="leave_out or has_vendor" force_save="1"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_create_order" type="object" string="Create RFQ" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

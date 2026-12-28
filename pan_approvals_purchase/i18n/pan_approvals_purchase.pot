@@ -1,0 +1,281 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pan_approvals_purchase
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+msgid "%(request)s was ordered. Cancel %(orders)s first."
+msgstr ""
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/purchase_order.py:0
+msgid "%(request)s would be ordered twice: %(orders)s."
+msgstr ""
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/purchase_order.py:0
+msgid "%s is not approved any more."
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model,name:pan_approvals_purchase.model_pan_approval_request
+msgid "Approval Request"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/purchase_order.py:0
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_purchase_order__pan_approval_count
+msgid "Approval Requests"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model,name:pan_approvals_purchase.model_pan_approval_type
+msgid "Approval Type"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.purchase_order_view_form
+msgid "Approvals"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_purchase_order_line__pan_approval_line_ids
+msgid "Approved Products"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.actions.act_window,name:pan_approvals_purchase.pan_approval_request_action_to_order
+#: model:ir.ui.menu,name:pan_approvals_purchase.menu_to_order
+msgid "Approved Requests"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+msgid "Choose a product and a vendor for %s."
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+#: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.pan_approval_order_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.pan_approval_request_view_form
+msgid "Create RFQ"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_request__creates_order
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_type__creates_order
+msgid "Create RFQs"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__create_uid
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__create_date
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__name
+#: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.pan_approval_order_view_form
+msgid "Description"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.pan_approval_order_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_line__display_name
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__display_name
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__display_name
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_request__display_name
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_type__display_name
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_purchase_order_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+msgid "Everything is left out: nothing to order."
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__has_product
+msgid "Has Product"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__has_vendor
+msgid "Has Vendor"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_line__id
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__id
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__id
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_request__id
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_type__id
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_purchase_order__id
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_purchase_order_line__id
+msgid "ID"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__write_uid
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__write_date
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__leave_out
+msgid "Leave Out"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+msgid "Left out for now: %s"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__line_ids
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__line_id
+msgid "Line"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,help:pan_approvals_purchase.field_pan_approval_order_line__leave_out
+msgid "Not in this order. The request stays under To Order."
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model_terms:ir.actions.act_window,help:pan_approvals_purchase.pan_approval_request_action_to_order
+msgid "Nothing to order"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_line__purchase_line_ids
+msgid "Order Lines"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model,name:pan_approvals_purchase.model_pan_approval_order
+msgid "Order an Approved Request"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+msgid "Ordered: %s"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__product_id
+msgid "Product"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model,name:pan_approvals_purchase.model_pan_approval_line
+msgid "Product to Approve"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model,name:pan_approvals_purchase.model_pan_approval_order_line
+msgid "Product to Order"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.pan_approval_request_view_form
+msgid "Purchase"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model,name:pan_approvals_purchase.model_purchase_order
+msgid "Purchase Order"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model,name:pan_approvals_purchase.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_request__order_count
+msgid "Purchase Orders"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order__request_id
+msgid "Request"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+msgid "This approval type does not create orders."
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_request__to_order
+#: model_terms:ir.ui.view,arch_db:pan_approvals_purchase.pan_approval_request_view_search
+msgid "To Order"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#. odoo-python
+#: code:addons/pan_approvals_purchase/models/pan_approval.py:0
+#: code:addons/pan_approvals_purchase/models/purchase_order.py:0
+msgid "Use Create RFQ to order this."
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_line__vendor_id
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__vendor_id
+msgid "Vendor"
+msgstr ""
+
+#. module: pan_approvals_purchase
+#: model:ir.model.fields,field_description:pan_approvals_purchase.field_pan_approval_order_line__wizard_id
+msgid "Wizard"
+msgstr ""

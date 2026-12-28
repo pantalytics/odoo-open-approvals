@@ -1,0 +1,1571 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pan_approvals
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "%(new)s answers instead of %(old)s: %(reason)s"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "%(request)s is %(state)s."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "%(type)s has the prefix %(prefix)s already."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "%(type)s: approvals needed: %(minimum)s, approvers: %(count)s."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
+msgid "%(user)s has no access to %(company)s and cannot approve."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "%s (copy)"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_files.py:0
+msgid "%s (required)"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "%s answered after you."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
+msgid "%s cannot approve their own request."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
+msgid "%s has no manager in Employees."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "%s has nothing to answer."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "%s has requests. Archive it."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "%s is an approver already."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
+msgid "%s is no longer a user and cannot approve."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "%s is no longer used."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "%s is not an internal user and cannot approve."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "%s is not waiting for you yet."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/ir_attachment.py:0
+msgid "%s was submitted for approval and stays as it is."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "%s, required"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "%s: at least one approval is needed."
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_day_off_site
+msgid "A fair, a course, a customer abroad"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_borrow
+msgid "A laptop, a projector, a van"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_purchase
+msgid "A laptop, a tool, office supplies"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_line.py:0
+msgid "A product stays on its own request."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request.py:0
+msgid ""
+"A request that was submitted is not deleted. A manager can delete it when it"
+" is cancelled or refused, and was never approved."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity_type__category
+msgid "Action"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_needaction
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_mail_activity_type__category
+msgid ""
+"Actions may trigger specific behavior like opening calendar view or "
+"automatically mark as done when a document is uploaded"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__active
+msgid "Active"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__user_active
+msgid "Active User"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_mail_activity
+msgid "Activity"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_mail_activity_type
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity_schedule__activity_type_id
+msgid "Activity Type"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_mail_activity_schedule
+msgid "Activity schedule plan Wizard"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_list
+msgid "All Companies"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.actions.act_window,name:pan_approvals.pan_approval_request_action_all
+#: model:ir.ui.menu,name:pan_approvals.menu_all
+msgid "All Requests"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "All answers will be cleared."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__amount
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_amount
+msgid "Amount"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "An amount or quantity cannot be negative."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__submit_round
+msgid ""
+"An answer says which of these it is about: what it was asked for can have "
+"changed since."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "And %s more"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Another manager has to delegate on your own request."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Another manager has to delegate to you."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__answer_date
+msgid "Answered On"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Answered by Me"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_general
+msgid "Anything that needs a yes"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields.selection,name:pan_approvals.selection__mail_activity_type__category__pan_approval
+#: model:mail.activity.type,name:pan_approvals.mail_activity_type_approval
+#: model:mail.activity.type,summary:pan_approvals.mail_activity_type_approval
+msgid "Approval"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_pan_approval_request
+msgid "Approval Request"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_pan_approval_type
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__type_id
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Approval Type"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.actions.act_window,name:pan_approvals.pan_approval_type_action
+#: model:ir.ui.menu,name:pan_approvals.menu_types
+msgid "Approval Types"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.ui.menu,name:pan_approvals.menu_root
+#: model:res.groups.privilege,name:pan_approvals.res_groups_privilege_approvals
+msgid "Approvals"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__needed
+msgid "Approvals Needed"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
+msgid "Approvals needed: %(minimum)s. People who can give one: %(count)s."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "Approvals: %s"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-javascript
+#: code:addons/pan_approvals/static/src/activity/activity_patch.xml:0
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_kanban
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_list
+msgid "Approve"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/mail_activity.py:0
+msgid "Approve or refuse the request."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_approver__state__approved
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_request__state__approved
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Approved"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__was_approved
+msgid "Approved now, or before it was taken back."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_pan_approval_approver
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__user_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__old_user_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__user_id
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Approver"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Approver Left"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "Approver added: %s"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_pan_approval_type_approver
+msgid "Approver of a Type"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "Approver removed: %s"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__approver_ids
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__approver_ids
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_list
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+msgid "Approvers"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_approver.py:0
+msgid ""
+"Approvers and their answers are only changed with Submit, Approve, Refuse, "
+"Withdraw and Delegate."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__allow_own
+msgid "Approvers can answer requests they made themselves."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__in_order
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__in_order
+msgid "Approvers in Order"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+msgid "Approvers in Order: %s"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__chosen_user_ids
+msgid "Ask Also"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__approver_user_ids
+msgid "Asked"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_ir_attachment
+msgid "Attachment"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_attachment_count
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Back to Draft"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Back to draft: all answers are cleared"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_contract
+msgid "Before somebody signs it"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_borrow
+msgid "Borrow Items"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_day_off_site
+msgid "Business Trip"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__can_cancel
+msgid "Can Cancel"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__can_delegate
+msgid "Can Delegate"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__can_withdraw
+msgid "Can Withdraw"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Cancel this request?"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_request__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Changed after you opened it: %s"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
+msgid "Choose who has to approve."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__company_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__company_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__company_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__company_id
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Company"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.ui.menu,name:pan_approvals.menu_configuration
+msgid "Configuration"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__partner_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_partner
+msgid "Contact"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_contract
+msgid "Contract"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__counts
+msgid "Counts for the Minimum"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__create_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__create_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__create_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__create_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__create_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__create_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__create_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__create_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__create_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__create_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__create_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__create_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_date
+msgid "Date"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__decision_date
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Decided On"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.actions.act_window,name:pan_approvals.pan_approval_delegate_action
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_delegate_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Delegate"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_pan_approval_delegate
+msgid "Delegate an Approval"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__reason
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__description
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+msgid "Description"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_files.py:0
+msgid "Description: not changed"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_delegate_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_refuse_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity_schedule__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity_type__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_message__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__display_name
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_manager
+msgid "Employee's Manager"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_line.py:0
+msgid "Every product needs a description and a quantity."
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+msgid "Fields"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__file_ids
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_files
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Files"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_follower_ids
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_partner_ids
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_approver__made_follower
+msgid "Follows because they were asked."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_car
+msgid "For a customer visit or a delivery"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__number_prefix
+msgid "For example REQ. Empty: no numbers."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__date_start
+msgid "From"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Future Activities"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_general
+msgid "General"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Give a reason."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__has_employees
+msgid "Has Employees"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__has_message
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__submitted_reason
+msgid "Hash of the description at the last Submit."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_ir_attachment__id
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity__id
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity_schedule__id
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_activity_type__id
+#: model:ir.model.fields,field_description:pan_approvals.field_mail_message__id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__id
+msgid "ID"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__message_needaction
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__message_has_error
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__image
+msgid "Image"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__instead_of_id
+msgid "Instead Of"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_is_follower
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__is_mine
+msgid "Is Mine"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__write_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__write_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__write_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__write_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__write_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__write_uid
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__write_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__write_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__write_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__write_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__write_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__write_date
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Late Activities"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__location
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_location
+msgid "Location"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__made_follower
+msgid "Made Follower"
+msgstr ""
+
+#. module: pan_approvals
+#: model:res.groups,name:pan_approvals.group_pan_approvals_manager
+msgid "Manager"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__allow_own
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__allow_own
+msgid "May Approve Own Requests"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_mail_message
+msgid "Message"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_has_error
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_ids
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_list
+msgid "Minimum"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__minimum
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__minimum
+msgid "Minimum Approvals"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "My Activities"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.actions.act_window,name:pan_approvals.pan_approval_request_action_mine
+#: model:ir.ui.menu,name:pan_approvals.menu_mine
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "My Requests"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__name
+msgid "Name"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__names_approvers
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__names_approvers
+msgid "Names Approvers"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__new_user_id
+msgid "New Approver"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_type.py:0
+#: model:ir.actions.act_window,name:pan_approvals.pan_approval_type_action_tiles
+#: model:ir.ui.menu,name:pan_approvals.menu_new
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_kanban_tiles
+msgid "New Request"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.actions.act_window,help:pan_approvals.pan_approval_type_action_tiles
+msgid "No approval types yet"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.actions.act_window,help:pan_approvals.pan_approval_request_action_all
+#: model_terms:ir.actions.act_window,help:pan_approvals.pan_approval_request_action_mine
+msgid "No requests yet"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "Nobody is there to approve this."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__choose_approvers__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_amount__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_date__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_files__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_location__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_manager__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_partner__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_period__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_products__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_quantity__no
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_reference__no
+msgid "None"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_approver__state__not_needed
+msgid "Not Needed"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Not answered"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.actions.act_window,help:pan_approvals.pan_approval_request_action_to_approve
+msgid "Nothing to approve"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__number
+msgid "Number"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__number_prefix
+msgid "Number Prefix"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_needaction_counter
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__message_has_error_counter
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__message_needaction_counter
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__message_has_error_counter
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__sequence_id
+msgid "Numbers"
+msgstr ""
+
+#. module: pan_approvals
+#: model:res.groups,name:pan_approvals.group_pan_approvals_officer
+msgid "Officer: All Requests"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__old_user_ids
+msgid "Old User"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__in_order
+msgid "One is asked after the other."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Only a manager of Approvals can delegate for somebody else."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Only the requester can do this."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Open the request first: an answer is about what you saw."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__choose_approvers__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_amount__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_date__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_files__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_location__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_manager__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_partner__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_period__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_products__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_quantity__optional
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_reference__optional
+msgid "Optional"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__optional_user_ids
+msgid "Optional Approvers"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+msgid "Options"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_payment
+msgid "Payment"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_period
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Period"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/mail_message.py:0
+msgid "Post a message on the request itself."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__problem
+msgid "Problem"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__product_id
+msgid "Product"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_pan_approval_line
+msgid "Product to Approve"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__line_ids
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_products
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Products"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_purchase
+msgid "Purchase"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__quantity
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__quantity
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__reason
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__reason
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__reason
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Reason"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__reference
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__use_reference
+msgid "Reference"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_referral
+msgid "Referral Reward"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-javascript
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: code:addons/pan_approvals/static/src/activity/activity_patch.xml:0
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_refuse_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_kanban
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_list
+msgid "Refuse"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model,name:pan_approvals.model_pan_approval_refuse
+msgid "Refuse Requests"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_approver__state__refused
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_request__state__refused
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Refused"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Refused: %s"
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,name:pan_approvals.type_car
+msgid "Rental Car"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__request_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_delegate__request_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__request_id
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_refuse__request_ids
+msgid "Request"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__user_id
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Requested By"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__choose_approvers
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__choose_approvers
+msgid "Requester Chooses Approvers"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_activity
+msgid "Requests"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__required
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__choose_approvers__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_amount__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_date__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_files__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_location__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_manager__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_partner__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_period__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_products__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_quantity__required
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_type__use_reference__required
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+msgid "Required"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__sequence
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__sequence
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__sequence
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.constraint,message:pan_approvals.constraint_pan_approval_type_approver_unique_user
+msgid "Somebody is on this approval type twice."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.constraint,message:pan_approvals.constraint_pan_approval_approver_unique_user
+msgid "Somebody is on this request twice."
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_payment
+msgid "Something the company pays itself"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_approver__state
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__state
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Status"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "Still needed: %s"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__name
+msgid "Subject"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Submit"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/mail_activity.py:0
+msgid "Submit a request to ask for an approval."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_request__state__submitted
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Submitted"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__submitted_by_id
+msgid "Submitted By"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__submit_date
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Submitted On"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__submitted_reason
+msgid "Submitted Reason"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_files.py:0
+msgid ""
+"The description shows something that can change later: %s. Paste the "
+"picture, or add it to Files."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/mail_message.py:0
+msgid "The history of an approval request cannot be changed."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__use_manager
+msgid "The manager of the requester, as set in Employees."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "The period ends before it starts."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request.py:0
+msgid ""
+"The status, the number and the approvers of a request are only changed with "
+"its buttons."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_approvers.py:0
+msgid "This approval type has its own approvers."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__submit_round
+msgid "Times Submitted"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__date_end
+msgid "To"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+#: model:ir.actions.act_window,name:pan_approvals.pan_approval_request_action_to_approve
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_approver__state__pending
+#: model:ir.ui.menu,name:pan_approvals.menu_to_approve
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_kanban_tiles
+msgid "To Approve"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type__to_approve_count
+msgid "To Approve Count"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_request__state__draft
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "To Submit"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Today Activities"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_type_approver__type_id
+msgid "Type"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_line__uom_id
+msgid "Unit"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_amount
+msgid "Use Amount"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_date
+msgid "Use Date"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_files
+msgid "Use Files"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_location
+msgid "Use Location"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_partner
+msgid "Use Partner"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_period
+msgid "Use Period"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_products
+msgid "Use Products"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_quantity
+msgid "Use Quantity"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__use_reference
+msgid "Use Reference"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields.selection,name:pan_approvals.selection__pan_approval_approver__state__waiting
+msgid "Waiting"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__to_answer
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_search
+msgid "Waiting for My Answer"
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,field_description:pan_approvals.field_pan_approval_request__was_approved
+msgid "Was Approved"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request.py:0
+msgid ""
+"What was submitted for approval stays as it is. Use Back to Draft to change "
+"it."
+msgstr ""
+
+#. module: pan_approvals
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_request__choose_approvers
+#: model:ir.model.fields,help:pan_approvals.field_pan_approval_type__choose_approvers
+msgid "Whoever makes the request also says who has to approve it."
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "Withdraw"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Withdraw your answer on %s first."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "Withdrew the answer"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "You are not an approver of %s."
+msgstr ""
+
+#. module: pan_approvals
+#: model:pan.approval.type,description:pan_approvals.type_referral
+msgid "You brought in a new colleague"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_files.py:0
+msgid "You can only add files that you upload here."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request.py:0
+msgid "You can only make requests of your own."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "You cannot approve your own request."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_answer.py:0
+msgid "You did not answer %s."
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "a subject or a description"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_request_view_form
+msgid "e.g. Laptop for a new colleague"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+msgid "e.g. Purchase"
+msgstr ""
+
+#. module: pan_approvals
+#: model_terms:ir.ui.view,arch_db:pan_approvals.pan_approval_type_view_form
+msgid "e.g. REQ"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "the end of the period"
+msgstr ""
+
+#. module: pan_approvals
+#. odoo-python
+#: code:addons/pan_approvals/models/pan_approval_request_complete.py:0
+msgid "the start of the period"
+msgstr ""

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Pantalytics B.V.
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="purchase_order_view_form" model="ir.ui.view">
+        <field name="name">purchase.order.form.pan.approvals</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_pan_view_approvals" type="object" class="oe_stat_button" icon="fa-check-square-o"
+                    invisible="not pan_approval_count">
+                    <field name="pan_approval_count" widget="statinfo" string="Approvals"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
