@@ -7,6 +7,17 @@
     "category": "Productivity",
     "author": "Pantalytics B.V.",
     "website": "https://github.com/pantalytics/odoo-open-approvals",
+    "description": """
+<h3>Open source and community</h3>
+<p>Open Approvals is open source (LGPL-3). Discuss, report issues and contribute on GitHub:</p>
+<ul>
+<li><a href="https://github.com/pantalytics/odoo-open-approvals" target="_blank">Repository</a></li>
+<li><a href="https://github.com/pantalytics/odoo-open-approvals/issues" target="_blank">Issues</a></li>
+<li><a href="https://github.com/pantalytics/odoo-open-approvals/discussions" target="_blank">Discussions</a></li>
+<li><a href="https://github.com/pantalytics/odoo-open-approvals/pulls" target="_blank">Pull requests</a></li>
+<li><a href="https://github.com/pantalytics/odoo-open-approvals/blob/main/CONTRIBUTING.md" target="_blank">CONTRIBUTING.md</a></li>
+</ul>
+""",
     "license": "LGPL-3",
     "depends": ["mail", "product"],
     "data": [
